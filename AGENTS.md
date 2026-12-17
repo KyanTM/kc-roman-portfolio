@@ -1,0 +1,55 @@
+# Portfolio van Kyan Collier: achter elke poort een project
+
+Dit is mijn hoofdversie. Vraag ik iets over “het portfolio”, dan gaat het over de site in deze map. Vroeger heette ze version4. Lees eerst [content.md](content.md). Daar staat voor wie ik de site maak en wat erop komt.
+
+De site is ook mijn [opdracht voor UI/UX](UI-UX-individuele-opdracht.pdf). Ik dien ze in via Canvas, ten laatste op 10 januari 2027 om 23.59 uur. Mijn ontwerpverslag is [voortgang.md](voortgang.md).
+
+De oudere versies staan in de map `Portfolio-backup`, naast deze map. Pas daar niets aan en zet er niets van in Git of online. Lees er alleen iets na als ik ernaar vraag.
+
+## Wat ik wil behouden
+
+- Het portfolio is Romeins en modern tegelijk. Je opent poorten om de inhoud te zien, zoals in ons project Artrium.
+- De mozaïeken zijn echt berekend, steentje per steentje. Een steentje is een pixel. Dat idee verbindt het Romeinse met de techniek. Plak er geen neon of sciencefiction bij.
+- Elk project heeft een eigen gevel, een eigen mozaïek en een eigen muurkleur.
+- Mijn logo met de tempel staat in de kop, op het fries van de poort en als mozaïek. Brons en omber komen uit dat logo. Daarnaast gebruik ik Pompejaans rood, oker, groen en pleister.
+- Op de startpagina leer je mij kennen. Er is geen aparte pagina ‘Over mij’.
+- Lopende tekst is minstens 18 px en een regel blijft kort. Gebeitelde hoofdletters (Cinzel) zijn er alleen voor opschriften en Romeinse cijfers.
+- Deze stijl hou ik. Verbeter wat er staat en begin niet opnieuw. Wil je van richting veranderen, toon me dan eerst een voorstel.
+- Openen is een extraatje. Elke poort is een gewone link, het menu is altijd bereikbaar en alle tekst staat in de HTML.
+- Verzin niets over mij. Vraag door als iets onzeker is. Foto's met andere mensen horen niet op de site.
+
+## Hoe ik schrijf
+
+- Een knop begint met een werkwoord of zegt wat je krijgt, zoals ‘Open de poort’.
+- Een foutmelding zegt wat er misging en wat je kan doen.
+
+Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’ voor mijn bijdrage. Laat marketingtaal en em-dashes weg. Zet geen uitleg op de site over hoe de site gemaakt is, zoals “probeer maar” of “dit bouwde ik na”. Leg een Latijns woord meteen uit.
+
+## Waar staat wat?
+
+- [tokens.css](src/tokens.css) bevat alle kleuren, lettertypes, lettergroottes, afstanden en tijden. `data-vertrek` op een sectie kiest een kleurenset. [stijl.css](src/stijl.css) bevat de vormgeving en gebruikt alleen tokens. Verhoudingen zoals `1fr` of `50%` mogen er wel staan. Een schermbreedte in `@media` ook, want daar werkt een variabele niet.
+- [routes](src/routes/) bevat de pagina's. De feiten van de projecten staan in [projecten.js](src/projecten.js).
+- [tempel.js](src/tempel.js) is de 3D-ingang en leest haar kleuren uit de tokens, [Ingang.jsx](src/Ingang.jsx) zet die op de pagina. Zonder WebGL blijft een vast beeld staan.
+- [Gevel.jsx](src/Gevel.jsx) is een poort die opengaat. [Stukken.jsx](src/Stukken.jsx) bevat wat je op een projectpagina kan bedienen.
+- [mozaiek.js](src/mozaiek.js) legt de steentjes, zowel voor de vaste mozaïeken als in het atelier. De kleuren van de steentjes staan daar ook, omdat die code ook zonder browser draait. [Tableau.jsx](src/Tableau.jsx) toont ze.
+- De map [bron](bron/) bevat de scripts voor de beelden. [uitknippen.py](bron/uitknippen.py) knipt de foto's uit, [poorten.py](bron/poorten.py) maakt de gevels in Blender, [muur.py](bron/muur.py) schildert de muur en [omzetten.py](bron/omzetten.py) zet alles om voor de site.
+
+## Iets nieuws toevoegen
+
+- Een nieuw project komt in [projecten.js](src/projecten.js), met een gevel, deuren, een mozaïek en een `data-vertrek`. Het verhaal staat in [projecten.$id.jsx](src/routes/projecten.$id.jsx).
+- Een nieuwe foto voor een mozaïek komt in [bron/fotos](bron/fotos/). Voeg ze toe in [uitknippen.py](bron/uitknippen.py) en in [mozaieken.mjs](scripts/mozaieken.mjs).
+- Gebruik voor een kleur, letter, afstand of tijd altijd een token. Bestaat die nog niet, maak ze dan eerst in [tokens.css](src/tokens.css) met een naam die zegt waarvoor ze dient.
+- Gebruik de bestaande knop (`.knop` en `.knop.stil`). Elk onderdeel heeft een zichtbare focus. Laadt er iets of kan er iets mislukken, voorzie dan ook een lege, laad- en foutstatus zoals in [het atelier](src/routes/atelier.jsx).
+- Verandert er iets aan de structuur, pas dan content.md aan. Zet belangrijke keuzes met een voor en na in voortgang.md, met de screenshots in [verslag](verslag/).
+
+## Git
+
+Commits staan alleen op mijn naam, zonder vermelding van een AI. De gebruikte AI-tools staan onderaan in voortgang.md. Commit, push of publiceer alleen als ik het vraag.
+
+## Bouwen en nakijken
+
+- `npm run dev` start de site op poort 5284. `npm run build` schrijft elke pagina als HTML in `dist/client`. Die map kan zo op een gewone webhost.
+- `npm run mozaieken` legt de vaste mozaïeken opnieuw.
+- Draai `npm run build` en daarna `npm test` na elke aanpassing. De controle bekijkt alle pagina's op zes schermmaten, van 320 tot 1920 px. Ze zoekt eerst naar losse waarden in stijl.css. Daarna let ze op contrast, klikzones en tekst die buiten beeld valt. Tot slot opent ze een poort met het toetsenbord, probeert ze het atelier en test ze de site zonder JavaScript en met minder beweging.
+- Pas je de ingang aan, draai dan ook `python bron/controle.py ingang`. Dat maakt de vaste beelden opnieuw.
+- Bekijk de pagina's daarna zelf.

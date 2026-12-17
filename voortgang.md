@@ -1,0 +1,275 @@
+# Voortgang: hoe laat ik iemand rondkijken in mijn portfolio?
+
+**Kyan Collier · UI/UX · van schets naar 3D**
+
+Dit is mijn ontwerpverslag. Je ziet hier met screenshots wat ik geprobeerd heb. Version1 was een kamer in 3D, version2 een zwerm van deeltjes en version3 ging over geocachen. Ik werk verder aan version4, mijn Romeinse portfolio. Dat staat nu in de hoofdmap. De andere versies heb ik apart bewaard, maar hun screenshots staan hier nog.
+
+[Bekijk de eerdere vergelijking als pdf](verslag/eerdere-vergelijking.pdf). Die is van 13 december, dus de nieuwste vormgeving staat er nog niet in.
+
+## Voor wie maak ik dit?
+
+Stel dat ik tijdens een stagegesprek vertel dat we voor TismVR een reservatiesysteem gemaakt hebben. Dan kan je mij direct vragen welk deel ik nu eigenlijk zelf gemaakt heb. Ik wil dat je dat ook kan terugvinden als ik er niet bij ben. Daarom staat bij de reservatiepagina dat ik zowel het scherm als de endpoints voor de reservaties gemaakt heb.
+
+Iemand die tijd heeft, mag gerust wat rondkijken. Wie alleen mijn cv wil, moet daar ook meteen bij kunnen.
+
+## Welke richtingen probeer ik uit?
+
+| Het huis | De geocachekaart | De Tismrover |
+| --- | --- | --- |
+| [![Bureau en werkplaats in het huis](verslag/1-desktop.png)](verslag/1-desktop.png) | [![Wandelkaart met de vier projecten](verslag/2-desktop.png)](verslag/2-desktop.png) | [![Tekening van de rover](verslag/3-desktop.png)](verslag/3-desktop.png) |
+| [Bekijk op gsm](verslag/1-gsm.png) | [Bekijk op gsm](verslag/2-gsm.png) | [Bekijk op gsm](verslag/3-gsm.png) |
+| [Een project in het huis](verslag/1-project.png) | [Een project op de kaart](verslag/2-project.png) | [Een project bij de rover](verslag/3-project.png) |
+
+### Het huis
+
+Ik wilde sowieso de kamer uit mijn filmpje eens uitproberen. Rond 2,7 seconden kom je bij het computerscherm en even later zie je de projecten. Wat ik daar vooral goed aan vind, is dat je bij het teruggaan ook terug in de kamer terechtkomt.
+
+In mijn versie staat op het ene bureau een computer met een controller en op het andere de Tismrover. Aan de voordeur staan mijn rugzak en de drie honden. Zo zie je ook al iets van wat ik buiten school doe. Het scherm opent de projecten, de controller brengt je naar TismVR. Of iemand spontaan op de rugzak zou klikken om meer over mij te lezen, wil ik nog testen.
+
+### De geocachekaart
+
+Ik ga graag geocachen met mijn honden. Vandaar het idee om de projecten op een wandelkaart te zetten. Bij KVV Rauw lag een voetbalveld voor de hand. Voor TismVR heb ik een arcade op de kaart laten zetten. Wie al weet welk project die wil zien, kan het ook in de lijst kiezen. Als je een naam aanwijst, zie je waar die op de kaart staat.
+
+[De dichtgevouwen kaart](verslag/2-dicht.png) neemt veel minder plaats in, maar dan zie je de locaties niet meer. Daarom ligt de kaart bij het openen van de website al open. Ik vroeg me af of iemand de kaart ook echt zou gebruiken als de lijst ernaast staat.
+
+### De Tismrover
+
+Op de foto van de rover zie je vooral heel veel draden. Als ik wil uitleggen wat we waarmee verbonden hebben, is het handiger als ik de onderdelen even uit elkaar kan halen. In de [open tekening](verslag/3-open.png) kan je de camera, de elektronica en het onderstel apart bekijken. Bij het [project zelf](verslag/3-project.png) zie je hoe onze rover er echt uitzag.
+
+Hier zie je meteen iets dat we gemaakt hebben. Ik vraag me wel af of iemand die een webdeveloper zoekt ook snel genoeg bij mijn webapps uitkomt.
+
+## Waarom koos ik de slaapkamer?
+
+Van de drie vond ik het huis het leukste. Ik wilde er wel zelf in kunnen rondkijken. Aan mijn bureau zit ik te gamen of te programmeren en de Tismrover kan ik gewoon op de werkbank zetten. Bij de kaart moest ik voor elk project nog een plaats bedenken. Hier hebben die voorwerpen al een logische plek. De kamer mocht ook wat futuristischer. Daarom wilde ik het zwart en blauw van mijn eigen logo terugzien.
+
+| Eerste idee | Mijn slaapkamer in 3D |
+| --- | --- |
+| ![De eerste warme huisschets](verslag/1-desktop.png) | ![Een werkende slaapkamer in het zwart en blauw van mijn logo](verslag/kamer-desktop.png) |
+
+Ik heb gekozen voor één slaapkamer met een vrije camera. Op de foto aan de muur sta ik met mijn hondje. In het mandje zit een [3D-model van mijn chihuahua](verslag/kamer-hond.png) met dezelfde donkere oren en witte kraag. Ik vond het ook leuk om de rover uit de derde versie mee te nemen. Eerst kon je met de pijltjes op de werkbank door mijn vier projecten gaan. Het vlaggetje veranderde dan mee.
+
+| [Mijn bureau](verslag/kamer-projecten.png) | [De werkbank](verslag/kamer-rover.png) | [Mijn skills](verslag/kamer-skills.png) |
+| --- | --- | --- |
+| ![Projecten op mijn monitor](verslag/kamer-projecten.png) | ![De rover van dichtbij met camera en rupsbanden](verslag/kamer-rover.png) | ![Toetsen met voorbeelden per skill](verslag/kamer-skills.png) |
+
+Op de monitor kan je een project aanwijzen. Zo zie je de echte foto of een screenshot al voor je de uitleg opent. Boven het bed kan je bijvoorbeeld JavaScript kiezen en bekijken waar ik het bij TismVR voor gebruikte. Op [gsm](verslag/kamer-gsm.png) staan de rechtstreekse knoppen onder de kamer omdat sommige voorwerpen daar nogal klein worden.
+
+Bij de eerste bewegingstest op mijn laptop zakte de weergave tot ongeveer 15 beelden per seconde. Tijdens het bewegen wordt de kamer nu op een lagere resolutie getekend. Zodra je stopt, wordt het beeld weer scherp. Ook wordt er minder vaak berekend welk voorwerp de camera aanwijst. Bij een herhaling in Chrome lag de meting op die laptop rond 56 tot 60 beelden per seconde. Dit was een lokale technische meting.
+
+## Wat viel me op toen ik dichterbij kwam?
+
+Het principe van de kamer vond ik al tof. Alleen zag je bij het inzoomen dat de kussens eigenlijk blokken met afgeronde hoeken waren. Bij mijn hondje leken de haren wel aparte stukken plastic. Daarom wilde ik de modellen en de belichting realistischer maken.
+
+| [Licht door het raam](verslag/realisme-desktop.png) | [Dezelfde kamer in nachtstand](verslag/realisme-nacht.png) |
+| --- | --- |
+| ![De schaduw van de werkbank valt over het tapijt](verslag/realisme-desktop.png) | ![Weerspiegeling van het interieur in de ramen](verslag/realisme-nacht.png) |
+
+Het donsdeken en de kussens zijn in Blender gemaakt. De rand van het deken hangt over het bed. Het licht valt van links binnen. Als je goed kijkt, zie je zelfs de schaduw van de rover op het tapijt. De [vacht van mijn chihuahua](verslag/realisme-hond.png) beweegt mee als je hem aait.
+
+Bij de rover viel me nog iets op. Op onze foto lopen de draadjes door elkaar en zitten er een paar bij elkaar gebonden. Als je de [rover langs boven bekijkt](verslag/realisme-bovenaanzicht.png), zie je nu ook waar die naartoe gaan. Je kan de rover met de muis, met je vinger of met de pijltjestoetsen draaien.
+
+### Waarom aparte pagina’s?
+
+Eerst moest je bij de Tismrover nog eens kiezen welk project je wilde bekijken. Op de computer kreeg je al meteen de lijst. Ik vond het logischer dat je bij allebei op dezelfde pagina terechtkomt. Klik je op de rover, dan [zoom je er eerst naartoe](verslag/kamer-zoom.mp4). Ga je terug, dan sta je weer waar je vertrokken bent.
+
+| [Alle projecten](verslag/app-projecten.png) | [Mijn skills](verslag/app-skills.png) |
+| --- | --- |
+| ![De lijst met mijn aandeel en de Tismrover als voorbeeld](verslag/app-projecten.png) | ![De toetsen met een voorbeeld uit TismVR](verslag/app-skills.png) |
+
+Als ik een project aanduid, verandert het beeld ernaast mee. Op mijn [gsm](verslag/app-projecten-gsm.png) kan ik met de pijltjes door de beelden gaan. Ik kan de bedrading op [het model](verslag/app-rover.png) van bovenaf bekijken en inzoomen op het schema. Voor mijn skills heb ik de toetsen aan de muur gebruikt. Bij JavaScript zie je bijvoorbeeld waarvoor ik de bezette tijdstippen ophaalde.
+
+Stel dat iemand mijn reservatiepagina wil bekijken. Dan stuur ik meteen de link naar `/projecten/tismvr`. Die persoon hoeft helemaal niet door de kamer te gaan. React en TanStack Start zorgen ervoor dat de server de tekst van [die pagina](verslag/app-tismvr.png) al meestuurt. Kom je wel via het bureau, dan ga je met de terugknop weer naar de kamer.
+
+De controle in Chrome ging via het scherm en de rover naar de projecten. Ook de downloads, het toetsenbord en de pagina’s zonder JavaScript zijn nagekeken. De [gsm-versie](verslag/app-gsm.png) is in de browser gesimuleerd. Ik wil ook nog op een echte gsm zien hoe vlot de kamer draait.
+
+### Waarom heb ik de pagina’s opgedeeld?
+
+Op mijn skillspagina stond een grote foto van een toetsenbord. Daar kon je eigenlijk weinig uit afleiden. Nu zie je [het reservatieformulier dat ik zelf maakte](verslag/app-skills-volledig.png). Ik leg erbij uit hoe de pagina de bezette uren ophaalt en wat er gebeurt als je bevestigt.
+
+Bij [de Tismrover](verslag/app-tismrover-volledig.png) bleef de foto staan terwijl ik door de tekst scrolde. Ook het 3D-model begon ondertussen te laden. Ik heb de uitleg en de beelden nu per onderwerp bij elkaar gezet. In [de opbouw](verslag/app-opbouw.png) kan je wisselen tussen de foto, het blokschema en de bedrading. In [de opname van de projectpagina](verslag/tismrover-scroll.mp4) zie je ook hoe het model pas wordt opgebouwd als je het wilt draaien. Op een gsm kan je gewoon verder naar beneden vegen, ook als je vinger op de rover staat.
+
+### Wat veranderde er aan de stijl?
+
+Op 15 december kregen de pagina’s de zwarte achtergrond, witte titels en blauwe accenten van de Tismrover.
+
+| 13 december | 15 december |
+| --- | --- |
+| [![Tismrover met de gewone foto naast de uitleg](verslag/app-tismrover.png)](verslag/app-tismrover.png) | [![Tismrover op een zwarte achtergrond met een blauwe draad naar de stappen](verslag/studio-tismrover.png)](verslag/studio-tismrover.png) |
+| [![Het vorige projectoverzicht](verslag/app-projecten.png)](verslag/app-projecten.png) | [![Het projectoverzicht met de rover op een zwarte achtergrond](verslag/studio-projecten.png)](verslag/studio-projecten.png) |
+
+De blauwe draad vertrekt op het breadboard en loopt naar de stappen van de meting. Het nieuwe openingsbeeld is een illustratie die ik met ImageGen op basis van onze foto liet maken. De echte foto staat bij de opdracht. Op [gsm](verslag/studio-tismrover-gsm.png) staan de stappen onder de illustratie.
+
+In de navigatie stond bij Cv nog een downloadicoon. Nu kom je eerst op [een pagina met mijn opleiding](verslag/studio-cv.png). Daar kies je zelf of je de pdf downloadt.
+
+## Wat probeer ik in version2?
+
+Ik wilde ook een portfolio zonder 3D-kamer, waarbij het creatieve in de pagina's zelf zit. Omdat ik graag nieuwe AI-modellen uittest, koos ik AI-agents als thema. Het mocht er alleen niet uitzien als iets dat een AI standaard maakt. Dus geen beige en geen heel donkere achtergrond, wel de kleuren van mijn logo.
+
+| De C wijst de weg | Nee, niet zo |
+| --- | --- |
+| ![De C uit mijn logo wijst een project aan](verslag/zwerm-schets-c.png) | ![Een standaardportfolio wordt weggescheurd](verslag/zwerm-schets-niet-zo.png) |
+
+| Geef een opdracht | De zwerm |
+| --- | --- |
+| ![Een zin waarmee je zelf een opdracht samenstelt](verslag/zwerm-schets-opdracht.png) | ![Mijn portret uit kleine C's](verslag/zwerm-schets-zwerm.png) |
+
+Claude raadde ‘Geef een opdracht’ aan. Ik koos de zwerm. Elke kleine C zoekt zelf een plek en samen vormen ze een beeld.
+
+| Start | Onderweg naar een project | De Tismrover |
+| --- | --- | --- |
+| ![Het startscherm van het prototype](verslag/zwerm-start.png) | ![De C's vliegen naar hun nieuwe plek](verslag/zwerm-onderweg.png) | ![De rover uit C's](verslag/zwerm-tismrover.png) |
+
+Bij elk project zie je eerst het onderwerp, dan [de vraag die ik moest oplossen](verslag/zwerm-tismvr-vraag.png) en daarna [het echte beeld](verslag/zwerm-tismrover-foto.png). In [de opname](verslag/zwerm-overgang.mp4) zie je hoe de vormen in elkaar overgaan. Op [gsm](verslag/zwerm-start-gsm.png) blijft de zwerm bovenaan staan terwijl je leest.
+
+Bij het nakijken zweefde de vlag los boven de rover, omdat de stok op de foto bijna wit is. Die is nu donkerder gemaakt. Op gsm zaten de projectfoto's achter de bovenste balk. Dat is ook opgelost.
+
+### Een nieuw logo en drie kleuren
+
+Ik vond de zwerm goed, maar wilde eerst andere logo's bekijken met een primaire, secundaire en accentkleur. Claude maakte [vijf voorstellen](verslag/logo-overzicht.png) en raadde het vlaggetje aan. Ik koos daarvan alleen de kleuren. Het logo zelf moest iets met KC worden.
+
+| Het voorstel met het vlaggetje | De tweede ronde met KC |
+| --- | --- |
+| ![Een K met een vlaggetje in rood, roze en blauw](verslag/logo-vlag.png) | ![Vier manieren om de K en de C te combineren](verslag/logo-kc.png) |
+
+Claude werkte voorstel C uit en dat logo houd ik. De K snijdt daar een punt uit de C. Diezelfde schuine snede loopt nu door elke pagina en ook de deeltjes van de zwerm hebben die vorm.
+
+| Start | De vraag bij TismVR | Op gsm |
+| --- | --- | --- |
+| ![Het nieuwe startscherm](verslag/kc-start.png) | ![De klok staat op het gekozen uur](verslag/kc-proef-klok.png) | ![De prijs van de tiramisu op gsm](verslag/kc-prijs-gsm.png) |
+
+Bij de vragen kan je nu zelf iets proberen. Je steekt [het draadje vast](verslag/kc-proef-draad.png), kiest een uur, past een prijs aan of zet [spelers afwezig](verslag/kc-proef-veld.png). De zwerm toont wat er verandert. In [de opname](verslag/kc-overgang.mp4) zie je dat bewegen.
+
+| Voor | Na |
+| --- | --- |
+| ![Het bijschrift valt deels achter de blauwe band](verslag/kc-voor-bijschrift.png) | ![Het bijschrift staat volledig naast de band](verslag/kc-na-bijschrift.png) |
+
+Bij de eerste versie liep de schuine band door de bijschriften en viel op gsm een stuk van de titel weg. De donkerblauwe deeltjes waren op het rood ook te flets, met een contrast van 2,4 op 1. Daar staat nu een diepere tint. De automatische controle kijkt deze drie punten sindsdien mee na.
+
+## Wat probeer ik in version3?
+
+In version2 herkende je mij vooral op het startscherm. In deze versie wilde ik echt op mijn hobby ingaan: terwijl je mijn portfolio bezoekt, kan je er geocaches zoeken. Sommige mochten goed verstopt zijn, zodat je bijvoorbeeld een woord moet opentrekken.
+
+| Trek de woorden open | Til de pagina op | Rol het logboek uit |
+| --- | --- | --- |
+| ![Een projectnaam gaat open en er ligt een buisje tussen](verslag/cache-schets-woorden.png) | ![Een foto wordt bij de hoek opgetild](verslag/cache-schets-optillen.png) | ![Een gevouwen strook papier met mijn projecten](verslag/cache-schets-logboek.png) |
+
+Ik koos een combinatie. Je trekt nu woorden open, tilt foto's op en tekent op het einde een gevouwen logboek. Ik gaf zelf weetjes door voor in de buisjes, zoals mijn 10 000 gevonden caches en mijn favoriete project.
+
+| Eerste kleuren (achteraf nagemaakt) | Na mijn opmerking |
+| --- | --- |
+| ![Een groen startscherm met donkere letters](verslag/cache-voor-kleuren.png) | ![Een blauw startscherm met witte letters](verslag/cache-start.png) |
+
+In de eerste versie had bijna elke pagina een eigen kleur: groen, geel, oranje of wit. Dat vond ik te druk. Het beeld links is nagemaakt met de oude kleuren, omdat de eerste screenshot overschreven was. Nu zijn er alleen nog het blauw, het bijna-zwart en het wit van mijn vorige logo.
+
+| Een woord opentrekken | Een foto optillen | Het cijferslot op mijn cv |
+| --- | --- | --- |
+| ![Tussen TISM en ROVER ligt een buisje](verslag/cache-woord.png) | ![Onder de foto van TismVR ligt een buisje](verslag/cache-foto.png) | ![Het slot staat op 2024 en is open](verslag/cache-slot.png) |
+
+In [de opname](verslag/cache-opname.mp4) zie je hoe dat beweegt. Wie niet wil zoeken, opent een project gewoon met een klik. Op [gsm](verslag/cache-start-gsm.png) werkt het met je vinger.
+
+Bij het testen klapte een opgetilde foto meteen weer dicht, omdat de browser de afbeelding zelf begon te verslepen. De losse O was op gsm te klein om vast te nemen en het cijferslot liep op desktop buiten het scherm. Die drie fouten zijn opgelost. De controle zoekt nu bij elke aanpassing alle zeven caches.
+
+### Waarom begint mijn site nu met mezelf?
+
+Het zoeken vond ik echt tof, maar de pagina's lazen niet vlot. De letters waren heel groot en er was te weinig te zien. De projectpagina's vond ik niet mooi.
+
+| Vroeger | Nu |
+| --- | --- |
+| ![Een blauw startscherm met vier projectnamen](verslag/cache-start.png) | ![Een wit startscherm met mijn naam en mijn foto](verslag/thuis-start.png) |
+| ![Een projectpagina met grote letters en een opgetilde foto](verslag/cache-foto.png) | ![De poort van Artrium op een witte projectpagina](verslag/thuis-artrium.png) |
+
+Op de homepage leer je me nu eerst kennen. Je ziet een foto van mij, mijn honden en waar ik geocaches zoek. Daardoor was een aparte pagina over mij niet meer nodig. De [projecten](verslag/thuis-projecten.png) staan op een eigen pagina met grote beelden. De tekst staat op wit en de regels zijn korter.
+
+TismVR is eruit en Artrium staat erin. Dat is mijn favoriete project tot nu toe. Je schuift de poort zelf uit het ticket tot de deuren opengaan. Bij Feest op Tafel kan je een prijs aanpassen en bij KVV Rauw kies je wie er afwezig is. Zo zie je wat ik uitleg ook gebeuren.
+
+| De bosfoto | De honden | Op gsm |
+| --- | --- | --- |
+| ![Een buisje ligt tussen de takken](verslag/thuis-bos.png) | ![De middelste hond krijgt meer plaats](verslag/thuis-honden.png) | ![Mijn naam en foto op gsm](verslag/thuis-gsm.png) |
+
+Er liggen nu acht caches. De laatste zit in het woord logboek, en dat woord maak je met de zeven letters die je eerst vindt. In [de nieuwe opname](verslag/thuis-opname.mp4) zie je alles bewegen.
+
+Tijdens het nakijken liep mijn achternaam eerst onder mijn foto door en stond de poort in een bruin vlak met zichtbare randen. Op een scherm van 320 px was de pagina van Artrium te breed. Dat is aangepast.
+
+## Waarom bouw ik in version4 een Romeinse straat?
+
+Artrium is mijn favoriete project en in het middelbaar volgde ik Latijn. Die twee wilde ik samenbrengen. In version4 open je dus poorten om mijn projecten te zien, net zoals in onze app. Het moest wel een website van nu blijven en geen geschiedenisboek worden.
+
+| De ingang | Dezelfde poort als 3D-model |
+| --- | --- |
+| ![Een witte tempelpoort met mijn naam tegen een rode muur](verslag/romeins-start.png) | ![Een ronde lens toont de lijnen van het 3D-model](verslag/romeins-lens.png) |
+
+De poort op de startpagina is die uit Artrium, met mijn naam op het fries. Als je scrolt, gaan de deuren open en stap je naar binnen. Beweeg je met je muis over de tempel, dan zie je het 3D-model eronder. Romeinse mozaïeken en schermen hebben ook iets gemeen. Ze bouwen allebei een beeld op uit kleine blokjes kleur. Daarom worden de mozaïeken op de site echt steentje per steentje berekend.
+
+| Vier poorten | Feest op Tafel | Onze hond |
+| --- | --- | --- |
+| ![Vier gevels naast elkaar, één deur staat op een kier](verslag/romeins-straat.png) | ![Een mozaïek van een tiramisu op een groene achtergrond](verslag/romeins-feest.png) | ![Een mozaïek van een zwarte hond met de tekst Cave canem](verslag/romeins-hond.png) |
+
+Elk project heeft zijn eigen gevel. In het [atelier](verslag/romeins-atelier.png) maak je van een eigen foto een mozaïek. Mijn nieuwe KC-logo is ook een tempel. Daar komen het brons en het donkerbruin vandaan. Eerst zat er nog blauw in het ontwerp, maar dat was met dit logo niet meer nodig.
+
+Tijdens het nakijken was de rode muur eerst veel te fel. Op [gsm](verslag/romeins-gsm.png) stond het menu over mijn naam op de tempel en in het atelier bleef het mozaïek na 14 steentjes steken. Dat is opgelost. In [de opname](verslag/romeins-opname.mp4) zie je de poorten bewegen. Deze versie is nog niet door iemand anders getest.
+
+Deze versie vind ik echt al tof. Hier werk ik dus aan verder.
+
+### Een stuk van mijn hoofd was weg
+
+| Voor | Na |
+| --- | --- |
+| ![Een mozaïek waarop mijn haar en oor links deels ontbreken](verslag/mozaiek-hoofd-voor.png) | ![Hetzelfde mozaïek met mijn hele hoofd](verslag/mozaiek-hoofd-na.png) |
+
+In het mozaïek achter de poort zag ik dat een stuk van mijn haar en mijn oor ontbrak. Het script had dat mee met de achtergrond weggeknipt. Ik vroeg om dat beter te doen. Claude tekende de omtrek daarna punt per punt over en haalde de lichte rand van de lucht weg.
+
+### Van losse maten naar tokens
+
+In mijn stijlbestand stonden nog veel losse getallen. De bovenruimte van een pagina was bijvoorbeeld op de ene plek hoogstens 4 rem en op de andere 5 of 6 rem. Daar was geen reden voor. Nu heeft elke maat een naam in [tokens.css](src/tokens.css).
+
+| Voor | Na |
+| --- | --- |
+| `padding-block: clamp(2.5rem, 6vw, 6rem)` | `padding-block: var(--space-page)` |
+| `rotateY(38deg)` | `rotateY(var(--door-ajar))` |
+
+Maten die bijna gelijk waren, heb ik samengevoegd. Claude zette ze om en vergeleek alle pagina's voor en na op drie schermbreedtes. De pagina's verschuiven daardoor een klein beetje. De controle zoekt voortaan zelf naar losse waarden.
+
+## Wat heb ik zelf bepaald?
+
+Ik wilde van nul beginnen. Mijn bestaande site tel ik dus ook niet mee als een van de drie ideeën. De vier projecten en mijn cv komen wel van die site. Ik heb gekozen voor de combinatie van mijn hobby’s en de rover in het huis. Bij de andere twee voorstellen heb ik de geocachekaart en de technische tekening gekozen om uit te proberen. De concrete vormgeving en code van deze schetsen zijn met AI gemaakt.
+
+| Eerste voorstel | Herwerkte schets |
+| --- | --- |
+| [![Eerste huis zonder volledige nok](verslag/eerste-huis.png)](verslag/eerste-huis.png) | [![Huis met het volledige dak en de gamehoek](verslag/1-desktop.png)](verslag/1-desktop.png) |
+
+In de eerste illustratie viel de bovenkant van het dak weg en kon het bureau evengoed van iemand anders zijn. In de tweede versie herken je de gamehoek aan de headset en de controller. De rover heeft nu ook rupsbanden en een vlaggetje zoals op [onze foto](verslag/tismrover-foto.jpeg). Het huis is een illustratie. De cameraovergang is in deze schets een zoom op dat beeld.
+
+## Wat liep er mis?
+
+Bij het nakijken van de eerste schermen kwamen al een paar dingen naar boven.
+
+| Voor | Na | Aanpassing |
+| --- | --- | --- |
+| [![Achternaam afgebroken](verslag/voor-naam.png)](verslag/voor-naam.png) | [![Naam in twee regels](verslag/1-desktop.png)](verslag/1-desktop.png) | De laatste letter van Collier stond op een aparte regel. De naam kreeg iets meer breedte en een aangepast lettertype voor het cursieve deel. |
+| [![Huis buiten beeld op gsm](verslag/voor-gsm.png)](verslag/voor-gsm.png) | [![Volledig huis op gsm](verslag/1-gsm.png)](verslag/1-gsm.png) | De afbeelding duwde ook de tekst naar rechts. De kolom blijft nu zo breed als het scherm. Alleen de transparante ruimte rond het huis valt erbuiten. |
+| [![Vlag komt tegen de navigatie](verslag/voor-vlag.png)](verslag/voor-vlag.png) | [![Ruimte boven het vlaggetje](verslag/3-open.png)](verslag/3-open.png) | Bij het uit elkaar halen raakte het vlaggetje de navigatie. De tekening wordt nu een beetje kleiner zodra de onderdelen bewegen. |
+
+Bij het openen van de lokale HTML gaf Chrome eerst geen downloadmelding voor mijn cv. In de lokale versie wordt de download nu uit dezelfde pdf opgebouwd. De drie gedownloade bestanden zijn byte voor byte vergeleken met het origineel.
+
+De automatische controle heeft de navigatie, de vier projecten, het teruggaan, de klikzones en de bediening van de kaart en de rover nagekeken op 320, 390 en 1440 px. De startschermen zijn ook gecontroleerd op tussenmaten en een breed scherm. Deze controles zeggen nog niets over wat iemand uit zichzelf zou aanklikken.
+
+### Wat wil ik nog testen?
+
+Ik wil iemand zonder verdere uitleg vragen om uit te zoeken wat ik zelf voor de reservaties van TismVR gemaakt heb en daarna mijn cv te downloaden. Ik noteer waar die persoon eerst op klikt, waar die twijfelt en wat die achteraf over mijn bijdrage kan vertellen. Daarna kan ik tonen wat ik na de test nog veranderd heb. Er is nog geen gebruikerstest met proefpersonen gebeurd.
+
+## Waar haalde ik inspiratie?
+
+- In mijn schermopname van 9 december, `20261209-1909-15.7765684.mp4`, zie je de overgang naar de monitor en vanaf ongeveer 5,3 seconden de terugweg.
+- In de opgeslagen Instagram-post over [veelvoorkomende AI-kenmerken](https://www.instagram.com/p/Dg0hUeMoUQf/) gaat het om de combinatie van terugkerende elementen. Vandaar ook mijn keuze om pillen en genummerde blokken weg te laten.
+- Het bijschrift over [verschillende manieren om een pagina te openen](https://www.instagram.com/p/DggLclwKmJR/) beschrijft hoe je een klein beeld kan vergroten. Dat idee zit in de overgangen van het huis en de kaart.
+- Bij [de voorbeelden van een exploded view](https://www.instagram.com/p/DgnST0zRoB8/) past de rover goed. De beweging laat hier zien wat er onder de elektronica zit.
+- De [tips rond uitlijning en regellengte](https://www.instagram.com/p/Dg0zpo8BOH1/) komen terug in de korte tekstkolom naast de projectbeelden. De Instagram-bijschriften dienden als inspiratie. Er zijn geen beelden uit de posts overgenomen.
+
+## Welke hulpmiddelen gebruikte ik?
+
+- Claude (Opus 5.5) voor de schetsen, de logovoorstellen, de code en de tekstvoorstellen van version2, version3 en version4, de beeldscripts en het opruimen van de mappen.
+- OpenAI Codex (GPT-6) voor de voorstellen, de webpagina’s, de SVG-tekening, de tekstvoorstellen, de documentatie en het nakijken van de schermen. Mijn eigen portfolio en mijn Tismrover-verslag waren voorbeelden voor de inhoud en schrijfstijl.
+- OpenAI Video Understanding voor de beelden uit mijn schermopname. OpenAI ImageGen voor het huis, de fictieve wandelkaart en het openingsbeeld van de Tismrover. De exacte modelversies van die twee hulpmiddelen werden niet getoond.
+- [Three.js](https://threejs.org/) voor de slaapkamer, de camera en de modellen. De [MIT-licentie](public/THREE-LICENSE.txt) zit bij de code. Codex hielp met de modellen en bediening. Voor het uitzicht buiten is ImageGen gebruikt.
+- React en TanStack Start voor version1 en version4. Voor version4 maakte een script van Claude de gevels in Blender 5.1. Voor version1 is Blender 5.1.2 via Blender MCP gebruikt voor de stoffen en de planten. De texturen kwamen van Poly Haven. Codex hielp met de scripts, de modellen en de belichting.
+- Python om de statische HTML van de schetsen te maken, Playwright met Chrome voor de schermcontroles en screenshots. De herkomst van de projectbeelden en de lettertypes staat in [content.md](content.md).
