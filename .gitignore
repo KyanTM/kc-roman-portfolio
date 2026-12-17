@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.output/
+.tanstack/
+.nitro/
+.vite/
+__pycache__/
+*.blend1
+Thumbs.db
+
+bron/controle/
