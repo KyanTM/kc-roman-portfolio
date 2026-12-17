@@ -10,12 +10,15 @@ export const naarTekst = (buffer) => {
 }
 export const vanTekst = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0)).buffer
 
+const dicht = () => Object.assign(new Error('De muur is niet bereikbaar.'), { dicht: true })
+
 // Een gewone webhost zonder deze dienst antwoordt met een pagina. Dat telt ook als niet bereikbaar.
 export async function vraagMuur(pad = '', opties) {
   let r
-  try { r = await fetch(`/api/muur${pad}`, opties) } catch { throw new Error('De muur is niet bereikbaar. Kijk je verbinding na en probeer opnieuw.') }
-  if (!r.headers.get('content-type')?.includes('json')) throw new Error('De muur is nu niet bereikbaar. Probeer het later opnieuw.')
+  try { r = await fetch(`/api/muur${pad}`, opties) } catch { throw dicht() }
+  if (!r.headers.get('content-type')?.includes('json')) throw dicht()
   const d = await r.json()
+  if (r.status === 500) throw dicht()
   if (!r.ok) throw new Error(d.fout)
   return d
 }

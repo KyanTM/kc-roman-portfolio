@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import Dicht from './Dicht'
 import { MUUR, pak, tekenMozaiek } from './mozaiek'
 import { mijne, naarTekst, vraagMuur, zetMijne } from './muurdata'
 
@@ -32,6 +33,7 @@ export default function Ophangen({ bron, sluit, klaar }) {
   const [akkoord, zetAkkoord] = useState(false)
   const [staat, zetStaat] = useState('leggen') // leggen, klaar, versturen
   const [fout, zetFout] = useState('')
+  const [dicht, zetDicht] = useState(false) // de muur is niet bereikbaar
 
   useEffect(() => {
     const v = venster.current
@@ -65,6 +67,7 @@ export default function Ophangen({ bron, sluit, klaar }) {
     e.preventDefault()
     if (!akkoord) return zetFout('Vink eerst aan dat je mozaïek op de site mag.')
     zetFout('')
+    zetDicht(false)
     zetStaat('versturen')
     const steentjes = naarTekst(pak(mozaiek.current))
     try {
@@ -72,7 +75,8 @@ export default function Ophangen({ bron, sluit, klaar }) {
       zetMijne([{ id, sleutel, naam: naam.trim(), steentjes }, ...mijne()])
       klaar(id)
     } catch (e) {
-      zetFout(e.message)
+      if (e.dicht) zetDicht(true)
+      else zetFout(e.message)
       zetStaat('klaar')
     }
   }
@@ -101,8 +105,9 @@ export default function Ophangen({ bron, sluit, klaar }) {
         </label>
         <p className="klein">Ik bekijk elk mozaïek voor het er hangt. In deze browser kan je het altijd weer weghalen. Lukt dat niet, mail me dan.</p>
         <p className="foutregel" id="ophangfout" role="alert">{fout}</p>
+        <div role="alert">{dicht && <Dicht>Je mozaïek hangt nog niet op. Probeer het zo meteen opnieuw, of sluit dit venster en bewaar het als afbeelding.</Dicht>}</div>
         <div className="knoppen">
-          <button className="knop" type="submit" disabled={staat !== 'klaar'}>{staat === 'versturen' ? 'Wordt opgehangen…' : 'Hang op'}</button>
+          <button className="knop" type="submit" disabled={staat !== 'klaar'}>{staat === 'versturen' ? 'Wordt opgehangen…' : dicht ? 'Probeer opnieuw' : 'Hang op'}</button>
           <button className="knop stil" type="button" onClick={sluit} disabled={staat === 'versturen'}>Sluit</button>
         </div>
       </form>

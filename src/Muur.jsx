@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import Dicht from './Dicht'
 import { MUUR, ontpak, tekenMozaiek } from './mozaiek'
 import { mijne, vanTekst, vraagMuur, zetMijne } from './muurdata'
 
@@ -73,7 +74,7 @@ export default function Muur({ nieuw }) {
       zetBezoekers((l) => l.filter((e) => e.id !== id))
       zetMelding('Je mozaïek is weggehaald.')
       kop.current.focus()
-    } catch (e) { zetMelding(e.message) }
+    } catch (e) { zetMelding(e.dicht ? 'Weghalen lukt nu niet, want de muur is niet bereikbaar. Probeer het zo meteen opnieuw.' : e.message) }
   }
 
   return (
@@ -99,7 +100,7 @@ export default function Muur({ nieuw }) {
       </ul>
       <div className="muurstatus" role="status">
         {staat === 'laden' && <p>De portretten worden opgehangen…</p>}
-        {staat === 'fout' && <p>De portretten van bezoekers laden nu niet. Een mozaïek maken en bewaren lukt wel.</p>}
+        {staat === 'fout' && <Dicht>De andere portretten zie je straks weer. Een mozaïek maken en bewaren lukt wel.</Dicht>}
         {melding && <p>{melding}</p>}
       </div>
       {staat === 'fout' && <div className="knoppen"><button className="knop stil" type="button" onClick={laad}>Probeer opnieuw</button></div>}

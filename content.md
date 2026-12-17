@@ -28,6 +28,7 @@ De site begint met een poort waar mijn naam op staat. Daarachter leer je me kenn
 - **Cave canem** betekent “pas op voor de hond”. Het staat op een bekend mozaïek in Pompeii. Bij mij ligt er een van onze eigen honden.
 - **X met een streep** is in Romeinse cijfers 10 000, het aantal geocaches dat ik al gevonden heb.
 - **Fecit** betekent “heeft dit gemaakt”. Met dat woord ondertekenden Romeinse ambachtslui hun werk.
+- **De poort van Janus** zie je als de muur van bezoekers een storing heeft. Die poort in Rome ging dicht als er vrede was. Augustus schrijft in zijn Res Gestae (hoofdstuk 13) dat de senaat dat in zijn tijd drie keer besliste.
 - **De mijlpalen** op mijn cv stonden langs Romeinse wegen.
 
 ## Wat gebeurt er met je foto in het atelier?

@@ -1,0 +1,2 @@
+# Windows leest een .cmd alleen goed met deze regeleinden
+*.cmd text eol=crlf

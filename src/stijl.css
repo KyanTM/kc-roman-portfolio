@@ -266,6 +266,13 @@ dialog::backdrop { background: var(--veil-dialog); }
 .foutregel { color: var(--accent); font-weight: var(--weight-medium); line-height: var(--leading-snug); }
 .foutregel:empty { display: none; }
 
+/* Storing: een gesloten poort */
+.dicht { display: grid; grid-template-columns: var(--size-door) minmax(0, 1fr); gap: var(--space-m); align-items: center; max-width: var(--measure-wide); padding: var(--space-m); background: var(--panel); line-height: var(--leading-snug); }
+.dicht > div:last-child { display: grid; gap: var(--space-xs); }
+.dichtedeur { display: grid; grid-template-columns: 1fr 1fr; border: var(--size-border) solid var(--color-ochre); border-bottom: 0; }
+.dichtedeur img { width: 100%; }
+.dichtedeur img:last-child { transform: scaleX(-1); }
+
 .verdwaald { min-height: var(--height-lost); align-content: center; justify-items: start; }
 
 /* Voet */
@@ -295,6 +302,8 @@ dialog::backdrop { background: var(--veil-dialog); }
   .werkbank { min-height: var(--size-image-s); padding: var(--space-m); }
 }
 @media (max-width: 34rem) {
+  .dicht { grid-template-columns: minmax(0, 1fr); }
+  .dichtedeur { width: var(--size-door); }
   .portretten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m); }
   .kop { justify-content: center; padding-block: var(--space-xs) 0; padding-inline: var(--space-xs); }
   .welkom p { font-size: var(--text-body); }
