@@ -1,14 +1,16 @@
-// Toont de gebouwde, statische site: npm run preview [poort]
+// Toont de gebouwde site en bewaart de muur van bezoekers: npm run preview [poort]
 import { createServer } from 'node:http'
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { muurApi } from './muur.mjs'
 
 const MAP = resolve(fileURLToPath(new URL('../dist/client', import.meta.url)))
 const POORT = Number(process.argv[2] || 4174)
 const SOORT = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.glb': 'model/gltf-binary', '.json': 'application/json' }
 
-createServer((vraag, antwoord) => {
+createServer(async (vraag, antwoord) => {
+  if (await muurApi(vraag, antwoord)) return
   let pad
   try { pad = decodeURIComponent(new URL(vraag.url, 'http://x').pathname) } catch { pad = '/404' }
   let doel = resolve(join(MAP, pad)), status = 200

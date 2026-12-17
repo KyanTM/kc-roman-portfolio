@@ -91,12 +91,16 @@
   --size-frieze: clamp(2.6rem, 4.6vw, 4.6rem);
   --size-thumbnail: clamp(5rem, 7vw, 6.5rem);
   --size-card-min: 15rem;
+  --size-door: 5.5rem;
+  --size-portrait: 13rem;
+  --size-check: 1.6rem;
   --size-image-s: 22rem;
   --size-image-m: 32rem;
   --size-gate: clamp(20rem, 32vw, 30rem);
   --size-content: 80rem;
   --size-welcome: min(46rem, 50vw);
   --size-dialog: min(96vw, 90rem);
+  --size-dialog-small: min(94vw, 62rem);
   --size-tile: 2rem;
   --size-message: 3.2em;
   --column-numeral: 7rem;

@@ -190,8 +190,9 @@ export async function maakTempel(canvas, { rustig }) {
     const nader = zacht(0, 0.62, p), binnen = zacht(0.5, 1, p)
     const ver = st.smal ? 17.2 : 10.8
     const z = meng(meng(ver, 4.2, nader), st.smal ? -0.9 : -3.6, binnen)
-    const wiebel = (1 - nader) * (rustig ? 0 : 1)
-    camera.position.set((st.smal ? 0 : -1.5) * (1 - nader) + (st.x - 0.5) * 0.7 * wiebel, meng(2.35, 2.45, nader) - (st.y - 0.5) * 0.35 * wiebel, z)
+    // Bij minder beweging blijft de camera staan waar ze ook op het vaste beeld staat
+    const wiebel = 1 - nader, kx = rustig ? 0.62 : st.x, ky = rustig ? 0.45 : st.y
+    camera.position.set((st.smal ? 0 : -1.5) * (1 - nader) + (kx - 0.5) * 0.7 * wiebel, meng(2.35, 2.45, nader) - (ky - 0.5) * 0.35 * wiebel, z)
     camera.lookAt(0, meng(st.smal ? 2.5 : 2.62, 2.5, nader), -2 - binnen * 5)
     // Op een breed scherm staat de poort rechts, op een gsm bovenaan. Tijdens het stappen komt ze in het midden.
     const uitX = st.smal ? 0 : -0.19 * (1 - nader), uitY = st.smal ? 0.115 * (1 - nader) : -0.022 * (1 - nader)

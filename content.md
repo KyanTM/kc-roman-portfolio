@@ -19,6 +19,7 @@ De site begint met een poort waar mijn naam op staat. Daarachter leer je me kenn
 | Feest op Tafel | Toont werk voor een echte klant. Je kan zelf een prijs aanpassen. | Ik leg het scherm naast het datamodel. |
 | KVV Rauw | Toont dat ik ook kan analyseren. | Eén concrete wedstrijd maakt het datamodel duidelijk. |
 | Atelier | Voor wie even wil spelen. Je maakt van een eigen foto een mozaïek. | Een steentje is eigenlijk een pixel. |
+| Muur van bezoekers | Staat onder het atelier, want je hebt eerst een mozaïek nodig. Wie wil, hangt het naast het mijne. | Hier is nog plaats voor jou. |
 | Cv | Voor wie mijn opleiding wil bekijken. | Drie mijlpalen, mijn kennis en de pdf. |
 | Contact | Altijd bereikbaar via het menu. | Mail, GitHub en LinkedIn. |
 
@@ -27,22 +28,19 @@ De site begint met een poort waar mijn naam op staat. Daarachter leer je me kenn
 - **Cave canem** betekent “pas op voor de hond”. Het staat op een bekend mozaïek in Pompeii. Bij mij ligt er een van onze eigen honden.
 - **X met een streep** is in Romeinse cijfers 10 000, het aantal geocaches dat ik al gevonden heb.
 - **Fecit** betekent “heeft dit gemaakt”. Met dat woord ondertekenden Romeinse ambachtslui hun werk.
+- **De poort van Janus** zie je als de muur van bezoekers een storing heeft. Die poort in Rome ging dicht als er vrede was. Augustus schrijft in zijn Res Gestae (hoofdstuk 13) dat de senaat dat in zijn tijd drie keer besliste.
 - **De mijlpalen** op mijn cv stonden langs Romeinse wegen.
 
 ## Wat gebeurt er met je foto in het atelier?
 
-Niets buiten je eigen browser. De steentjes worden op je toestel berekend en er wordt niets verstuurd of bewaard.
+De foto blijft in je eigen browser en de steentjes worden op je toestel berekend. Er wordt pas iets verstuurd als je je mozaïek zelf aan de muur hangt. Dan bewaart de site de steentjes en de naam die je invulde, niet de foto. Dat gebeurt bij Netlify, waar mijn site staat. Iemand die je kent, kan je in het mozaïek wel herkennen. Daarom vraag ik eerst toestemming. Het mozaïek is daarna meteen zichtbaar voor iedereen. In dezelfde browser kan je het zelf weghalen en ongepaste beelden haal ik weg.
 
 ## Nog aan te vullen
 
 - In [cv/taaltesten](cv/taaltesten/) staan mijn resultaten van twee online taaltesten. Voor Engels haalde ik 20 op 25 en raadt Cambridge aan om voor B2 First te oefenen. Voor Frans haalde ik 36 op 40 bij ESL, ongeveer B2. Ze staan nog niet op de site. Het zijn oefentesten en geen certificaten.
 - Ik heb nog een openbare Git-repo nodig, of een die ik met mijn docent deel.
 - Ik kijk na of de tekst over de drie honden klopt.
-- Ik vraag mijn medestudent of Artrium en de museumzaal op mijn site mogen.
-- Ik vraag aan KVV Rauw en Feest op Tafel of ik de beelden publiek mag tonen.
-- In mijn cv staat mijn gsm-nummer. Ik beslis voor publicatie of dat online mag.
 - Er is nog geen gebruikerstest gebeurd. Ik wil vooral weten of iemand zonder uitleg bij een project geraakt.
-- De site staat nog niet online.
 
 ## Bronnen
 

@@ -3,13 +3,17 @@
   python bron/controle.py          alle controles
   python bron/controle.py ingang   maakt de vaste beelden van de ingang opnieuw
 Screenshots komen in bron/controle (niet in Git)."""
+import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import time
 from pathlib import Path
+from tempfile import mkdtemp
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 
 UIT = Path('bron/controle')
@@ -68,15 +72,139 @@ def pagina(br, b, h, **kw):
 
 
 def ingang(br):
-    for naam, b, h in (('ingang', 1600, 900), ('ingang-gsm', 430, 860)):
-        pg = pagina(br, b, h, device_scale_factor=1 if b > 700 else 2)
+    # Breder dan elk gewoon scherm, zodat de hoogte altijd de grootte bepaalt, net als in de 3D-scène
+    for naam, b, h in (('ingang', 2700, 1000), ('ingang-gsm', 816, 860)):
+        pg = pagina(br, b, h, device_scale_factor=1 if b > 1000 else 2)
         pg.goto(URL)
         pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
         pg.add_style_tag(content='.welkom,.kop{visibility:hidden}.toneel::before{display:none}')
         pg.wait_for_timeout(5000)
         pg.screenshot(path=UIT / 'x.png')
-        Image.open(UIT / 'x.png').convert('RGB').save(f'public/beeld/{naam}.webp', quality=82)
+        Image.open(UIT / 'x.png').convert('RGB').save(f'public/beeld/{naam}.webp', quality=80)
         pg.context.close()
+
+
+def beheer(*woorden):
+    subprocess.run(['node', 'scripts/muur.mjs', *woorden], env=OMGEVING, check=True, stdout=subprocess.DEVNULL)
+
+
+def muur(br):
+    pg, ander = pagina(br, 1280, 900), pagina(br, 390, 844)
+    pg.goto(URL + '/atelier')
+    pg.click('text=Gebruik mijn bosfoto')
+    pg.wait_for_selector('.werkbank[data-staat=klaar]', timeout=20000)
+    check(pg.locator('button:text("Hang aan de muur")').count() == 0, 'mijn eigen foto kan op de muur van bezoekers')
+    pg.set_input_files('input[type=file]', 'bron/fotos/hond-zwart.webp')
+    pg.click('button:text("Hang aan de muur")', timeout=20000)
+    knop = pg.locator('.ophangen [type=submit]')
+    pg.wait_for_selector('.ophangen [type=submit]:enabled', timeout=20000)
+    knop.click()
+    check('Vink eerst' in pg.inner_text('#ophangfout'), 'ophangen lukt zonder toestemming')
+    pg.fill('.invoer', '<b>Test</b>')
+    pg.check('.vink input')
+    pg.wait_for_timeout(400)
+    m = pg.evaluate(MEET)
+    check(not (m['klein'] or m['zwak']), f'venster om op te hangen: {m}')
+    pg.screenshot(path=UIT / 'ophangen.png')
+    with pg.expect_request('**/api/muur') as r:
+        knop.click()
+    check(set(json.loads(r.value.post_data)) == {'naam', 'akkoord', 'steentjes'}, 'er wordt meer verstuurd dan de steentjes en de naam')
+    pg.wait_for_selector('.portret[data-id]')
+    nr = pg.get_attribute('.portret[data-id]', 'data-id')
+    check(pg.request.delete(f'{URL}/api/muur/{nr}', headers={'x-sleutel': 'fout'}).status == 403, 'iemand anders kan een mozaïek weghalen')
+    for stuk in ({'naam': 'x', 'akkoord': True, 'steentjes': 'AAAA'}, {'naam': 'x', 'steentjes': ''}, [], {'naam': 'x' * 200000}):
+        check(pg.request.post(f'{URL}/api/muur', data=json.dumps(stuk), headers={'content-type': 'application/json'}).status == 400, f'de muur aanvaardt {str(stuk)[:60]}')
+    beheer()
+    ander.goto(URL + '/atelier')
+    ander.wait_for_selector('.portret[data-id]')
+    check('<b>Test</b>' in ander.inner_text('.portretten') and ander.locator('button:text("Haal weg")').count() == 0, 'een nieuw mozaïek klopt niet bij een ander')
+    m = ander.evaluate(MEET)
+    check(not (m['breed'] or m['klein'] or m['uit'] or m['zwak']), f'muur op gsm: {m}')
+    for wie, naam in ((ander, 'muur-gsm'), (pg, 'muur')):
+        wie.reload()
+        wie.wait_for_selector('.portret[data-id]')
+        wie.locator('.portret[data-id] canvas').scroll_into_view_if_needed()
+        wie.wait_for_timeout(2500)
+        wie.locator('#muur').screenshot(path=UIT / f'{naam}.png')
+    # Met mijn beheerlink kan ik het mozaïek van iemand anders weghalen
+    ander.goto(URL + '/atelier#beheer=fout')
+    ander.reload()
+    ander.on('dialog', lambda d: d.accept())
+    ander.click('button:text("Haal weg")')
+    ander.wait_for_selector('text=Je kan alleen je eigen')
+    fout[:] = [f for f in fout if '403' not in f]
+    ander.goto(URL + '/atelier#beheer=' + (Path(OMGEVING['MUUR_MAP']) / 'sleutel.txt').read_text())
+    ander.wait_for_function("location.hash === '#muur'")
+    ander.click('button:text("Haal weg")')
+    ander.wait_for_selector('text=Het mozaïek is weggehaald')
+    pg.reload()
+    pg.wait_for_selector('.portret.vrij')
+    check(pg.locator('.portret[data-id]').count() == 0 and pg.evaluate("localStorage.getItem('mijn-mozaieken')") == '[]', 'een verwijderd mozaïek blijft bij de bezoeker staan')
+    # Een bezoeker haalt zijn eigen mozaïek weg
+    pg.set_input_files('input[type=file]', 'bron/fotos/hond-zwart.webp')
+    pg.click('button:text("Hang aan de muur")', timeout=20000)
+    pg.check('.vink input')
+    pg.click('.ophangen [type=submit]', timeout=20000)
+    pg.click('.portret[data-id] button')
+    pg.wait_for_selector('text=Het mozaïek is weggehaald')
+    ander.reload()
+    ander.wait_for_selector('.portret.vrij')
+    check(ander.locator('.portret[data-id]').count() == 0, 'een weggehaald mozaïek hangt er nog')
+    pg.context.close()
+    ander.context.close()
+    # Zonder de dienst, bijvoorbeeld op een gewone webhost, blijft de rest werken
+    pg = br.new_page()
+    pg.route('**/api/muur', lambda r: r.fulfill(status=404, content_type='text/html', body='weg'))
+    pg.goto(URL + '/atelier')
+    pg.wait_for_selector('#muur .dicht', timeout=5000)
+    pg.set_input_files('input[type=file]', 'bron/fotos/hond-zwart.webp')
+    pg.click('button:text("Hang aan de muur")', timeout=20000)
+    pg.check('.vink input')
+    pg.click('.ophangen [type=submit]', timeout=20000)
+    pg.wait_for_selector('.ophangen .dicht', timeout=5000)
+    pg.wait_for_timeout(400)  # de knop kleurt zacht terug
+    m = pg.evaluate(MEET)
+    check(not (m['klein'] or m['zwak']), f'melding bij een storing: {m}')
+    pg.locator('.ophangen .dicht').scroll_into_view_if_needed()
+    pg.screenshot(path=UIT / 'dicht.png')
+    pg.set_viewport_size({'width': 320, 'height': 640})
+    m = pg.evaluate(MEET)
+    check(not (m['breed'] or m['uit']), f'melding bij een storing op gsm: {m}')
+    pg.locator('.ophangen .dicht').scroll_into_view_if_needed()
+    pg.screenshot(path=UIT / 'dicht-gsm.png')
+    pg.unroute('**/api/muur')
+    pg.click('.ophangen [type=submit]')
+    pg.wait_for_selector('.portret[data-id]', timeout=5000)
+    check(pg.locator('.dicht').count() == 0, 'de storing blijft staan als de muur weer werkt')
+    pg.set_viewport_size({'width': 1280, 'height': 800})
+    pg.close()
+
+
+def sprong(br):
+    """Het vaste beeld en de 3D-scène moeten op elke schermmaat samenvallen"""
+    for b, h in ((2560, 1080), (1536, 730), (1024, 768), (768, 1024), (390, 844)):
+        pg = pagina(br, b, h)
+        pg.goto(URL)
+        pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
+        pg.add_style_tag(content='.welkom,.kop{visibility:hidden}.toneel::before{display:none}')
+        pg.wait_for_timeout(4000)
+        beelden = []
+        for css in ('.toneel canvas{opacity:1}', '.toneel canvas{display:none}'):
+            pg.add_style_tag(content=css)
+            pg.screenshot(path=UIT / 'x.png')
+            beelden.append(Image.open(UIT / 'x.png').convert('L').resize((b // 4, h // 4)))
+        verschil = ImageStat.Stat(ImageChops.difference(*beelden)).mean[0]
+        check(verschil < 5, f'de ingang verspringt op {b}x{h}: {verschil:.1f}')
+        pg.context.close()
+
+
+def cv(br):
+    pg = pagina(br, 1280, 900)
+    pg.goto(URL + '/cv')
+    with pg.expect_download() as d:
+        pg.click('a[download]')
+    check(d.value.suggested_filename.endswith('.pdf') and Path(d.value.path()).read_bytes() == Path('public/Kyan-Collier-CV-2026.pdf').read_bytes(), 'de gedownloade cv is niet dezelfde als het origineel')
+    pg.context.close()
 
 
 def alles(br):
@@ -163,15 +291,18 @@ def alles(br):
 
 if 'ingang' not in sys.argv:
     tokens()
-server = subprocess.Popen(['node', 'scripts/server.mjs', str(POORT)], stdout=subprocess.DEVNULL)
+# De controle schrijft in een tijdelijke muur, niet in de echte
+OMGEVING = {**os.environ, 'MUUR_MAP': mkdtemp()}
+server = subprocess.Popen(['node', 'scripts/server.mjs', str(POORT)], stdout=subprocess.DEVNULL, env=OMGEVING)
 time.sleep(1)
 try:
     with sync_playwright() as p:
         br = p.chromium.launch(channel='chrome', args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'])
-        ingang(br) if 'ingang' in sys.argv else alles(br)
+        ingang(br) if 'ingang' in sys.argv else (alles(br), sprong(br), cv(br), muur(br))
         br.close()
 finally:
     server.terminate()
+    shutil.rmtree(OMGEVING['MUUR_MAP'], ignore_errors=True)
 if 'ingang' not in sys.argv:
     print('\n'.join(fout) if fout else 'alles in orde')
     sys.exit(bool(fout))

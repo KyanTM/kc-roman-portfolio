@@ -9,3 +9,9 @@ __pycache__/
 Thumbs.db
 
 bron/controle/
+
+# Mozaïeken van bezoekers zijn persoonlijk en horen niet in Git
+/muur/
+
+# Koppeling met mijn Netlify-project
+.netlify/

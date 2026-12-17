@@ -2,7 +2,7 @@
 // npm run mozaieken -- [naam]
 import sharp from 'sharp'
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs'
-import { legMozaiek, hoeken, toeval, VELDEN } from '../src/mozaiek.js'
+import { legMozaiek, hoeken, pak, toeval, VELDEN } from '../src/mozaiek.js'
 
 const LIJST = {
   kyan: { steen: 8.5, deel: 0.1, vaag: 2, breed: 1200 },
@@ -44,19 +44,7 @@ for (const [naam, { breed, ...opties }] of Object.entries(LIJST)) {
     svg += `<path d="${d}" fill="rgb(${r | 0},${g | 0},${b | 0})"/><path d="${d}" fill="url(#g)"/>`
   }
   await sharp(Buffer.from(svg + '</svg>'), { unlimited: true }).webp({ quality: 80 }).toFile(`${UIT}${naam}.webp`)
-  // 10 bytes per steentje: x en y (16 bit), hoek, breedte, hoogte, r, g, b (8 bit)
-  const kop = 8
-  const buf = new ArrayBuffer(kop + m.n * 10)
-  const v = new DataView(buf)
-  v.setUint16(0, m.w, true); v.setUint16(2, m.h, true); v.setUint32(4, m.n, true)
-  for (let i = 0; i < m.n; i++) {
-    const [x, y, hoek, b, l, r, g, bl] = m.steen.subarray(i * VELDEN, i * VELDEN + 8)
-    const o = kop + i * 10
-    v.setUint16(o, Math.max(0, x / m.w) * 65535, true); v.setUint16(o + 2, Math.max(0, y / m.h) * 65535, true)
-    v.setUint8(o + 4, (((hoek / Math.PI) % 1) + 1) % 1 * 255)
-    v.setUint8(o + 5, Math.min(255, b * 10)); v.setUint8(o + 6, Math.min(255, l * 10))
-    v.setUint8(o + 7, r); v.setUint8(o + 8, g); v.setUint8(o + 9, bl)
-  }
+  const buf = pak(m)
   writeFileSync(`${UIT}${naam}.bin`, Buffer.from(buf))
   console.log(naam, m.w + 'x' + m.h, m.n, 'steentjes', Math.round(duur), 'ms', Math.round(buf.byteLength / 1024), 'kB')
 }
