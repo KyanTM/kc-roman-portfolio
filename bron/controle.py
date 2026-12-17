@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 from tempfile import mkdtemp
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 
 UIT = Path('bron/controle')
@@ -72,14 +72,15 @@ def pagina(br, b, h, **kw):
 
 
 def ingang(br):
-    for naam, b, h in (('ingang', 1600, 900), ('ingang-gsm', 430, 860)):
-        pg = pagina(br, b, h, device_scale_factor=1 if b > 700 else 2)
+    # Breder dan elk gewoon scherm, zodat de hoogte altijd de grootte bepaalt, net als in de 3D-scène
+    for naam, b, h in (('ingang', 2700, 1000), ('ingang-gsm', 816, 860)):
+        pg = pagina(br, b, h, device_scale_factor=1 if b > 1000 else 2)
         pg.goto(URL)
         pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
         pg.add_style_tag(content='.welkom,.kop{visibility:hidden}.toneel::before{display:none}')
         pg.wait_for_timeout(5000)
         pg.screenshot(path=UIT / 'x.png')
-        Image.open(UIT / 'x.png').convert('RGB').save(f'public/beeld/{naam}.webp', quality=82)
+        Image.open(UIT / 'x.png').convert('RGB').save(f'public/beeld/{naam}.webp', quality=80)
         pg.context.close()
 
 
@@ -177,6 +178,24 @@ def muur(br):
     check(pg.locator('.dicht').count() == 0, 'de storing blijft staan als de muur weer werkt')
     pg.set_viewport_size({'width': 1280, 'height': 800})
     pg.close()
+
+
+def sprong(br):
+    """Het vaste beeld en de 3D-scène moeten op elke schermmaat samenvallen"""
+    for b, h in ((2560, 1080), (1536, 730), (1024, 768), (768, 1024), (390, 844)):
+        pg = pagina(br, b, h)
+        pg.goto(URL)
+        pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
+        pg.add_style_tag(content='.welkom,.kop{visibility:hidden}.toneel::before{display:none}')
+        pg.wait_for_timeout(4000)
+        beelden = []
+        for css in ('.toneel canvas{opacity:1}', '.toneel canvas{display:none}'):
+            pg.add_style_tag(content=css)
+            pg.screenshot(path=UIT / 'x.png')
+            beelden.append(Image.open(UIT / 'x.png').convert('L').resize((b // 4, h // 4)))
+        verschil = ImageStat.Stat(ImageChops.difference(*beelden)).mean[0]
+        check(verschil < 5, f'de ingang verspringt op {b}x{h}: {verschil:.1f}')
+        pg.context.close()
 
 
 def cv(br):
@@ -279,7 +298,7 @@ time.sleep(1)
 try:
     with sync_playwright() as p:
         br = p.chromium.launch(channel='chrome', args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'])
-        ingang(br) if 'ingang' in sys.argv else (alles(br), cv(br), muur(br))
+        ingang(br) if 'ingang' in sys.argv else (alles(br), sprong(br), cv(br), muur(br))
         br.close()
 finally:
     server.terminate()

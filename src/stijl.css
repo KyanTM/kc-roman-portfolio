@@ -67,6 +67,8 @@ a:hover { text-decoration-color: currentColor; }
 .ingang { position: relative; height: var(--height-entrance); }
 .toneel { position: sticky; top: 0; height: var(--height-stage); min-height: var(--height-stage-min); overflow: hidden; }
 .toneel .stil, .toneel canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Het vaste beeld valt samen met de 3D-scène: de poort staat op 69% (zie zetCamera in tempel.js) en de hoogte bepaalt de grootte */
+.toneel img { object-position: 69% 50%; }
 .toneel .stil:not(img) { position: static; width: auto; height: auto; }
 .toneel canvas { opacity: 0; transition: opacity var(--time-slow); touch-action: pan-y; }
 [data-staat='klaar'] .toneel canvas { opacity: 1; }
@@ -339,3 +341,5 @@ dialog::backdrop { background: var(--veil-dialog); }
   .welkom .knoppen, .ticketpoort label, .greep { display: none; }
 }
 @media print { .ingang { height: auto; } .kop, .strook { display: none; } }
+/* Dezelfde grens als st.smal in tempel.js: hier staat de poort in het midden */
+@media (max-aspect-ratio: 95/100) { .toneel img { object-position: 50% 50%; } }
