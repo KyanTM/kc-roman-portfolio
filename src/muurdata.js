@@ -3,6 +3,17 @@ const PLEK = 'mijn-mozaieken'
 export const mijne = () => { try { return JSON.parse(localStorage.getItem(PLEK)) ?? [] } catch { return [] } }
 export const zetMijne = (l) => { try { localStorage.setItem(PLEK, JSON.stringify(l)) } catch { /* vol of geblokkeerd: de muur werkt ook zonder */ } }
 
+// Mijn beheerlink eindigt op #beheer=... Dat deel gaat nooit mee naar de server en verdwijnt meteen uit de adresbalk.
+const BEHEER = 'muur-beheer'
+export function beheer() {
+  const s = location.hash.match(/^#beheer=(\w+)$/)?.[1]
+  try {
+    if (s) { localStorage.setItem(BEHEER, s); history.replaceState(history.state, '', `${location.pathname}#muur`) }
+    return localStorage.getItem(BEHEER) ?? s ?? ''
+  } catch { return s ?? '' }
+}
+export const stopBeheer = () => { try { localStorage.removeItem(BEHEER) } catch { /* er was niets bewaard */ } }
+
 export const naarTekst = (buffer) => {
   let s = ''
   for (const b of new Uint8Array(buffer)) s += String.fromCharCode(b)

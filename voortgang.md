@@ -226,7 +226,7 @@ Ik wilde dat bezoekers ook zelf op een muur kunnen komen. Je maakt in het atelie
 | --- | --- |
 | ![Een venster met mijn gezicht als mozaïek in een gouden lijst](verslag/muur-ophangen.png) | ![Mijn portret naast een testfoto van onze hond](verslag/muur-gsm.png) |
 
-Claude stelde voor om de foto in de browser te houden en alleen de steentjes te versturen. Elk mozaïek wacht eerst op mijn goedkeuring. Bij de eerste test was de muur te breed voor een gsm. Dat is opgelost. De muur werkt nu op mijn computer en staat nog niet online.
+Claude stelde voor om de foto in de browser te houden en alleen de steentjes te versturen. In het eerste voorstel moest ik elk mozaïek goedkeuren. Dat vond ik niet nodig. Nu hangt een mozaïek er direct en kan ik achteraf een ongepast beeld weghalen. Bij de eerste test was de muur te breed voor een gsm. Dat is opgelost. De muur werkt nu op mijn computer en staat nog niet online.
 
 ### Van losse maten naar tokens
 

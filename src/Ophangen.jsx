@@ -103,7 +103,7 @@ export default function Ophangen({ bron, sluit, klaar }) {
           <input type="checkbox" checked={akkoord} aria-describedby="ophangfout" aria-invalid={!!fout && !akkoord} onChange={(e) => { zetAkkoord(e.target.checked); zetFout('') }} />
           <span>Ik sta zelf op deze foto en iedereen mag mijn mozaïek en naam op deze site zien.</span>
         </label>
-        <p className="klein">Ik bekijk elk mozaïek voor het er hangt. In deze browser kan je het altijd weer weghalen. Lukt dat niet, mail me dan.</p>
+        <p className="klein">Je mozaïek hangt meteen voor iedereen. In deze browser kan je het altijd weer weghalen. Ongepaste beelden haal ik zelf weg.</p>
         <p className="foutregel" id="ophangfout" role="alert">{fout}</p>
         <div role="alert">{dicht && <Dicht>Je mozaïek hangt nog niet op. Probeer het zo meteen opnieuw, of sluit dit venster en bewaar het als afbeelding.</Dicht>}</div>
         <div className="knoppen">

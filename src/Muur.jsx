@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Dicht from './Dicht'
 import { MUUR, ontpak, tekenMozaiek } from './mozaiek'
-import { mijne, vanTekst, vraagMuur, zetMijne } from './muurdata'
+import { beheer, mijne, stopBeheer, vanTekst, vraagMuur, zetMijne } from './muurdata'
 
 const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -39,6 +39,7 @@ export default function Muur({ nieuw }) {
   const [staat, zetStaat] = useState('laden') // laden, klaar, fout
   const [bezoekers, zetBezoekers] = useState([])
   const [melding, zetMelding] = useState('')
+  const [baas, zetBaas] = useState('') // mijn beheersleutel, leeg bij een gewone bezoeker
   const lijst = useRef(null)
   const kop = useRef(null)
 
@@ -48,18 +49,21 @@ export default function Muur({ nieuw }) {
     const eigen = mijne()
     try {
       const hangt = await vraagMuur()
-      const wacht = await Promise.all(eigen.filter((e) => !hangt.some((h) => h.id === e.id)).map(async (e) => ({ ...e, staat: (await vraagMuur(`/${e.id}`)).staat })))
-      // Keurde ik een mozaïek af, dan verdwijnt het ook bij de bezoeker zelf
-      const weg = wacht.filter((w) => w.staat === 'weg').map((w) => w.id)
+      // Van mijn eigen mozaïeken hou ik alleen bij wat er nog hangt
+      const rest = await Promise.all(eigen.filter((e) => !hangt.some((h) => h.id === e.id)).map(async (e) => ({ ...e, ...(await vraagMuur(`/${e.id}`)) })))
+      const weg = rest.filter((r) => !r.hangt).map((r) => r.id)
       if (weg.length) zetMijne(mijne().filter((e) => !weg.includes(e.id)))
-      zetBezoekers([
-        ...wacht.filter((w) => w.staat !== 'weg').map((w) => ({ ...w, wacht: w.staat === 'wacht' })),
-        ...hangt.map((h) => ({ ...h, sleutel: eigen.find((e) => e.id === h.id)?.sleutel })),
-      ])
+      zetBezoekers(hangt.map((h) => ({ ...h, sleutel: eigen.find((e) => e.id === h.id)?.sleutel })))
       zetStaat('klaar')
     } catch { zetStaat('fout') }
   }, [])
   useEffect(() => { laad() }, [laad, nieuw])
+  useEffect(() => {
+    const kijk = () => zetBaas(beheer())
+    kijk()
+    addEventListener('hashchange', kijk)
+    return () => removeEventListener('hashchange', kijk)
+  }, [])
   useEffect(() => {
     if (!nieuw || staat !== 'klaar') return
     const el = lijst.current.querySelector(`[data-id="${nieuw}"]`)
@@ -67,12 +71,13 @@ export default function Muur({ nieuw }) {
     el?.scrollIntoView({ block: 'center', behavior: rustig() ? 'auto' : 'smooth' })
   }, [nieuw, staat])
 
-  const haalWeg = async ({ id, sleutel }) => {
+  const haalWeg = async ({ id, naam, sleutel }) => {
+    if (!sleutel && !confirm(`Haal je het mozaïek van ${naam || 'deze bezoeker'} voorgoed weg?`)) return
     try {
-      await vraagMuur(`/${id}`, { method: 'DELETE', headers: { 'x-sleutel': sleutel } })
+      await vraagMuur(`/${id}`, { method: 'DELETE', headers: { 'x-sleutel': sleutel ?? '', 'x-beheer': baas } })
       zetMijne(mijne().filter((e) => e.id !== id))
       zetBezoekers((l) => l.filter((e) => e.id !== id))
-      zetMelding('Je mozaïek is weggehaald.')
+      zetMelding('Het mozaïek is weggehaald.')
       kop.current.focus()
     } catch (e) { zetMelding(e.dicht ? 'Weghalen lukt nu niet, want de muur is niet bereikbaar. Probeer het zo meteen opnieuw.' : e.message) }
   }
@@ -92,8 +97,7 @@ export default function Muur({ nieuw }) {
           <li className="portret" key={b.id} data-id={b.id} tabIndex={-1}>
             <Portret steentjes={b.steentjes} naam={b.naam} />
             <p>{b.naam || 'Een bezoeker'}</p>
-            {b.wacht && <p className="klein">Alleen jij ziet dit, tot ik het goedkeur.</p>}
-            {b.sleutel && <button className="knop stil" type="button" onClick={() => haalWeg(b)}>Haal weg</button>}
+            {(b.sleutel || baas) && <button className="knop stil" type="button" onClick={() => haalWeg(b)}>Haal weg</button>}
           </li>
         ))}
         {staat === 'klaar' && <li className="portret vrij"><div><p>Hier is nog plaats voor jou.</p></div></li>}
@@ -103,6 +107,7 @@ export default function Muur({ nieuw }) {
         {staat === 'fout' && <Dicht>De andere portretten zie je straks weer. Een mozaïek maken en bewaren lukt wel.</Dicht>}
         {melding && <p>{melding}</p>}
       </div>
+      {baas && <div className="knoppen"><button className="knop stil" type="button" onClick={() => { stopBeheer(); zetBaas('') }}>Stop met beheren</button></div>}
       {staat === 'fout' && <div className="knoppen"><button className="knop stil" type="button" onClick={laad}>Probeer opnieuw</button></div>}
     </section>
   )

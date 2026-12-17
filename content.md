@@ -33,7 +33,7 @@ De site begint met een poort waar mijn naam op staat. Daarachter leer je me kenn
 
 ## Wat gebeurt er met je foto in het atelier?
 
-De foto blijft in je eigen browser en de steentjes worden op je toestel berekend. Er wordt pas iets verstuurd als je je mozaïek zelf aan de muur hangt. Dan bewaart de site de steentjes en de naam die je invulde, niet de foto. Iemand die je kent, kan je in het mozaïek wel herkennen. Daarom vraag ik eerst toestemming en bekijk ik elk mozaïek voor het zichtbaar wordt. In dezelfde browser kan je het zelf weghalen.
+De foto blijft in je eigen browser en de steentjes worden op je toestel berekend. Er wordt pas iets verstuurd als je je mozaïek zelf aan de muur hangt. Dan bewaart de site de steentjes en de naam die je invulde, niet de foto. Iemand die je kent, kan je in het mozaïek wel herkennen. Daarom vraag ik eerst toestemming. Het mozaïek is daarna meteen zichtbaar voor iedereen. In dezelfde browser kan je het zelf weghalen en ongepaste beelden haal ik weg.
 
 ## Nog aan te vullen
 

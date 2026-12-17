@@ -38,7 +38,7 @@ Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’
 ## De muur van bezoekers
 
 - Een foto verlaat de browser nooit. Alleen de steentjes en de naam worden verstuurd, en pas na een vinkje.
-- Niets is zichtbaar voor ik het goedkeur. `npm run muur` toont wat er wacht. Met `npm run muur -- goed <id>` hang ik het op, met `npm run muur -- weg <id>` gooi ik het weg.
+- Een mozaïek hangt er meteen, zonder goedkeuring. `npm run muur` toont mijn geheime beheerlink. Daarmee krijgt elk mozaïek een knop ‘Haal weg’. Zet die link nooit in Git of in een verslag.
 - Hang er nooit verzonnen bezoekers op, ook niet als voorbeeld.
 
 ## Iets nieuws toevoegen
