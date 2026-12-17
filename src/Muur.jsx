@@ -5,20 +5,22 @@ import { beheer, mijne, stopBeheer, vanTekst, vraagMuur, zetMijne } from './muur
 
 const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// Legt de steentjes zodra het portret in beeld komt
-function Portret({ steentjes, naam }) {
+// Haalt het mozaïek op zodra het portret in beeld komt en legt dan de steentjes
+function Portret({ id, naam }) {
   const doek = useRef(null)
+  const [mis, zetMis] = useState(false)
   useEffect(() => {
     const c = doek.current
-    let m, loop = 0
-    try { m = ontpak(vanTekst(steentjes)) } catch { return }
+    if (!c) return
+    let loop = 0, weg = false
     const voeg = getComputedStyle(c).getPropertyValue('--color-grout')
     const ctx = c.getContext('2d')
     ctx.fillStyle = voeg
     ctx.fillRect(0, 0, c.width, c.height)
-    const kijk = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return
-      kijk.disconnect()
+    const leg = async () => {
+      let m
+      try { m = ontpak(vanTekst((await vraagMuur(`/${id}`)).steentjes)) } catch { if (!weg) zetMis(true); return }
+      if (weg) return
       const begin = performance.now()
       let i = 0
       const stap = (nu) => {
@@ -28,10 +30,16 @@ function Portret({ steentjes, naam }) {
         if (i < m.n) loop = requestAnimationFrame(stap)
       }
       loop = requestAnimationFrame(stap)
+    }
+    const kijk = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      kijk.disconnect()
+      leg()
     }, { threshold: 0.2 })
     kijk.observe(c)
-    return () => { kijk.disconnect(); cancelAnimationFrame(loop) }
-  }, [steentjes])
+    return () => { weg = true; kijk.disconnect(); cancelAnimationFrame(loop) }
+  }, [id, mis])
+  if (mis) return <div className="mislukt"><button className="knop stil" type="button" onClick={() => zetMis(false)}>Laad opnieuw</button></div>
   return <canvas ref={doek} width={MUUR.w * 1.5} height={MUUR.h * 1.5} role="img" aria-label={naam ? `Mozaïek van ${naam}` : 'Mozaïek van een bezoeker'} />
 }
 
@@ -50,7 +58,7 @@ export default function Muur({ nieuw }) {
     try {
       const hangt = await vraagMuur()
       // Van mijn eigen mozaïeken hou ik alleen bij wat er nog hangt
-      const rest = await Promise.all(eigen.filter((e) => !hangt.some((h) => h.id === e.id)).map(async (e) => ({ ...e, ...(await vraagMuur(`/${e.id}`)) })))
+      const rest = await Promise.all(eigen.filter((e) => !hangt.some((h) => h.id === e.id)).map(async (e) => ({ ...e, ...(await vraagMuur(`/${e.id}`, { cache: 'no-store' })) })))
       const weg = rest.filter((r) => !r.hangt).map((r) => r.id)
       if (weg.length) zetMijne(mijne().filter((e) => !weg.includes(e.id)))
       zetBezoekers(hangt.map((h) => ({ ...h, sleutel: eigen.find((e) => e.id === h.id)?.sleutel })))
@@ -95,7 +103,7 @@ export default function Muur({ nieuw }) {
         </li>
         {bezoekers.map((b) => (
           <li className="portret" key={b.id} data-id={b.id} tabIndex={-1}>
-            <Portret steentjes={b.steentjes} naam={b.naam} />
+            <Portret id={b.id} naam={b.naam} />
             <p>{b.naam || 'Een bezoeker'}</p>
             {(b.sleutel || baas) && <button className="knop stil" type="button" onClick={() => haalWeg(b)}>Haal weg</button>}
           </li>

@@ -72,7 +72,7 @@ export default function Ophangen({ bron, sluit, klaar }) {
     const steentjes = naarTekst(pak(mozaiek.current))
     try {
       const { id, sleutel } = await vraagMuur('', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ naam, akkoord, steentjes }) })
-      zetMijne([{ id, sleutel, naam: naam.trim(), steentjes }, ...mijne()])
+      zetMijne([{ id, sleutel }, ...mijne()])
       klaar(id)
     } catch (e) {
       if (e.dicht) zetDicht(true)

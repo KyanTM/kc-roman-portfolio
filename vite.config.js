@@ -3,7 +3,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import react from '@vitejs/plugin-react'
 import { muurApi } from './scripts/muur.mjs'
 
-// Elke pagina wordt bij het bouwen als HTML weggeschreven in dist/client. Een gewone webhost volstaat.
+// Elke pagina wordt bij het bouwen als HTML weggeschreven in dist/client. Alleen de muur heeft de functies in netlify nodig.
 export default defineConfig({
   server: { host: '127.0.0.1', port: 5284, strictPort: true },
   plugins: [

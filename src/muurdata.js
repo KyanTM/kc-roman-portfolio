@@ -27,6 +27,7 @@ const dicht = () => Object.assign(new Error('De muur is niet bereikbaar.'), { di
 export async function vraagMuur(pad = '', opties) {
   let r
   try { r = await fetch(`/api/muur${pad}`, opties) } catch { throw dicht() }
+  if (r.status === 429) throw new Error('Je hing net al enkele mozaïeken op. Wacht enkele minuten en probeer het opnieuw.')
   if (!r.headers.get('content-type')?.includes('json')) throw dicht()
   const d = await r.json()
   if (r.status === 500) throw dicht()
