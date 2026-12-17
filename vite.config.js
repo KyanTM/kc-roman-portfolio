@@ -9,7 +9,8 @@ export default defineConfig({
   plugins: [
     // De muur van bezoekers werkt ook tijdens npm run dev
     { name: 'muur', configureServer: (s) => { s.middlewares.use(async (vraag, antwoord, verder) => { if (!(await muurApi(vraag, antwoord))) verder() }) } },
-    tanstackStart({ prerender: { enabled: true, crawlLinks: true, failOnError: true }, pages: [{ path: '/404' }] }),
+    // Een link naar een bestand, zoals mijn cv, is geen pagina. Zonder filter overschrijft de build de pdf met kapotte tekst.
+    tanstackStart({ prerender: { enabled: true, crawlLinks: true, failOnError: true, filter: ({ path }) => !/\.\w+$/.test(path) }, pages: [{ path: '/404' }] }),
     react(),
   ],
 })

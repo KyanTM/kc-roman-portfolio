@@ -179,6 +179,15 @@ def muur(br):
     pg.close()
 
 
+def cv(br):
+    pg = pagina(br, 1280, 900)
+    pg.goto(URL + '/cv')
+    with pg.expect_download() as d:
+        pg.click('a[download]')
+    check(d.value.suggested_filename.endswith('.pdf') and Path(d.value.path()).read_bytes() == Path('public/Kyan-Collier-CV-2026.pdf').read_bytes(), 'de gedownloade cv is niet dezelfde als het origineel')
+    pg.context.close()
+
+
 def alles(br):
     for b, h in ((1440, 900), (1920, 1080), (1024, 640), (768, 1024), (390, 844), (320, 640)):
         pg = pagina(br, b, h, has_touch=b < 800)
@@ -270,7 +279,7 @@ time.sleep(1)
 try:
     with sync_playwright() as p:
         br = p.chromium.launch(channel='chrome', args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'])
-        ingang(br) if 'ingang' in sys.argv else (alles(br), muur(br))
+        ingang(br) if 'ingang' in sys.argv else (alles(br), cv(br), muur(br))
         br.close()
 finally:
     server.terminate()
