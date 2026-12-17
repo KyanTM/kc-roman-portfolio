@@ -242,6 +242,30 @@ dialog::backdrop { background: var(--veil-dialog); }
 .werkbank[data-staat='bezig']::before { content: ''; width: min(60%, var(--size-image-s)); aspect-ratio: 1; background: conic-gradient(var(--color-bronze) 25%, transparent 0 50%, var(--color-bronze) 0 75%, transparent 0) 0 0 / var(--size-tile) var(--size-tile); animation: leggen var(--time-lay) steps(6) infinite alternate; }
 @keyframes leggen { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
+/* Muur van bezoekers: portretten in een gouden lijst, zoals achter de poort */
+.muur { grid-template-columns: minmax(0, 1fr); }
+.portretten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-portrait)), 1fr)); gap: var(--space-l); align-items: start; }
+.portret { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); justify-items: center; text-align: center; }
+.portret:focus { outline: none; }
+.portret :is(img, canvas, div) { width: 100%; aspect-ratio: 3 / 4; border: var(--size-border-thick) solid var(--color-ochre); box-shadow: var(--shadow-frame); }
+.portret p { font-weight: var(--weight-strong); overflow-wrap: anywhere; }
+.portret .klein { font-weight: var(--weight-body); line-height: var(--leading-snug); }
+.portret.vrij div { display: grid; place-items: center; padding: var(--space-m); border-style: dashed; box-shadow: none; background: var(--panel); }
+.ophangen { width: var(--size-dialog-small); }
+.ophangen[open] { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-l); align-items: center; padding: var(--space-l); overflow: auto; }
+.ophangen canvas { width: 100%; border: var(--size-border-thick) solid var(--color-ochre); box-shadow: var(--shadow-frame); background: var(--color-grout); }
+.ophangen form { display: grid; gap: var(--space-s); width: 100%; }
+.ophangen h2 { font-size: var(--text-sub); }
+.ophangen label { display: grid; font-weight: var(--weight-medium); }
+.invoer { width: 100%; min-height: var(--size-hit); padding: 0 var(--space-s); border: var(--size-line) solid var(--color-umber); border-radius: 0; background: transparent; }
+.ophangen .vink { grid-template-columns: var(--size-hit) minmax(0, 1fr); align-items: center; gap: var(--space-xs); line-height: var(--leading-snug); cursor: pointer; }
+.vink input { appearance: none; display: grid; place-items: center; width: var(--size-hit); height: var(--size-hit); margin: 0; cursor: pointer; }
+.vink input::before { content: ''; width: var(--size-check); height: var(--size-check); border: var(--size-line) solid var(--color-umber); }
+.vink input:checked::before { background: var(--accent); box-shadow: inset 0 0 0 var(--size-border) var(--color-plaster); }
+.vink input[aria-invalid='true']::before { border-color: var(--accent); }
+.foutregel { color: var(--accent); font-weight: var(--weight-medium); line-height: var(--leading-snug); }
+.foutregel:empty { display: none; }
+
 .verdwaald { min-height: var(--height-lost); align-content: center; justify-items: start; }
 
 /* Voet */
@@ -266,9 +290,12 @@ dialog::backdrop { background: var(--veil-dialog); }
   .gebruikt a > * { grid-column: 1; }
   .gebruikt img { grid-column: 2; grid-row: 1 / span 3; }
   .ticketpoort .podium :is(img, canvas) { aspect-ratio: 1; object-fit: cover; }
+  .ophangen[open] { grid-template-columns: minmax(0, 1fr); padding: var(--space-m); gap: var(--space-m); justify-items: center; }
+  .ophangen canvas { width: min(70%, var(--size-portrait)); }
   .werkbank { min-height: var(--size-image-s); padding: var(--space-m); }
 }
 @media (max-width: 34rem) {
+  .portretten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m); }
   .kop { justify-content: center; padding-block: var(--space-xs) 0; padding-inline: var(--space-xs); }
   .welkom p { font-size: var(--text-body); }
   .merk { align-self: center; }

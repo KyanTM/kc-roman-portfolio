@@ -209,6 +209,34 @@ export function legMozaiek(beeld, { steen = 7, deel = 0.12, fijn = null, mengsel
   return { w, h, n: uit.length / VELDEN, steen: Float32Array.from(uit) }
 }
 
+// Formaat van een mozaïek op de muur van bezoekers
+export const MUUR = { w: 420, h: 560, max: 9000 }
+
+// 10 bytes per steentje: x en y (16 bit), hoek, breedte, hoogte, r, g, b (8 bit)
+export function pak(m) {
+  const v = new DataView(new ArrayBuffer(8 + m.n * 10))
+  v.setUint16(0, m.w, true); v.setUint16(2, m.h, true); v.setUint32(4, m.n, true)
+  for (let i = 0; i < m.n; i++) {
+    const [x, y, hoek, b, l, r, g, bl] = m.steen.subarray(i * VELDEN, i * VELDEN + 8)
+    const o = 8 + i * 10
+    v.setUint16(o, Math.max(0, x / m.w) * 65535, true); v.setUint16(o + 2, Math.max(0, y / m.h) * 65535, true)
+    v.setUint8(o + 4, (((hoek / Math.PI) % 1) + 1) % 1 * 255)
+    v.setUint8(o + 5, Math.min(255, b * 10)); v.setUint8(o + 6, Math.min(255, l * 10))
+    v.setUint8(o + 7, r); v.setUint8(o + 8, g); v.setUint8(o + 9, bl)
+  }
+  return v.buffer
+}
+export function ontpak(buffer) {
+  const v = new DataView(buffer)
+  const w = v.getUint16(0, true), h = v.getUint16(2, true), n = v.getUint32(4, true)
+  const steen = new Float32Array(n * VELDEN)
+  for (let i = 0; i < n; i++) {
+    const o = 8 + i * 10, u = (j) => v.getUint8(o + j)
+    steen.set([v.getUint16(o, true) / 65535 * w, v.getUint16(o + 2, true) / 65535 * h, u(4) / 255 * Math.PI, u(5) / 10, u(6) / 10, u(7), u(8), u(9), 0], i * VELDEN)
+  }
+  return { w, h, n, steen }
+}
+
 // De vier hoeken van een steentje. Elke steen is een beetje anders gekapt.
 export function hoeken(m, i, R) {
   const [x, y, hoek, b, l] = m.steen.subarray(i * VELDEN, i * VELDEN + 5)

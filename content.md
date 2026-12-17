@@ -19,6 +19,7 @@ De site begint met een poort waar mijn naam op staat. Daarachter leer je me kenn
 | Feest op Tafel | Toont werk voor een echte klant. Je kan zelf een prijs aanpassen. | Ik leg het scherm naast het datamodel. |
 | KVV Rauw | Toont dat ik ook kan analyseren. | Eén concrete wedstrijd maakt het datamodel duidelijk. |
 | Atelier | Voor wie even wil spelen. Je maakt van een eigen foto een mozaïek. | Een steentje is eigenlijk een pixel. |
+| Muur van bezoekers | Staat onder het atelier, want je hebt eerst een mozaïek nodig. Wie wil, hangt het naast het mijne. | Hier is nog plaats voor jou. |
 | Cv | Voor wie mijn opleiding wil bekijken. | Drie mijlpalen, mijn kennis en de pdf. |
 | Contact | Altijd bereikbaar via het menu. | Mail, GitHub en LinkedIn. |
 
@@ -31,10 +32,11 @@ De site begint met een poort waar mijn naam op staat. Daarachter leer je me kenn
 
 ## Wat gebeurt er met je foto in het atelier?
 
-Niets buiten je eigen browser. De steentjes worden op je toestel berekend en er wordt niets verstuurd of bewaard.
+De foto blijft in je eigen browser en de steentjes worden op je toestel berekend. Er wordt pas iets verstuurd als je je mozaïek zelf aan de muur hangt. Dan bewaart de site de steentjes en de naam die je invulde, niet de foto. Iemand die je kent, kan je in het mozaïek wel herkennen. Daarom vraag ik eerst toestemming en bekijk ik elk mozaïek voor het zichtbaar wordt. In dezelfde browser kan je het zelf weghalen.
 
 ## Nog aan te vullen
 
+- De muur van bezoekers werkt op mijn computer. Online heeft ze een host nodig die Node.js draait en bestanden bewaart. Die keuze moet ik nog maken.
 - In [cv/taaltesten](cv/taaltesten/) staan mijn resultaten van twee online taaltesten. Voor Engels haalde ik 20 op 25 en raadt Cambridge aan om voor B2 First te oefenen. Voor Frans haalde ik 36 op 40 bij ESL, ongeveer B2. Ze staan nog niet op de site. Het zijn oefentesten en geen certificaten.
 - Ik heb nog een openbare Git-repo nodig, of een die ik met mijn docent deel.
 - Ik kijk na of de tekst over de drie honden klopt.

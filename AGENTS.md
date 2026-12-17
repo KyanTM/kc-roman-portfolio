@@ -16,7 +16,7 @@ De oudere versies staan in de map `Portfolio-backup`, naast deze map. Pas daar n
 - Lopende tekst is minstens 18 px en een regel blijft kort. Gebeitelde hoofdletters (Cinzel) zijn er alleen voor opschriften en Romeinse cijfers.
 - Deze stijl hou ik. Verbeter wat er staat en begin niet opnieuw. Wil je van richting veranderen, toon me dan eerst een voorstel.
 - Openen is een extraatje. Elke poort is een gewone link, het menu is altijd bereikbaar en alle tekst staat in de HTML.
-- Verzin niets over mij. Vraag door als iets onzeker is. Foto's met andere mensen horen niet op de site.
+- Verzin niets over mij. Vraag door als iets onzeker is. Foto's met andere mensen horen niet op de site. De enige uitzondering is de muur van bezoekers: daar hangt een bezoeker zelf zijn mozaïek op.
 
 ## Hoe ik schrijf
 
@@ -32,7 +32,14 @@ Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’
 - [tempel.js](src/tempel.js) is de 3D-ingang en leest haar kleuren uit de tokens, [Ingang.jsx](src/Ingang.jsx) zet die op de pagina. Zonder WebGL blijft een vast beeld staan.
 - [Gevel.jsx](src/Gevel.jsx) is een poort die opengaat. [Stukken.jsx](src/Stukken.jsx) bevat wat je op een projectpagina kan bedienen.
 - [mozaiek.js](src/mozaiek.js) legt de steentjes, zowel voor de vaste mozaïeken als in het atelier. De kleuren van de steentjes staan daar ook, omdat die code ook zonder browser draait. [Tableau.jsx](src/Tableau.jsx) toont ze.
+- [Muur.jsx](src/Muur.jsx) toont de muur van bezoekers onder het atelier en [Ophangen.jsx](src/Ophangen.jsx) is het venster om er iets op te hangen. [muur.mjs](scripts/muur.mjs) bewaart de steentjes in de map `muur`. Die staat niet in Git.
 - De map [bron](bron/) bevat de scripts voor de beelden. [uitknippen.py](bron/uitknippen.py) knipt de foto's uit, [poorten.py](bron/poorten.py) maakt de gevels in Blender, [muur.py](bron/muur.py) schildert de muur en [omzetten.py](bron/omzetten.py) zet alles om voor de site.
+
+## De muur van bezoekers
+
+- Een foto verlaat de browser nooit. Alleen de steentjes en de naam worden verstuurd, en pas na een vinkje.
+- Niets is zichtbaar voor ik het goedkeur. `npm run muur` toont wat er wacht. Met `npm run muur -- goed <id>` hang ik het op, met `npm run muur -- weg <id>` gooi ik het weg.
+- Hang er nooit verzonnen bezoekers op, ook niet als voorbeeld.
 
 ## Iets nieuws toevoegen
 
@@ -48,7 +55,7 @@ Commits staan alleen op mijn naam, zonder vermelding van een AI. De gebruikte AI
 
 ## Bouwen en nakijken
 
-- `npm run dev` start de site op poort 5284. `npm run build` schrijft elke pagina als HTML in `dist/client`. Die map kan zo op een gewone webhost.
+- `npm run dev` start de site op poort 5284. `npm run build` schrijft elke pagina als HTML in `dist/client`. Die map kan zo op een gewone webhost, maar de muur van bezoekers heeft een server nodig. Zonder die server toont ze een melding en werkt de rest gewoon.
 - `npm run mozaieken` legt de vaste mozaïeken opnieuw.
 - Draai `npm run build` en daarna `npm test` na elke aanpassing. De controle bekijkt alle pagina's op zes schermmaten, van 320 tot 1920 px. Ze zoekt eerst naar losse waarden in stijl.css. Daarna let ze op contrast, klikzones en tekst die buiten beeld valt. Tot slot opent ze een poort met het toetsenbord, probeert ze het atelier en test ze de site zonder JavaScript en met minder beweging.
 - Pas je de ingang aan, draai dan ook `python bron/controle.py ingang`. Dat maakt de vaste beelden opnieuw.

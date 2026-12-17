@@ -218,6 +218,16 @@ Deze versie vind ik echt al tof. Hier werk ik dus aan verder.
 
 In het mozaïek achter de poort zag ik dat een stuk van mijn haar en mijn oor ontbrak. Het script had dat mee met de achtergrond weggeknipt. Ik vroeg om dat beter te doen. Claude tekende de omtrek daarna punt per punt over en haalde de lichte rand van de lucht weg.
 
+### Een muur voor bezoekers
+
+Ik wilde dat bezoekers ook zelf op een muur kunnen komen. Je maakt in het atelier een mozaïek van je foto, kiest het stuk dat je wil tonen en hangt het op.
+
+| Kies wat je toont | De muur op gsm |
+| --- | --- |
+| ![Een venster met mijn gezicht als mozaïek in een gouden lijst](verslag/muur-ophangen.png) | ![Mijn portret naast een testfoto van onze hond](verslag/muur-gsm.png) |
+
+Claude stelde voor om de foto in de browser te houden en alleen de steentjes te versturen. Elk mozaïek wacht eerst op mijn goedkeuring. Bij de eerste test was de muur te breed voor een gsm. Dat is opgelost. De muur werkt nu op mijn computer en staat nog niet online.
+
 ### Van losse maten naar tokens
 
 In mijn stijlbestand stonden nog veel losse getallen. De bovenruimte van een pagina was bijvoorbeeld op de ene plek hoogstens 4 rem en op de andere 5 of 6 rem. Daar was geen reden voor. Nu heeft elke maat een naam in [tokens.css](src/tokens.css).

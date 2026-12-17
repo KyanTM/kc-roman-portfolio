@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
-import { hoeken, tekenMozaiek, toeval, VELDEN } from '../mozaiek'
+import { hoeken, toeval, VELDEN } from '../mozaiek'
+import Muur from '../Muur'
+import Ophangen from '../Ophangen'
 
 export const Route = createFileRoute('/atelier')({
   head: () => ({ meta: [{ title: 'Atelier | Kyan Collier' }, { name: 'description', content: 'Maak van je eigen foto een Romeins mozaïek, gewoon in je browser.' }] }),
@@ -22,6 +24,9 @@ function Atelier() {
   const [steen, zetSteen] = useState(9)
   const [aantal, zetAantal] = useState(0)
   const [sleept, zetSleept] = useState(false)
+  const [eigen, zetEigen] = useState(false) // mijn bosfoto hoort niet op de muur
+  const [hangt, zetHangt] = useState(false)
+  const [nieuw, zetNieuw] = useState(null)
 
   const mis = (tekst) => { zetFout(tekst); zetStaat('fout') }
 
@@ -76,8 +81,8 @@ function Atelier() {
     loop.current = requestAnimationFrame(stap)
   }
 
-  const open = async (blob) => {
-    if (!blob) return
+  const open = async (blob, vanBezoeker = true) => {
+    if (!blob || hangt) return
     if (blob.type && !blob.type.startsWith('image/')) return mis('Dit is geen foto. Kies een jpg, png of webp.')
     if (blob.size > MAX) return mis('Deze foto is groter dan 25 MB. Kies een kleinere.')
     zetStaat('bezig')
@@ -90,6 +95,7 @@ function Atelier() {
       const ctx = c.getContext('2d', { willReadFrequently: true })
       ctx.drawImage(im, 0, 0, c.width, c.height)
       bron.current = ctx.getImageData(0, 0, c.width, c.height)
+      zetEigen(vanBezoeker)
       leg(steen)
     } catch {
       mis('Je browser kan deze foto niet openen. Probeer een jpg of png.')
@@ -100,7 +106,7 @@ function Atelier() {
     try {
       const r = await fetch('/beeld/bos.webp')
       if (!r.ok) throw new Error()
-      await open(await r.blob())
+      await open(await r.blob(), false)
     } catch { mis('Het voorbeeld laadt niet. Kijk je verbinding na of kies een eigen foto.') }
   }
   const bewaar = () => doek.current.toBlob((b) => {
@@ -117,6 +123,7 @@ function Atelier() {
   useEffect(() => () => { cancelAnimationFrame(loop.current); werker.current?.terminate() }, [])
 
   return (
+    <>
     <section className="vertrek atelier" data-vertrek="omber">
       <div className="tekst">
         <h1>Leg je eigen mozaïek</h1>
@@ -130,8 +137,13 @@ function Atelier() {
           <span>Grootte van de steentjes</span>
           <input type="range" min="6" max="20" value={steen} disabled={!bron.current || staat === 'bezig'} style={{ '--deel': `${((steen - 6) / 14) * 100}%` }} onChange={(e) => zetSteen(+e.target.value)} onPointerUp={() => bron.current && leg(steen)} onKeyUp={(e) => e.key.startsWith('Arrow') && bron.current && leg(steen)} />
         </label>
-        {staat === 'klaar' && <button className="knop stil" type="button" onClick={bewaar}>Bewaar als afbeelding</button>}
-        <p className="klein">Je foto blijft in je browser. Er wordt niets verstuurd.</p>
+        {staat === 'klaar' && (
+          <div className="knoppen">
+            {eigen && <button className="knop" type="button" onClick={() => zetHangt(true)}>Hang aan de muur</button>}
+            <button className="knop stil" type="button" onClick={bewaar}>Bewaar als afbeelding</button>
+          </div>
+        )}
+        <p className="klein">Je foto blijft in je browser. Hang je je mozaïek aan de muur, dan verstuur je alleen de steentjes en je naam.</p>
       </div>
       <div
         className="werkbank" data-staat={staat} data-sleept={sleept || undefined}
@@ -145,5 +157,8 @@ function Atelier() {
         <p className="teller" role="status">{staat === 'bezig' ? 'De steentjes worden gekapt…' : staat === 'klaar' ? `${aantal.toLocaleString('nl-BE')} steentjes gelegd` : ''}</p>
       </div>
     </section>
+    <Muur nieuw={nieuw} />
+    {hangt && <Ophangen bron={bron.current} sluit={() => zetHangt(false)} klaar={(id) => { zetHangt(false); zetNieuw(id) }} />}
+    </>
   )
 }
