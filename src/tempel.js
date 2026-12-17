@@ -1,0 +1,271 @@
+// De startscène: mijn tempelpoort uit Artrium, in een Romeinse straat. Scrollen opent de deuren en brengt je naar binnen.
+import * as THREE from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+
+const S = 20 // het model is 16 cm breed, hier wordt het 3,2 meter
+const zacht = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
+const meng = THREE.MathUtils.lerp
+const toeval = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s) }
+
+// De kleuren staan in tokens.css
+const kleur = (naam) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim()
+
+// Halve cirkels van steentjes rond de trap, met banen van kleur
+function vloer() {
+  const [licht, donker, rood, oker] = ['light', 'dark', 'red', 'ochre'].map((n) => kleur(`--scene-stone-${n}`))
+  const plekken = []
+  const s = 0.17
+  for (let r = 1.5, rij = 0; r < 12; r += s, rij++) {
+    const n = Math.floor((Math.PI * r) / s)
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * (i + 0.5 + (rij % 2) * 0.25)) / n
+      const x = Math.cos(a) * r, z = 0.75 + Math.sin(a) * r * 0.92
+      if (Math.abs(x) > 10.5 || z > 10.5) continue
+      const golf = Math.sin(a * 36) * 0.5 + 0.5
+      let k = licht
+      if (rij % 14 === 3 || rij % 14 === 9) k = donker
+      else if (rij % 14 > 3 && rij % 14 < 9) k = (rij % 14 - 4) / 4 < golf ? rood : oker
+      plekken.push([x, z, -a + Math.PI / 2, k, r])
+    }
+  }
+  const geo = new THREE.BoxGeometry(s * 0.87, 0.05, s * 0.87)
+  const net = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.62 }), plekken.length)
+  const c = new THREE.Color()
+  plekken.forEach(([, , , k], i) => net.setColorAt(i, c.set(k).multiplyScalar(0.8 + toeval(i) * 0.35)))
+  net.receiveShadow = true
+  net.frustumCulled = false
+  const o = new THREE.Object3D()
+  // golf: 0 tot 1, een rimpel die van de trap naar buiten loopt. muis: de steentjes onder de muis komen los.
+  const leg = (golf, muis, kracht) => {
+    plekken.forEach(([x, z, a, , r], i) => {
+      const bij = muis && kracht > 0.01 ? Math.max(0, 1 - Math.hypot(x - muis.x, z - muis.z) / 1.5) * kracht : 0
+      const rimpel = golf < 1 ? Math.exp(-(((r - 0.5 - golf * 13) / 0.9) ** 2)) * (1 - golf * 0.7) : 0
+      const d = Math.max(bij, rimpel)
+      o.position.set(x, -0.012 + d * d * (0.1 + toeval(i * 5) * 0.34), z)
+      o.rotation.set(d * 0.9 * (toeval(i * 11) - 0.5), a, d * 0.9 * (toeval(i * 13) - 0.5))
+      o.updateMatrix()
+      net.setMatrixAt(i, o.matrix)
+    })
+    net.instanceMatrix.needsUpdate = true
+  }
+  return { net, leg }
+}
+
+export async function maakTempel(canvas, { rustig }) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' })
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+  renderer.toneMapping = THREE.NeutralToneMapping
+  renderer.toneMappingExposure = 1.3
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.shadowMap.autoUpdate = false
+  renderer.autoClear = false
+
+  const laad = new THREE.TextureLoader()
+  const textuur = async (pad) => { const t = await laad.loadAsync(pad); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+  const [gltf, muurTex, portretTex, logoTex] = await Promise.all([
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/model/poort.glb'),
+    textuur('/beeld/muur.webp'), textuur('/mozaiek/kyan.webp'), textuur('/mozaiek/logo.webp'),
+  ])
+
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color(kleur('--scene-back'))
+  const poort = gltf.scene
+  poort.scale.setScalar(S)
+  scene.add(poort)
+  poort.updateMatrixWorld(true)
+  const deuren = []
+  poort.traverse((o) => {
+    if (o.name.startsWith('Door_')) deuren.push(o)
+    if (!o.isMesh) return
+    o.castShadow = o.receiveShadow = true
+    o.material.side = THREE.FrontSide
+    if (o.material.map) o.material.map.anisotropy = 8
+  })
+
+  // De muur met een opening waar de poort staat
+  const vorm = new THREE.Shape([[-13, -0.02], [13, -0.02], [13, 9], [-13, 9]].map((p) => new THREE.Vector2(...p)))
+  vorm.holes.push(new THREE.Path([[-0.9, 0.2], [0.9, 0.2], [0.9, 3.1], [-0.9, 3.1]].map((p) => new THREE.Vector2(...p))))
+  const muurGeo = new THREE.ShapeGeometry(vorm)
+  const uv = muurGeo.attributes.uv, pos = muurGeo.attributes.position
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (pos.getX(i) + 8) / 16, pos.getY(i) / 8)
+  muurTex.wrapS = THREE.MirroredRepeatWrapping
+  const muur = new THREE.Mesh(muurGeo, new THREE.MeshStandardMaterial({ map: muurTex, color: kleur('--scene-wall'), roughness: 0.9 }))
+  muur.position.z = -0.35
+  muur.receiveShadow = true
+  scene.add(muur)
+  const grond = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), new THREE.MeshStandardMaterial({ color: kleur('--scene-ground'), roughness: 0.95 }))
+  grond.rotation.x = -Math.PI / 2
+  grond.position.set(0, -0.03, 10)
+  grond.receiveShadow = true
+  scene.add(grond)
+  const steentjes = vloer()
+  scene.add(steentjes.net)
+
+  // Binnen: een vertrek met mijn portret op de achterwand
+  const kamer = new THREE.Group()
+  const wand = (b, h, x, y, z, ry, verf) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(b, h), new THREE.MeshStandardMaterial({ color: verf, roughness: 0.9 }))
+    m.position.set(x, y, z)
+    m.rotation.y = ry
+    kamer.add(m)
+    return m
+  }
+  wand(7, 5, 0, 2.5, -7.6, 0, kleur('--scene-room-back'))
+  wand(7.3, 5, -3.2, 2.5, -4, Math.PI / 2, kleur('--scene-room-side'))
+  wand(7.3, 5, 3.2, 2.5, -4, -Math.PI / 2, kleur('--scene-room-side'))
+  const binnenvloer = wand(6.4, 7.3, 0, 0.5, -4, 0, kleur('--scene-room-floor'))
+  binnenvloer.rotation.set(-Math.PI / 2, 0, 0)
+  const embleem = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshStandardMaterial({ map: logoTex, roughness: 0.6 }))
+  embleem.rotation.x = -Math.PI / 2
+  embleem.position.set(0, 0.512, -3.4)
+  kamer.add(embleem)
+  const plafond = wand(6.4, 7.3, 0, 5, -4, 0, kleur('--scene-room-ceiling'))
+  plafond.rotation.set(Math.PI / 2, 0, 0)
+  const lijst = new THREE.Mesh(new THREE.BoxGeometry(2.62, 3.42, 0.08), new THREE.MeshStandardMaterial({ color: kleur('--scene-frame'), roughness: 0.4, metalness: 0.5 }))
+  lijst.position.set(0, 2.5, -7.55)
+  const portret = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.2), new THREE.MeshStandardMaterial({ map: portretTex, roughness: 0.6 }))
+  portret.position.set(0, 2.5, -7.5)
+  const lamp = new THREE.PointLight(kleur('--scene-lamp'), 20, 14, 1.6)
+  lamp.position.set(0, 3.9, -5)
+  kamer.add(lijst, portret, lamp)
+  scene.add(kamer)
+
+  const zon = new THREE.DirectionalLight(kleur('--scene-sun'), 3.5)
+  zon.position.set(-6, 8.5, 9)
+  zon.castShadow = true
+  zon.shadow.mapSize.set(2048, 2048)
+  Object.assign(zon.shadow.camera, { left: -8, right: 8, top: 8, bottom: -4, near: 1, far: 26 })
+  zon.shadow.bias = -0.0004
+  zon.shadow.normalBias = 0.015
+  scene.add(zon, new THREE.HemisphereLight(kleur('--scene-sky'), kleur('--scene-bounce'), 1.25))
+
+  // De lens: hetzelfde model, maar dan als lijntekening. Een ronde stencil bepaalt waar je erdoor kijkt.
+  const plan = new THREE.Scene()
+  const stencil = { stencilWrite: true, stencilRef: 1, stencilFunc: THREE.EqualStencilFunc }
+  const lijnMat = new THREE.LineBasicMaterial({ color: kleur('--scene-line'), transparent: true, opacity: 0.8, ...stencil })
+  const dekMat = new THREE.MeshBasicMaterial({ color: kleur('--color-umber'), polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2, ...stencil })
+  const planDeuren = []
+  let planKlaar = false
+  const maakPlan = () => {
+    if (planKlaar) return
+    planKlaar = true
+    const groep = new THREE.Group()
+    groep.scale.copy(poort.scale)
+    poort.traverse((o) => {
+      if (!o.isMesh) return
+      const houder = new THREE.Group()
+      houder.matrixAutoUpdate = false
+      houder.add(new THREE.Mesh(o.geometry, dekMat), new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 32), lijnMat))
+      houder.userData.bron = o
+      groep.add(houder)
+      planDeuren.push(houder)
+    })
+    groep.scale.setScalar(1)
+    plan.add(groep)
+    const raster = new THREE.GridHelper(40, 80, kleur('--color-bronze'), kleur('--scene-grid'))
+    Object.assign(raster.material, stencil)
+    raster.position.y = -0.02
+    plan.add(raster)
+  }
+  const lensScene = new THREE.Scene()
+  const lensCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
+  const schijf = new THREE.Mesh(new THREE.CircleGeometry(1, 72), new THREE.MeshBasicMaterial({ color: kleur('--color-umber'), depthTest: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp }))
+  const rand = new THREE.Mesh(new THREE.RingGeometry(0.985, 1.015, 96), new THREE.MeshBasicMaterial({ color: kleur('--color-bronze-light'), depthTest: false }))
+  rand.renderOrder = 2
+  lensScene.add(schijf)
+  const randScene = new THREE.Scene()
+  randScene.add(rand)
+
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 80)
+  const st = { p: 0, doel: 0, gelegd: rustig ? 1 : 0, lens: 0, lensDoel: 0, vol: 0, volDoel: 0, mx: 0.62, my: 0.45, x: 0.62, y: 0.45, kracht: 0, krachtDoel: 0, smal: false }
+  const straal = new THREE.Raycaster()
+  const vlak = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
+  const muis = new THREE.Vector3()
+  let W = 1, H = 1, loop = 0, vorig = 0, weg = false, zichtbaar = true
+
+  const zetCamera = () => {
+    const p = st.p
+    const nader = zacht(0, 0.62, p), binnen = zacht(0.5, 1, p)
+    const ver = st.smal ? 17.2 : 10.8
+    const z = meng(meng(ver, 4.2, nader), st.smal ? -0.9 : -3.6, binnen)
+    const wiebel = (1 - nader) * (rustig ? 0 : 1)
+    camera.position.set((st.smal ? 0 : -1.5) * (1 - nader) + (st.x - 0.5) * 0.7 * wiebel, meng(2.35, 2.45, nader) - (st.y - 0.5) * 0.35 * wiebel, z)
+    camera.lookAt(0, meng(st.smal ? 2.5 : 2.62, 2.5, nader), -2 - binnen * 5)
+    // Op een breed scherm staat de poort rechts, op een gsm bovenaan. Tijdens het stappen komt ze in het midden.
+    const uitX = st.smal ? 0 : -0.19 * (1 - nader), uitY = st.smal ? 0.115 * (1 - nader) : -0.022 * (1 - nader)
+    camera.setViewOffset(W, H, uitX * W, uitY * H, W, H)
+    const open = zacht(0.16, 0.6, p) * 1.78
+    for (const d of deuren) d.rotation.y = d.userData.begin + (d.name.includes('Left') ? open : -open)
+  }
+  for (const d of deuren) d.userData.begin = d.rotation.y
+
+  const teken = (nu) => {
+    loop = 0
+    if (weg || !zichtbaar) return
+    const dt = Math.min(0.05, (nu - vorig) / 1000 || 0.016)
+    vorig = nu
+    const naar = (a, b, k) => a + (b - a) * Math.min(1, dt * k)
+    const pOud = st.p
+    st.p = rustig ? st.doel : naar(st.p, st.doel, 7)
+    st.x = naar(st.x, st.mx, 5); st.y = naar(st.y, st.my, 5)
+    st.lens = naar(st.lens, st.lensDoel, 8); st.vol = naar(st.vol, st.volDoel, 5)
+    st.kracht = naar(st.kracht, st.krachtDoel, 4)
+    const legt = st.gelegd < 1
+    if (legt) st.gelegd = Math.min(1, st.gelegd + dt / 2.4)
+    zetCamera()
+    camera.updateMatrixWorld()
+    straal.setFromCamera({ x: st.x * 2 - 1, y: 1 - st.y * 2 }, camera)
+    const raak = straal.ray.intersectPlane(vlak, muis)
+    if (st.p < 0.6 && (legt || st.kracht > 0.01 || st.lag)) { steentjes.leg(st.gelegd, raak, st.kracht); st.lag = st.kracht > 0.01 }
+    if (legt || Math.abs(pOud - st.p) > 0.0004 || !st.schaduw) { renderer.shadowMap.needsUpdate = true; st.schaduw = true }
+    renderer.clear()
+    renderer.render(scene, camera)
+    const r = Math.max(st.lens * (st.smal ? 0.16 : 0.15), st.vol * 1.5) * Math.min(W * (st.smal ? 1.6 : 1), H * 1.6) * (1 - zacht(0.25, 0.5, st.p))
+    if (r > 2 && planKlaar) {
+      for (const h of planDeuren) { h.userData.bron.updateWorldMatrix(true, false); h.matrix.copy(h.userData.bron.matrixWorld); h.matrixWorldNeedsUpdate = true }
+      for (const m of [schijf, rand]) { m.position.set(st.x * 2 - 1, 1 - st.y * 2, 0); m.scale.set((r / W) * 2, (r / H) * 2, 1) }
+      renderer.render(lensScene, lensCam)
+      renderer.clearDepth()
+      renderer.render(plan, camera)
+      renderer.render(randScene, lensCam)
+    }
+    const rest = Math.abs(st.doel - st.p) + Math.abs(st.mx - st.x) + Math.abs(st.my - st.y) + Math.abs(st.lensDoel - st.lens) + Math.abs(st.volDoel - st.vol) + Math.abs(st.krachtDoel - st.kracht)
+    if (legt || rest > 0.002) vraag()
+  }
+  const vraag = () => { if (!loop && !weg) loop = requestAnimationFrame(teken) }
+  const pas = () => {
+    W = canvas.clientWidth || 1; H = canvas.clientHeight || 1
+    st.smal = W / H < 0.95
+    renderer.setPixelRatio(Math.min(devicePixelRatio, st.smal ? 2 : 1.75))
+    renderer.setSize(W, H, false)
+    camera.aspect = W / H
+    camera.fov = st.smal ? 34 : 36
+    camera.updateProjectionMatrix()
+    vraag()
+  }
+  steentjes.leg(st.gelegd, null, 0)
+  const maat = new ResizeObserver(pas)
+  maat.observe(canvas)
+  pas()
+  vraag()
+  const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 600))
+  later(() => { if (!weg) { maakPlan(); vraag() } })
+
+  return {
+    scroll: (p) => { st.doel = p; vraag() },
+    muis: (x, y, lens) => { st.mx = x; st.my = y; st.lensDoel = lens ? 1 : 0; st.krachtDoel = lens && !rustig ? 1 : 0; vraag() },
+    weg: () => { st.lensDoel = 0; st.krachtDoel = 0; vraag() },
+    lijnen: (aan) => { maakPlan(); st.volDoel = aan ? 1 : 0; if (rustig) st.vol = st.volDoel; vraag() },
+    zicht: (z) => { zichtbaar = z; if (z) vraag() },
+    stop: () => {
+      weg = true
+      cancelAnimationFrame(loop)
+      maat.disconnect()
+      for (const s of [scene, plan, lensScene, randScene]) s.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose() } })
+      renderer.dispose()
+      renderer.forceContextLoss()
+    },
+  }
+}

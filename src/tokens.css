@@ -1,0 +1,210 @@
+/* Alle kleuren, letters, afstanden en tijden van het portfolio staan hier. Gebruik elders alleen var(--...).
+   Twee uitzonderingen: een schermbreedte in @media kan geen variabele zijn, en de kleuren van de steentjes staan in mozaiek.js
+   omdat die code ook zonder browser draait. npm test zoekt naar losse waarden in stijl.css. */
+:root {
+  /* Kleuren: brons en omber komen uit mijn logo, de rest uit Romeinse muurschilderingen */
+  --color-plaster: #f2e9db;
+  --color-plaster-deep: #e3d3ba;
+  --color-umber: #2b1b14;
+  --color-umber-soft: #573a2b;
+  --color-bronze: #a87950;
+  --color-bronze-light: #dcb487;
+  --color-red: #7c2418;
+  --color-red-deep: #571910;
+  --color-ochre: #cf9a45;
+  --color-green: #33492f;
+  --color-brick: #6b3b29;
+  --color-sand: #d8c3a5;
+  --color-grout: #33261f;
+  --color-dark: #1c110c;
+  /* Donkere sluiers zodat tekst op de muur leesbaar blijft */
+  --veil-wide: linear-gradient(90deg, rgb(58 16 9 / 0.88), rgb(58 16 9 / 0.62) 34%, transparent 58%), linear-gradient(rgb(40 14 8 / 0.7), transparent 18%);
+  --veil-tall: linear-gradient(rgb(40 14 8 / 0.75), transparent 20%), linear-gradient(0deg, rgb(46 13 8 / 0.97) 34%, rgb(46 13 8 / 0.75) 50%, transparent 66%);
+  --veil-dialog: rgb(25 12 7 / 0.85);
+
+  /* Betekenis. Een vertrek (data-vertrek) kiest zijn eigen set. */
+  --ground: var(--color-plaster);
+  --panel: var(--color-plaster-deep);
+  --text: var(--color-umber);
+  --text-soft: var(--color-umber-soft);
+  --line: var(--color-bronze);
+  --accent: var(--color-red);
+  --button: var(--color-umber);
+  --button-text: var(--color-plaster);
+
+  --font-text: 'Ysabeau Variable', 'Gill Sans', 'Trebuchet MS', sans-serif;
+  --font-carved: 'Cinzel', 'Trajan Pro', serif;
+  --text-small: 1.05rem;
+  --text-body: clamp(1.2rem, 1.12rem + 0.3vw, 1.4rem);
+  --text-large: clamp(1.4rem, 1.25rem + 0.7vw, 1.9rem);
+  --text-sub: clamp(1.6rem, 1.4rem + 0.8vw, 2.1rem);
+  --text-heading: clamp(2.2rem, 1.6rem + 2.6vw, 4.2rem);
+  --text-title: clamp(2.7rem, 1.6rem + 4.8vw, 6.4rem);
+  --text-hero: clamp(2.3rem, 1.5rem + 3.1vw, 4.9rem);
+  --weight-body: 450;
+  --text-numeral: clamp(3rem, 4.6vw, 4.6rem);
+  --text-address: clamp(1.5rem, 0.6rem + 3.1vw, 3.4rem);
+  --text-inscription: clamp(1.7rem, 4.6vw, 4rem);
+  --text-milestone: 12cqi;
+  --weight-medium: 600;
+  --weight-strong: 700;
+  --leading-body: 1.5;
+  --leading-snug: 1.3;
+  --leading-label: 1.2;
+  --leading-tight: 1.02;
+  --leading-numeral: 0.9;
+  --tracking-heading: -0.012em;
+  --underline-offset: 0.22em;
+  --numeral-bar: 0.07em;
+  --numeral-gap: 0.12em;
+
+  /* Afstanden */
+  --space-2xs: 0.3rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.85rem;
+  --space-m: 1.4rem;
+  --space-l: 2.4rem;
+  --space-xl: clamp(4.5rem, 9vw, 9rem);
+  --space-edge: clamp(1.15rem, 4.5vw, 5rem);
+  --space-page: clamp(2.5rem, 5vw, 5rem);
+  --space-column: clamp(2rem, 6vw, 7rem);
+  --space-nav: clamp(0.2rem, 1.2vw, 1.2rem);
+  --space-under-header: 6.5rem;
+
+  /* Hoe breed tekst wordt */
+  --measure-narrow: 26rem;
+  --measure-short: 30rem;
+  --measure: 35rem;
+  --measure-wide: 38rem;
+
+  /* Lijnen, randen en bediening */
+  --size-hit: 2.9rem;
+  --size-line: 2px;
+  --size-focus: 3px;
+  --size-border: 0.3rem;
+  --size-border-thick: 0.5rem;
+  --size-track: 0.7rem;
+  --size-thumb: 1.7rem;
+
+  /* Maten van onderdelen */
+  --size-logo: 4.2rem;
+  --size-frieze: clamp(2.6rem, 4.6vw, 4.6rem);
+  --size-thumbnail: clamp(5rem, 7vw, 6.5rem);
+  --size-card-min: 15rem;
+  --size-image-s: 22rem;
+  --size-image-m: 32rem;
+  --size-gate: clamp(20rem, 32vw, 30rem);
+  --size-content: 80rem;
+  --size-welcome: min(46rem, 50vw);
+  --size-dialog: min(96vw, 90rem);
+  --size-tile: 2rem;
+  --size-message: 3.2em;
+  --column-numeral: 7rem;
+  --column-term: 9rem;
+  --column-post: 6.5rem;
+  --height-entrance: 320vh;
+  --height-stage: 100svh;
+  --height-stage-min: 34rem;
+  --height-viewer: 44rem;
+  --height-bench: min(74vh, 46rem);
+  --height-bench-image: min(68vh, 42rem);
+  --height-post: clamp(16rem, 26vw, 25rem);
+  --height-lost: 70vh;
+  --height-dialog: 94vh;
+  --height-dialog-image: 80vh;
+
+  --time-fast: 160ms;
+  --time-slow: 700ms;
+  --time-door: 1050ms;
+  --time-lay: 900ms;
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --ease-door: cubic-bezier(0.55, 0.05, 0.25, 1);
+  /* Hoe ver een deur opengaat */
+  --door-touch: 24deg;
+  --door-ajar: 38deg;
+  --door-open: 104deg;
+  --door-depth: 60rem;
+  --shift-welcome: -30vh;
+  --opacity-disabled: 0.55;
+  --shadow-door: inset 0 1.2rem 1.6rem -0.4rem rgb(15 7 4 / 0.75), inset 0.9rem 0 1.2rem -0.6rem rgb(15 7 4 / 0.7);
+  --shadow-frame: 0 1.4rem 3rem -1.2rem rgb(30 12 6 / 0.6);
+
+  /* Kleuren van de 3D-ingang. tempel.js leest ze hier. */
+  --scene-back: #4a160e;
+  --scene-wall: #cdbfb6;
+  --scene-ground: #6b5544;
+  --scene-room-back: #3a2219;
+  --scene-room-side: #8a2a1c;
+  --scene-room-floor: #c9b394;
+  --scene-room-ceiling: #57321f;
+  --scene-frame: #b98231;
+  --scene-stone-light: #ddcdb2;
+  --scene-stone-dark: #35231b;
+  --scene-stone-red: #8c2f1f;
+  --scene-stone-ochre: #c8964a;
+  --scene-lamp: #ffdcb0;
+  --scene-sun: #ffe0b4;
+  --scene-sky: #ffe9cf;
+  --scene-bounce: #5a2c1c;
+  --scene-line: #f0c795;
+  --scene-grid: #5c4030;
+}
+
+/* Maten die op een kleiner scherm veranderen */
+@media (max-width: 68rem) {
+  :root { --column-post: 8.5rem; }
+}
+@media (max-width: 34rem) {
+  :root { --size-logo: 3.1rem; --column-numeral: 4.6rem; --column-post: 6rem; }
+}
+@media (max-height: 44rem) and (min-aspect-ratio: 95/100) {
+  :root { --space-under-header: 5.5rem; --text-hero: min(clamp(2.3rem, 1.5rem + 3.1vw, 4.9rem), 7.4vh); }
+}
+
+[data-vertrek='omber'] {
+  --ground: var(--color-umber);
+  --panel: #3a261c;
+  --text: var(--color-plaster);
+  --text-soft: #d8c3a5;
+  --accent: var(--color-bronze-light);
+  --button: var(--color-bronze-light);
+  --button-text: var(--color-umber);
+}
+[data-vertrek='rood'] {
+  --ground: var(--color-red);
+  --panel: var(--color-red-deep);
+  --text: var(--color-plaster);
+  --text-soft: #f0d3b4;
+  --line: var(--color-ochre);
+  --accent: #f3cb8a;
+  --button: var(--color-plaster);
+  --button-text: var(--color-umber);
+}
+[data-vertrek='oker'] {
+  --ground: var(--color-ochre);
+  --panel: #dfb061;
+  --text: var(--color-umber);
+  --text-soft: #43291d;
+  --line: var(--color-red);
+  --accent: var(--color-red-deep);
+}
+[data-vertrek='groen'] {
+  --ground: var(--color-green);
+  --panel: #27391f;
+  --text: var(--color-plaster);
+  --text-soft: #dcd9bd;
+  --line: var(--color-ochre);
+  --accent: #f0cf8f;
+  --button: var(--color-plaster);
+  --button-text: var(--color-umber);
+}
+[data-vertrek='steen'] {
+  --ground: var(--color-brick);
+  --panel: #532c1e;
+  --text: var(--color-plaster);
+  --text-soft: #f0d8c0;
+  --line: var(--color-bronze-light);
+  --accent: #f0c795;
+  --button: var(--color-plaster);
+  --button-text: var(--color-umber);
+}
