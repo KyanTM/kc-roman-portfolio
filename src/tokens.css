@@ -147,9 +147,18 @@
   --scene-stone-red: #8c2f1f;
   --scene-stone-ochre: #c8964a;
   --scene-lamp: #ffdcb0;
-  --scene-sun: #ffe0b4;
-  --scene-sky: #ffe9cf;
-  --scene-bounce: #5a2c1c;
+  /* Het licht volgt het uur van de bezoeker: zon, hemel en het licht dat van de grond terugkaatst */
+  --scene-sun-ochtend: #e4d8cf;
+  --scene-sky-ochtend: #f2eee8;
+  --scene-bounce-ochtend: #6e4838;
+  --scene-sun-middag: #ffe0b4;
+  --scene-sky-middag: #ffe9cf;
+  --scene-bounce-middag: #5a2c1c;
+  --scene-sun-avond: #e0a070;
+  --scene-sky-avond: #6a5a70;
+  --scene-bounce-avond: #2a140c;
+  --scene-fire: #ff9a48;
+  --scene-flame: #ffd27a;
   --scene-line: #f0c795;
   --scene-grid: #5c4030;
 }

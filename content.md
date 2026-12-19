@@ -12,7 +12,7 @@ De site begint met een poort waar mijn naam op staat. Daarachter leer je me kenn
 
 | Pagina | Voor wie en waarom hier? | Kernboodschap |
 | --- | --- | --- |
-| Start | Iedereen komt hier binnen. Je ziet meteen mijn naam, mijn opleiding en een project van mij. | Ik ben Kyan. Achter deze poort zit wat ik maak. |
+| Start | Iedereen komt hier binnen. Je ziet meteen mijn naam, mijn opleiding en een project van mij. Het licht op de poort volgt het uur van de bezoeker: ochtend, middag of avond. | Ik ben Kyan. Achter deze poort zit wat ik maak. |
 | Projecten | Wie weinig tijd heeft, kiest een poort. | Vier projecten, telkens met wat ik zelf deed. |
 | Artrium | Staat eerst omdat het mijn nieuwste en favoriete project is. | Een poort rijst op uit een papieren ticket. |
 | Tismrover | Toont hardware en een demo op YouTube. | Test onderdelen apart. |

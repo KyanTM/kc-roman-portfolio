@@ -239,6 +239,16 @@ In mijn stijlbestand stonden nog veel losse getallen. De bovenruimte van een pag
 
 Maten die bijna gelijk waren, heb ik samengevoegd. Claude zette ze om en vergeleek alle pagina's voor en na op drie schermbreedtes. De pagina's verschuiven daardoor een klein beetje. De controle zoekt voortaan zelf naar losse waarden.
 
+### Het licht volgt het uur
+
+| Voor: altijd middag | Na: ochtend en avond |
+| --- | --- |
+| ![De poort in fel middaglicht](verslag/ingang-licht-voor.png) | ![Links de poort in koel ochtendlicht met een lange schaduw, rechts dezelfde poort 's avonds met brandende vuurschalen](verslag/ingang-licht-na.png) |
+
+Ik vroeg Claude om ideeën voor het portfolio en koos hiervoor. Claude toonde eerst een schets van drie momenten, daarna bouwden we het. De ingang kijkt nu naar de klok van de bezoeker. 's Ochtends valt er koel licht laag van links. 's Middags ziet de poort eruit zoals vroeger. 's Avonds komt het licht laag van rechts en branden de vuurschalen naast de zuilen. Die stonden al in het model.
+
+Het vaste beeld dat je ziet voor de 3D-scène geladen is, bestaat nu ook in drie versies. Anders zou de poort 's avonds van licht naar donker springen. Een klein script kiest het juiste beeld nog voor de pagina getoond wordt. Zonder JavaScript zie je het middagbeeld. Bij minder beweging flakkert het vuur niet. De controle zet de klok op acht uur, één uur en acht uur 's avonds en kijkt telkens na of het vaste beeld en de 3D-scène samenvallen.
+
 ## Wat heb ik zelf bepaald?
 
 Ik wilde van nul beginnen. Mijn bestaande site tel ik dus ook niet mee als een van de drie ideeën. De vier projecten en mijn cv komen wel van die site. Ik heb gekozen voor de combinatie van mijn hobby’s en de rover in het huis. Bij de andere twee voorstellen heb ik de geocachekaart en de technische tekening gekozen om uit te proberen. De concrete vormgeving en code van deze schetsen zijn met AI gemaakt.

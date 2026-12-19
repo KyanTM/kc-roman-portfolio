@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import sys
 import time
+from itertools import product
+from datetime import datetime
 from pathlib import Path
 from tempfile import mkdtemp
 
@@ -22,6 +24,9 @@ POORT = 4199
 URL = f'http://127.0.0.1:{POORT}'
 PADEN = ['/', '/projecten', '/projecten/artrium', '/projecten/tismrover', '/projecten/feest-op-tafel', '/projecten/kvv-rauw', '/atelier', '/cv', '/contact', '/404']
 fout = []
+# De ingang volgt het uur van de bezoeker. Het middagbeeld heeft geen achtervoegsel.
+UREN = {'ochtend': 8, 'middag': 13, 'avond': 20}
+achter = lambda m: '' if m == 'middag' else '-' + m
 
 
 def check(ok, tekst):
@@ -71,16 +76,21 @@ def pagina(br, b, h, **kw):
     return pg
 
 
+def op_uur(pg, m):
+    pg.clock.set_fixed_time(datetime(2026, 12, 19, UREN[m]))
+    return pg
+
+
 def ingang(br):
     # Breder dan elk gewoon scherm, zodat de hoogte altijd de grootte bepaalt, net als in de 3D-scène
-    for naam, b, h in (('ingang', 2700, 1000), ('ingang-gsm', 816, 860)):
-        pg = pagina(br, b, h, device_scale_factor=1 if b > 1000 else 2)
+    for m, (naam, b, h) in product(UREN, (('ingang', 2700, 1000), ('ingang-gsm', 816, 860))):
+        pg = op_uur(pagina(br, b, h, device_scale_factor=1 if b > 1000 else 2), m)
         pg.goto(URL)
         pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
         pg.add_style_tag(content='.welkom,.kop{visibility:hidden}.toneel::before{display:none}')
         pg.wait_for_timeout(5000)
         pg.screenshot(path=UIT / 'x.png')
-        Image.open(UIT / 'x.png').convert('RGB').save(f'public/beeld/{naam}.webp', quality=80)
+        Image.open(UIT / 'x.png').convert('RGB').save(f'public/beeld/{naam}{achter(m)}.webp', quality=80)
         pg.context.close()
 
 
@@ -181,9 +191,9 @@ def muur(br):
 
 
 def sprong(br):
-    """Het vaste beeld en de 3D-scène moeten op elke schermmaat samenvallen"""
-    for b, h in ((2560, 1080), (1536, 730), (1024, 768), (768, 1024), (390, 844)):
-        pg = pagina(br, b, h)
+    """Het vaste beeld en de 3D-scène moeten op elke schermmaat en elk uur samenvallen"""
+    for m, (b, h) in product(UREN, ((2560, 1080), (1536, 730), (1024, 768), (768, 1024), (390, 844))):
+        pg = op_uur(pagina(br, b, h), m)
         pg.goto(URL)
         pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
         pg.add_style_tag(content='.welkom,.kop{visibility:hidden}.toneel::before{display:none}')
@@ -194,7 +204,8 @@ def sprong(br):
             pg.screenshot(path=UIT / 'x.png')
             beelden.append(Image.open(UIT / 'x.png').convert('L').resize((b // 4, h // 4)))
         verschil = ImageStat.Stat(ImageChops.difference(*beelden)).mean[0]
-        check(verschil < 5, f'de ingang verspringt op {b}x{h}: {verschil:.1f}')
+        check(verschil < 5, f'de ingang verspringt op {b}x{h} in de {m}: {verschil:.1f}')
+        check(pg.get_attribute('.toneel img', 'src').endswith(f'ingang{achter(m)}.webp'), f'verkeerd vast beeld in de {m}')
         pg.context.close()
 
 

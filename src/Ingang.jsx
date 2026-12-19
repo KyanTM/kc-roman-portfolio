@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { beeld, moment } from './uur'
+
+// Kiest het vaste beeld van het juiste uur nog voor de pagina getoond wordt
+const kies = `(()=>{const m=(${moment})();if(m!=='middag')for(const e of document.currentScript.previousElementSibling.children){const k=e.srcset?'srcset':'src';e.setAttribute(k,e.getAttribute(k).replace('.webp','-'+m+'.webp'))}})()`
 
 // De ingang: een vast beeld van mijn poort in de HTML, met daarover de 3D-scène zodra die geladen is.
 export default function Ingang() {
@@ -7,6 +11,7 @@ export default function Ingang() {
   const spel = useRef(null)
   const [staat, zetStaat] = useState('beeld') // beeld, klaar
   const [lijnen, zetLijnen] = useState(false)
+  const [uur] = useState(() => (typeof window === 'undefined' ? 'middag' : moment()))
 
   useEffect(() => {
     const el = doos.current
@@ -33,7 +38,7 @@ export default function Ingang() {
     const kijk = new IntersectionObserver(([e]) => spel.current?.zicht(e.isIntersecting))
     kijk.observe(el)
     rol()
-    import('./tempel').then(({ maakTempel }) => (weg ? null : maakTempel(doek.current, { rustig }))).then((s) => {
+    import('./tempel').then(({ maakTempel }) => (weg ? null : maakTempel(doek.current, { rustig, uur }))).then((s) => {
       if (!s) return
       if (weg) return s.stop()
       spel.current = s
@@ -73,9 +78,10 @@ export default function Ingang() {
     <section className="ingang" data-vertrek="rood" data-staat={staat} ref={doos}>
       <div className="toneel">
         <picture>
-          <source media="(max-aspect-ratio: 95/100)" srcSet="/beeld/ingang-gsm.webp" />
-          <img className="stil" src="/beeld/ingang.webp" alt="Een witte tempelpoort met rode deuren tegen een rode, beschilderde muur. Op het fries staat Kyan Collier." fetchPriority="high" />
+          <source media="(max-aspect-ratio: 95/100)" srcSet={beeld('ingang-gsm', uur)} suppressHydrationWarning />
+          <img className="stil" src={beeld('ingang', uur)} suppressHydrationWarning alt="Een witte tempelpoort met rode deuren tegen een rode, beschilderde muur. Op het fries staat Kyan Collier." fetchPriority="high" />
         </picture>
+        <script dangerouslySetInnerHTML={{ __html: kies }} />
         <canvas ref={doek} aria-hidden="true" />
         <div className="welkom">
           <h1>Ik ben Kyan. Achter deze poort zit wat ik maak.</h1>
