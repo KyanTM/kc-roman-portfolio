@@ -277,6 +277,29 @@ Bij het openen van de lokale HTML gaf Chrome eerst geen downloadmelding voor mij
 
 De automatische controle heeft de navigatie, de vier projecten, het teruggaan, de klikzones en de bediening van de kaart en de rover nagekeken op 320, 390 en 1440 px. De startschermen zijn ook gecontroleerd op tussenmaten en een breed scherm. Deze controles zeggen nog niets over wat iemand uit zichzelf zou aanklikken.
 
+### Hoe geraak je van het ene project bij het andere?
+
+Als je bij Feest op Tafel zat en nog eens naar de Tismrover wilde kijken, moest je via het overzicht terug of de hele straat afgaan. Bovenaan staan nu links en rechts de namen van de projecten ernaast. Aan de 3 op 4 in het midden zie je dat er nog één project volgt. Via datzelfde stukje kom je terug bij alle poorten.
+
+| Voor | Na |
+| --- | --- |
+| [![De projectpagina begon meteen met de titel](verslag/wissel-voor-1280.png)](verslag/wissel-voor-1280.png) | [![Van Feest op Tafel kan je naar Tismrover of KVV Rauw](verslag/wissel-na-1280.png)](verslag/wissel-na-1280.png) |
+| [![Een deur verder](verslag/verder-voor-1280.png)](verslag/verder-voor-1280.png) | [![Onderaan staan de naam en de uitleg naast de volgende poort](verslag/verder-na-1280.png)](verslag/verder-na-1280.png) |
+
+Op gsm zie je het verschil [bovenaan voor](verslag/wissel-voor-390.png) en [na de aanpassing](verslag/wissel-na-390.png). Ook [onderaan](verslag/verder-voor-390.png) kan je nu [meteen terug](verslag/verder-na-390.png).
+
+### Waar was de hoek van de tiramisu naartoe?
+
+Op de foto liep de cacao bovenaan bijna over in de achtergrond. Bij het uitknippen verdween daardoor een hoek van de tiramisu. De omtrek volgt nu de rand van het gebak. Met kleinere steentjes zie je ook de verschillende lagen beter. Bij de Tismrover hielp dat om de draadjes uit elkaar te houden.
+
+Bij het openen van de poort viel er nog een stuk weg. Het vierkante mozaïek werd uitgerekt tot het de hele deuropening vulde en de zijkanten zaten achter de muur. Als de deuren nu opengaan, hangt het volledige mozaïek aan de overkant van de kamer. De deur komt sneller dichterbij dan die achterwand. Zo krijg je het gevoel dat je naar binnen stapt. Met Escape kan je nog terug. Wie minder beweging heeft ingesteld, komt meteen op de projectpagina.
+
+| Voor | Na |
+| --- | --- |
+| [![Het mozaïek vult de smalle deur](verslag/stap-voor-1280.png)](verslag/stap-voor-1280.png) | [![De volledige tiramisu hangt tussen de zuilen](verslag/stap-na-1280.png)](verslag/stap-na-1280.png) |
+
+[Dezelfde poort op gsm voor](verslag/stap-voor-390.png) en [na de aanpassing](verslag/stap-na-390.png).
+
 ### Wat als er iets misgaat?
 
 Op een smalle gsm kwam de titel over de lichte zuilen te staan. Bij 320 op 640 pixels zakte het contrast plaatselijk tot ongeveer 1,8 op 1. De schaduw begon altijd op dezelfde hoogte, ook als de titel drie regels innam. Nu volgt ze de tekst en het menu. Bij dezelfde controle op het vaste beeld kwam het laagste contrast uit op ongeveer 7,2 op 1. De opdracht vraagt minstens 4,5 op 1.
@@ -311,7 +334,7 @@ Ik geef geen tips. Ik noteer waar die persoon eerst op klikt, wat die over mijn 
 ## Welke hulpmiddelen gebruikte ik?
 
 - Claude (Opus 5.5) voor de schetsen, de logovoorstellen, de code en de tekstvoorstellen van version2, version3 en version4, de beeldscripts en het opruimen van de mappen.
-- OpenAI Codex (GPT-6) voor de voorstellen, de webpagina’s, de SVG-tekening, de tekstvoorstellen, de documentatie en het nakijken van de schermen. Mijn eigen portfolio en mijn Tismrover-verslag waren voorbeelden voor de inhoud en schrijfstijl. Voor de Romeinse versie hielp Codex ook om de site naast de opgave en de lessen te leggen, fouten na te bootsen en de bediening te verbeteren.
+- OpenAI Codex (GPT-6) voor de voorstellen, de webpagina’s, de SVG-tekening, de tekstvoorstellen, de documentatie en het nakijken van de schermen. Mijn eigen portfolio en mijn Tismrover-verslag waren voorbeelden voor de inhoud en schrijfstijl. Voor de Romeinse versie hielp Codex ook om de site naast de opgave en de lessen te leggen, fouten na te bootsen en de bediening te verbeteren. Ook de overgang tussen de poorten, de projectnavigatie en de aanpassingen aan de mozaïeken zijn met Codex uitgewerkt.
 - OpenAI Video Understanding voor de beelden uit mijn schermopname. OpenAI ImageGen voor het huis, de fictieve wandelkaart en het openingsbeeld van de Tismrover. De exacte modelversies van die twee hulpmiddelen werden niet getoond.
 - [Three.js](https://threejs.org/) voor de slaapkamer, de camera en de modellen. De [MIT-licentie](public/THREE-LICENSE.txt) zit bij de code. Codex hielp met de modellen en bediening. Voor het uitzicht buiten is ImageGen gebruikt.
 - React en TanStack Start voor version1 en version4. Voor version4 maakte een script van Claude de gevels in Blender 5.1. Voor version1 is Blender 5.1.2 via Blender MCP gebruikt voor de stoffen en de planten. De texturen kwamen van Poly Haven. Codex hielp met de scripts, de modellen en de belichting.

@@ -15,7 +15,7 @@ Op de startpagina vertel ik eerst hoe ik van Latijn bij informatica terechtkwam.
 | Pagina | Voor wie en waarom hier? | Kernboodschap |
 | --- | --- | --- |
 | Start | Iedereen komt hier binnen. Je ziet meteen mijn naam, mijn opleiding en een project van mij. Het licht op de poort volgt het uur van de bezoeker: ochtend, middag of avond. | Ik ben Kyan. Achter deze poort zit wat ik maak. |
-| Projecten | Wie weinig tijd heeft, kiest een poort. | Vier projecten, telkens met wat ik zelf deed. |
+| Projecten | Wie weinig tijd heeft, kiest een poort. Bovenaan elk project kan je meteen naar het vorige of volgende project of terug naar het overzicht. | Vier projecten, telkens met wat ik zelf deed. |
 | Artrium | Staat eerst omdat het mijn nieuwste en favoriete project is. | Een poort rijst op uit een papieren ticket. |
 | Tismrover | Toont hardware en een demo op YouTube. | Test onderdelen apart. |
 | Feest op Tafel | Toont werk voor een echte klant. Je kan zelf een prijs aanpassen. | Ik leg het scherm naast het datamodel. |
@@ -24,6 +24,10 @@ Op de startpagina vertel ik eerst hoe ik van Latijn bij informatica terechtkwam.
 | Muur van bezoekers | Staat onder het atelier, want je hebt eerst een mozaïek nodig. Wie wil, hangt het naast het mijne. | Hier is nog plaats voor jou. |
 | Cv | Voor wie mijn opleiding wil bekijken. | Drie mijlpalen, mijn kennis en de pdf. |
 | Contact | Altijd bereikbaar via het menu. | Mail, GitHub en LinkedIn. |
+
+## Hoe ga je van het ene project naar het andere?
+
+De vier poorten staan altijd in dezelfde volgorde. Onder het menu staan de namen van de twee buren. In het midden zie je hoeveel projecten er zijn en waar je zit. Na KVV Rauw kom je weer bij Artrium uit. Onderaan zie je de volgende poort met de naam van het project en één zin uitleg. Als je ze opent, zie je het mozaïek al aan de muur hangen. Op de projectpagina herken je datzelfde beeld.
 
 ## Welke Romeinse verwijzingen zitten erin?
 
