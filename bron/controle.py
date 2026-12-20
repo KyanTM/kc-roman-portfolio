@@ -237,6 +237,11 @@ def alles(br):
     for pad, tekst in (('/', 'Portfolio Kyan Collier'), ('/projecten', 'KVV Rauw'), ('/projecten/artrium', 'Scan je ticket'), ('/cv', 'Latijn-Wiskunde'), ('/contact', 'contact@kyancollier.be')):
         pg.goto(URL + pad)
         check(tekst in pg.inner_text('main'), f'zonder JS ontbreekt: {tekst}')
+        # Wat een zoekmachine nodig heeft: een eigen titel, een beschrijving, één h1 en een vast adres
+        kop = pg.evaluate("""() => ({
+          titel: document.title, uitleg: document.querySelector('meta[name=description]')?.content,
+          h1: document.querySelectorAll('h1').length, adres: document.querySelector('link[rel=canonical]')?.href })""")
+        check(kop['titel'] and kop['uitleg'] and kop['h1'] == 1 and (kop['adres'] or '').endswith(pad.rstrip('/') + '/'), f'zonder JS mist {pad}: {kop}')
     pg.goto(URL + '/projecten')
     pg.click('.gevel >> nth=1')
     check(pg.url.rstrip('/').endswith('tismrover'), 'zonder JS opent de poort niet')

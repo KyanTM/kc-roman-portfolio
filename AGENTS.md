@@ -49,6 +49,17 @@ Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’
 - Gebruik de bestaande knop (`.knop` en `.knop.stil`). Elk onderdeel heeft een zichtbare focus. Laadt er iets of kan er iets mislukken, voorzie dan ook een lege, laad- en foutstatus zoals in [het atelier](src/routes/atelier.jsx).
 - Verandert er iets aan de structuur, pas dan content.md aan. Zet belangrijke keuzes met een voor en na in voortgang.md, met de screenshots in [verslag](verslag/).
 
+## Zoekmachines en crawlers
+
+De opdracht vraagt dat de inhoud al in de HTML staat die de server stuurt. Zoekmachines en AI-crawlers voeren vaak geen JavaScript uit. Ze moeten mijn site even goed kunnen lezen als een bezoeker.
+
+- Elke pagina wordt bij `npm run build` als volledige HTML gebouwd (TanStack Start met prerender). Tekst, titels, links en alt-teksten staan in die HTML. JavaScript maakt de pagina alleen levend: de poort, het 3D-model, het atelier en de muur. Laat nooit inhoud pas in de browser verschijnen.
+- Een intro, animatie of 3D-scène mag de tekst niet verbergen. Zonder JavaScript zie je meteen de inhoud.
+- Elke pagina heeft een eigen `title`, `description`, precies één `h1` en een canonieke link via [adres.js](src/adres.js). Een nieuwe pagina komt ook in [sitemap.mjs](scripts/sitemap.mjs).
+- Links zijn gewone `<a href>` naar het adres met een schuine streep op het einde, zodat er geen doorverwijzing nodig is.
+- Netlify stuurt de bestanden uit `dist/client` door zoals ze zijn, met [robots.txt](public/robots.txt) en `sitemap.xml`. Komt er ooit andere hosting, dan moet die ook gewoon die statische HTML sturen.
+- `npm test` kijkt dit na zonder JavaScript. Na `npm run online` zie je met `curl https://kyancollier.be/cv/` wat een crawler krijgt.
+
 ## Git
 
 Commits staan alleen op mijn naam, zonder vermelding van een AI. De gebruikte AI-tools staan onderaan in voortgang.md. Commit, push of publiceer alleen als ik het vraag.
