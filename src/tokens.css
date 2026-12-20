@@ -125,6 +125,7 @@
   --time-door: 1360ms;
   --time-arrive: 1620ms;
   --time-walk: 3200ms;
+  --time-flight: 4200ms;
   --time-follow: 48ms;
   --size-tableau: min(54vw, 51vh);
   --size-carrier: min(22vh, 36vw, 12rem);

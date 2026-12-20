@@ -35,8 +35,8 @@ function Start() {
       <section className="vertrek atrium" id="atrium" tabIndex={-1} data-vertrek="omber">
         <Schuif />
         <div className="tekst">
-          <h2>Van Latijn naar code</h2>
-          <p className="lead">In het middelbaar volgde ik Latijn-Wiskunde. Nu bouw ik het liefst webapps en test ik elk nieuw AI-model uit.</p>
+          <h1>Portfolio Kyan Collier</h1>
+          <p className="lead">Ik ben Kyan en studeer Application Development &amp; AI aan Thomas More in Geel. In het middelbaar volgde ik Latijn-Wiskunde. Nu bouw ik het liefst webapps en test ik elk nieuw AI-model uit.</p>
           <p>Als ik niet achter mijn computer zit, ben ik geocaches aan het zoeken. Zo’n cache zoek je zoals een fout in je code. Ik kijk eerst waar het nog wél klopt en zoek vanaf daar verder, stap voor stap.</p>
           <dl className="getallen">
             <div><dt><span className="streep">X</span></dt><dd>Een X met een streep is 10 000. Zoveel geocaches vond ik al, en nog wat meer.</dd></div>

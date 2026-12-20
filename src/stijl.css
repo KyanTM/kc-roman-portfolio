@@ -44,7 +44,8 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Kop */
 .kop { position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-l); padding: var(--space-s) var(--space-edge); background: var(--color-umber); color: var(--color-plaster); --accent: var(--color-bronze-light); }
-.kop.over { position: absolute; inset: 0 0 auto; background: transparent; }
+/* Tijdens het intro staat het menu doorzichtig boven de poort. */
+[data-intro] .kop { position: fixed; inset: 0 0 auto; background: transparent; }
 .kop a { text-decoration: none; }
 .merk { display: flex; align-items: center; gap: var(--space-s); min-height: var(--size-hit); font-weight: var(--weight-strong); }
 .merk svg { width: var(--size-logo); padding: var(--space-2xs); background: var(--color-plaster); }
@@ -64,18 +65,22 @@ a:hover { text-decoration-color: currentColor; }
 .mozaiek[data-staat] img { opacity: 0; }
 
 /* Ingang */
-.ingang { position: relative; }
+/* Ingang: een intro over de startpagina, alleen als het script in Ingang.jsx het aanzet */
+.ingang { display: none; }
+[data-intro], [data-intro] body { overflow: hidden; }
+[data-intro] .ingang { display: block; position: fixed; inset: 0; z-index: 4; overflow-y: auto; overscroll-behavior: contain; background: var(--color-umber); }
 .toneel { position: relative; height: var(--height-stage); min-height: var(--height-stage-min); overflow: hidden; }
 .toneel .stil, .toneel canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Het vaste beeld valt samen met de 3D-scène: de poort staat op 69% (zie zetCamera in tempel.js) en de hoogte bepaalt de grootte */
 .toneel img { object-position: 69% 50%; }
 .toneel .stil:not(img) { position: static; width: auto; height: auto; }
 .toneel canvas { opacity: 0; transition: opacity var(--time-slow); touch-action: pan-y; }
-[data-staat='klaar'] .toneel canvas { opacity: 1; }
+:is([data-staat='klaar'], [data-staat='binnen']) .toneel canvas { opacity: 1; }
 .toneel::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: calc(1 - var(--p, 0) * 3); background: var(--veil-wide); }
-.toneel::after { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: var(--color-umber); opacity: calc((var(--p, 0) - 0.86) * 7.2); }
+/* Op het einde van de vlucht vervaagt alles naar de kleur van de startpagina. */
+.toneel::after { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: var(--color-umber); opacity: calc((var(--v, 0) - 0.88) * 8.4); }
 .welkom { position: absolute; z-index: 2; inset: 0 auto 0 0; width: var(--size-welcome); padding: var(--space-under-header) 0 var(--space-l) var(--space-edge); display: grid; gap: var(--space-m); align-content: center; pointer-events: none; opacity: calc(1 - var(--p, 0) * 5); transform: translateY(calc(var(--p, 0) * var(--shift-welcome))); }
-.welkom h1 { font-size: var(--text-hero); }
+.welkom h2 { font-size: var(--text-hero); }
 .welkom p { max-width: var(--measure-short); font-size: var(--text-large); line-height: var(--leading-snug); }
 .welkom .knoppen { pointer-events: auto; }
 
@@ -369,7 +374,7 @@ dialog::backdrop { background: var(--veil-dialog); }
 /* Staand scherm: de poort boven, de tekst onder */
 @media (max-aspect-ratio: 95/100), (max-width: 38rem) and (max-height: 44rem) {
   /* De schaduw volgt de tekst, ook als het menu of de knoppen over twee regels lopen. */
-  .kop.over::before { content: ''; position: absolute; z-index: -1; inset: 0 0 calc(-1 * var(--space-l)); background: var(--veil-mobile-nav); pointer-events: none; }
+  [data-intro] .kop::before { content: ''; position: absolute; z-index: -1; inset: 0 0 calc(-1 * var(--space-l)); background: var(--veil-mobile-nav); pointer-events: none; }
   .welkom { inset: auto 0 0; width: auto; padding: var(--space-l) var(--space-edge); align-content: end; gap: var(--space-s); background: var(--veil-mobile-text); }
   .toneel::before { background: none; }
 }

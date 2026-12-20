@@ -325,6 +325,18 @@ De deuren gingen open terwijl je scrolde. Wie gewoon naar beneden wilde, bleef z
 | --- | --- |
 | ![De startpagina met alleen de knop Open de poort](verslag/ingang-een-knop.jpg) | ![De camera stapt door de open deuren naar mijn mozaïek](verslag/ingang-stap.jpg) |
 
+### Een intro in plaats van een bovenste scherm
+
+Ook met één knop vond ik de startpagina nog niet goed. De poort stond nog altijd boven de echte inhoud. Na de stap kwam je halverwege de pagina uit, en als je naar boven scrolde, stond je weer voor een dichte poort. Nu is de poort een intro over de startpagina. Je ziet ze als je de site laadt, één keer per bezoek. Zonder JavaScript of met minder beweging opent de startpagina meteen. Het menu blijft altijd bereikbaar.
+
+Eerst stond er ook een knop om het intro over te slaan. Die heb ik weggehaald, want het intro moest net de manier zijn om binnen te komen. Na ‘Open de poort’ gaan de deuren open en vlieg je door een zuilengang. Het pad is een mozaïek dat ook steentje per steentje gelegd is, met Pompejaans rode muren ernaast. Op het einde vlieg je door een boog het licht in en sta je bovenaan de startpagina.
+
+| Het intro | In de zuilengang | De laatste boog | Het licht in |
+| --- | --- | --- | --- |
+| ![De poort met de knop Open de poort](verslag/intro-poort.jpg) | ![Een lange gang met zuilen, bogen en een mozaïekpad](verslag/vlucht-gang.jpg) | ![Een rode eindmuur met een boog vol licht](verslag/vlucht-boog.jpg) | ![Vlak voor de boog, daarna verschijnt de startpagina](verslag/vlucht-licht.jpg) |
+
+Na de vlucht begint [de startpagina](verslag/intro-binnen.jpg) met de titel ‘Portfolio Kyan Collier’.
+
 ### Staan de zuilen op de grond?
 
 Bij de opbouw van een projectpagina zweefden de zuilen boven de tegels. Ze stopten lager dan de muur en groeiden vanuit het midden van het scherm. Daardoor gleed hun voet over de vloer. Nu staan ze op de lijn tussen de muur en de vloer, en groeien ze van daaruit.
