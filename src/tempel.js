@@ -2,6 +2,7 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import { milliseconden } from './tijd'
 
 const S = 20 // het model is 16 cm breed, hier wordt het 3,2 meter
 const zacht = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
@@ -73,7 +74,8 @@ function vlamVorm() {
   return geo
 }
 
-export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
+export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
+  const volgduur = milliseconden(canvas, '--time-follow')
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' })
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.NeutralToneMapping
@@ -221,7 +223,7 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
   const straal = new THREE.Raycaster()
   const vlak = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
   const muis = new THREE.Vector3()
-  let W = 1, H = 1, loop = 0, vorig = 0, weg = false, zichtbaar = true
+  let W = 1, H = 1, loop = 0, vlamTimer, vorig = 0, weg = false, zichtbaar = true
 
   const zetCamera = () => {
     const p = st.p
@@ -243,11 +245,22 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
   const teken = (nu) => {
     loop = 0
     if (weg || !zichtbaar) return
-    const dt = Math.min(0.05, (nu - vorig) / 1000 || 0.016)
+    const dt = nu - vorig > 80 ? 1 / 60 : Math.min(0.05, (nu - vorig) / 1000)
     vorig = nu
-    const naar = (a, b, k) => a + (b - a) * Math.min(1, dt * k)
+    const naar = (a, b, k) => a + (b - a) * (1 - Math.exp(-dt * k))
     const pOud = st.p
-    st.p = rustig ? st.doel : naar(st.p, st.doel, 7)
+    // Eén gedempte beweging voor de tekst, de schaduw en de camera.
+    const verschil = st.p - st.doel
+    const k = 1000 / volgduur
+    const veer = snelheid + k * verschil
+    const demping = Math.exp(-k * dt)
+    st.p = st.doel + (verschil + veer * dt) * demping
+    snelheid = (snelheid - k * veer * dt) * demping
+    if (Math.abs(st.p - st.doel) < 0.0001 && Math.abs(snelheid) < 0.005) {
+      st.p = st.doel
+      snelheid = 0
+    }
+    if (pOud !== st.p) toon(st.p)
     st.x = naar(st.x, st.mx, 5); st.y = naar(st.y, st.my, 5)
     st.lens = naar(st.lens, st.lensDoel, 8); st.vol = naar(st.vol, st.volDoel, 5)
     st.kracht = naar(st.kracht, st.krachtDoel, 4)
@@ -260,7 +273,9 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
     straal.setFromCamera({ x: st.x * 2 - 1, y: 1 - st.y * 2 }, camera)
     const raak = straal.ray.intersectPlane(vlak, muis)
     if (st.p < 0.6 && (legt || st.kracht > 0.01 || st.lag)) { steentjes.leg(st.gelegd, raak, st.kracht); st.lag = st.kracht > 0.01 }
-    if (legt || Math.abs(pOud - st.p) > 0.0004 || !st.schaduw) { renderer.shadowMap.needsUpdate = true; st.schaduw = true }
+    // De zon en de gevel staan stil. Alleen de draaiende deuren veranderen hun schaduw.
+    const deurstand = zacht(0.16, 0.6, st.p)
+    if (st.schaduw !== deurstand) { renderer.shadowMap.needsUpdate = true; st.schaduw = deurstand }
     renderer.clear()
     renderer.render(scene, camera)
     const r = Math.max(st.lens * (st.smal ? 0.16 : 0.15), st.vol * 1.5) * Math.min(W * (st.smal ? 1.6 : 1), H * 1.6) * (1 - zacht(0.25, 0.5, st.p))
@@ -273,10 +288,14 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
       renderer.render(randScene, lensCam)
     }
     const rest = Math.abs(st.doel - st.p) + Math.abs(st.mx - st.x) + Math.abs(st.my - st.y) + Math.abs(st.lensDoel - st.lens) + Math.abs(st.volDoel - st.vol) + Math.abs(st.krachtDoel - st.kracht)
-    if (legt || rest > 0.002) vraag()
-    else if (vuurt) setTimeout(vraag, 70)
+    if (legt || rest > 0.002 || st.p !== st.doel || snelheid) vraag()
+    else if (vuurt) vlamTimer = setTimeout(vraag, 70)
   }
-  const vraag = () => { if (!loop && !weg) loop = requestAnimationFrame(teken) }
+  let snelheid = 0
+  const vraag = () => {
+    clearTimeout(vlamTimer)
+    if (!loop && !weg && zichtbaar) loop = requestAnimationFrame(teken)
+  }
   const pas = () => {
     W = canvas.clientWidth || 1; H = canvas.clientHeight || 1
     st.smal = W / H < 0.95
@@ -296,13 +315,19 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
   later(() => { if (!weg) { maakPlan(); vraag() } })
 
   return {
-    scroll: (p) => { st.doel = p; vraag() },
+    scroll: (p, meteen = false) => {
+      if (meteen || rustig || !zichtbaar) { snelheid = 0; st.p = p; toon(p) }
+      if (st.doel === p && !meteen) return
+      st.doel = p
+      vraag()
+    },
     muis: (x, y, lens) => { st.mx = x; st.my = y; st.lensDoel = lens ? 1 : 0; st.krachtDoel = lens && !rustig ? 1 : 0; vraag() },
     weg: () => { st.lensDoel = 0; st.krachtDoel = 0; vraag() },
     lijnen: (aan) => { maakPlan(); st.volDoel = aan ? 1 : 0; if (rustig) st.vol = st.volDoel; vraag() },
     zicht: (z) => { zichtbaar = z; if (z) vraag() },
     stop: () => {
       weg = true
+      clearTimeout(vlamTimer)
       cancelAnimationFrame(loop)
       maat.disconnect()
       for (const s of [scene, plan, lensScene, randScene]) s.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose() } })

@@ -242,6 +242,21 @@ def alles(br):
     pg = pagina(br, 1280, 800)
     pg.goto(URL)
     pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
+    # Een losse stap met het muiswiel mag de tekst niet vooruit laten springen.
+    verloop = pg.evaluate("""async () => {
+      const el = document.querySelector('.ingang')
+      const lees = () => Number(el.style.getPropertyValue('--p'))
+      scrollTo(0, 160)
+      const stappen = []
+      for (let n = 0; n < 40; n++) {
+        await new Promise(requestAnimationFrame)
+        stappen.push(lees())
+      }
+      scrollTo(0, 0)
+      return stappen
+    }""")
+    check(any(0 < p < verloop[-1] for p in verloop) and verloop == sorted(verloop), 'de tekst verspringt bij de eerste scroll')
+    pg.wait_for_function("Number(document.querySelector('.ingang').style.getPropertyValue('--p')) === 0")
     pg.click('text=Toon het 3D-model')
     check(pg.get_attribute('[aria-pressed]', 'aria-pressed') == 'true', '3D-model blijft uit')
     pg.click('text=Open de poort')
@@ -292,6 +307,11 @@ def alles(br):
     check(pg.url.rstrip('/').endswith('/projecten'), 'Escape annuleert de stap niet')
     pg.locator('.gevel').nth(1).click()
     pg.wait_for_url('**/tismrover', timeout=6000)
+    pg.wait_for_selector('.doorgang .ploeg', state='attached', timeout=4000)
+    check(pg.locator('.doorgang .drager').count() == 2, 'de dragers ontbreken')
+    pg.keyboard.press('Escape')
+    pg.wait_for_selector('.doorgang', state='detached')
+    check(pg.evaluate("getComputedStyle(document.querySelector('.projectkop h1')).opacity === '1'"), 'titel blijft verborgen na Escape')
     pg.click('.volgende .knop')
     pg.wait_for_url('**/feest-op-tafel', timeout=6000)
     pg.wait_for_selector('.doorgang', state='detached')
@@ -334,6 +354,7 @@ def alles(br):
     check(pg.evaluate("document.querySelector('.ingang').offsetHeight") <= 820, 'rustige ingang is te lang')
     pg.locator('.gevel').first.click()
     pg.wait_for_url('**/artrium', timeout=3000)
+    check(pg.locator('.doorgang').count() == 0, 'toch een overgang bij minder beweging')
     pg.context.close()
 
 

@@ -135,6 +135,13 @@ a:hover { text-decoration-color: currentColor; }
 .zuilen::after { left: auto; right: 16%; transform: scaleX(-1); }
 .dichtbij::before, .dichtbij::after { bottom: 0; filter: brightness(0.55); }
 .tableau { width: var(--size-tableau); position: relative; z-index: 2; box-shadow: var(--shadow-frame); outline: var(--size-line) solid var(--room-gold); outline-offset: var(--space-xs); }
+.doorgang.bouwen { pointer-events: none; }
+.ploeg { position: absolute; top: 50%; left: 50%; z-index: 3; }
+.draagbalk { position: absolute; left: 0; translate: -50% 0; height: var(--size-beam); background: var(--beam-wood); border: var(--size-line) solid var(--color-umber); }
+.drager { position: absolute; top: 0; left: 0; translate: -50% 0; height: var(--size-carrier); overflow: visible; filter: var(--shadow-carrier); }
+.tweede { --tunic: var(--color-plaster); --tunic-shadow: var(--color-sand); --trim: var(--color-red); }
+.been { transform-origin: 48% 54%; }
+.kuit { transform-origin: 50% 72%; }
 
 /* Wat ik gebruikte */
 .gebruikt ul { border-top: var(--size-line) solid var(--line); }

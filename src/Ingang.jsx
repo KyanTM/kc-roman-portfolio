@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { beeld, moment } from './uur'
+import { milliseconden } from './tijd'
 
 // Kiest het vaste beeld van het juiste uur nog voor de pagina getoond wordt
 const kies = `(()=>{const m=(${moment})();if(m!=='middag')for(const e of document.currentScript.previousElementSibling.children){const k=e.srcset?'srcset':'src';e.setAttribute(k,e.getAttribute(k).replace('.webp','-'+m+'.webp'))}})()`
@@ -9,6 +10,7 @@ export default function Ingang() {
   const doos = useRef(null)
   const doek = useRef(null)
   const spel = useRef(null)
+  const onderbreek = useRef(null)
   const [staat, zetStaat] = useState('beeld') // beeld, klaar
   const [lijnen, zetLijnen] = useState(false)
   const [uur] = useState(() => (typeof window === 'undefined' ? 'middag' : moment()))
@@ -21,12 +23,13 @@ export default function Ingang() {
       const r = el.getBoundingClientRect()
       // Op een laag scherm scrollt de hele ingang mee, ook de knoppen.
       if (r.height <= el.firstElementChild.offsetHeight) return 0
-      return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)))
+      return Math.min(1, Math.max(0, -r.top / (r.height - el.firstElementChild.offsetHeight)))
     }
+    const toon = p => el.style.setProperty('--p', p.toFixed(5))
     const rol = () => {
       const p = voortgang()
-      el.style.setProperty('--p', p.toFixed(3))
-      spel.current?.scroll(rustig ? 0 : p)
+      if (spel.current) spel.current.scroll(p)
+      else toon(p)
     }
     const beweeg = (e) => {
       const r = doek.current.getBoundingClientRect()
@@ -41,15 +44,16 @@ export default function Ingang() {
     const kijk = new IntersectionObserver(([e]) => spel.current?.zicht(e.isIntersecting))
     kijk.observe(el)
     rol()
-    import('./tempel').then(({ maakTempel }) => (weg ? null : maakTempel(doek.current, { rustig, uur }))).then((s) => {
+    import('./tempel').then(({ maakTempel }) => (weg ? null : maakTempel(doek.current, { rustig, uur, toon }))).then((s) => {
       if (!s) return
       if (weg) return s.stop()
       spel.current = s
-      rol()
+      s.scroll(voortgang(), true)
       zetStaat('klaar')
     }).catch(() => {}) // zonder WebGL blijft het beeld staan
     return () => {
       weg = true
+      onderbreek.current?.()
       removeEventListener('scroll', rol)
       removeEventListener('resize', rol)
       el.removeEventListener('pointermove', beweeg)
@@ -69,17 +73,24 @@ export default function Ingang() {
       return
     }
     const van = scrollY, naar = doel.getBoundingClientRect().top + scrollY, begin = performance.now()
-    const stop = () => { gestopt = true }
-    let gestopt = false
-    for (const s of ['wheel', 'touchstart', 'keydown']) addEventListener(s, stop, { once: true, passive: true })
-    const stap = (nu) => {
-      if (gestopt) return
-      const t = Math.min(1, (nu - begin) / 3400)
-      scrollTo(0, van + (naar - van) * (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2))
-      if (t < 1) requestAnimationFrame(stap)
-      else doel.focus({ preventScroll: true })
+    onderbreek.current?.()
+    const duur = milliseconden(doos.current, '--time-walk')
+    const luisteren = new AbortController()
+    let frame
+    const stop = () => {
+      cancelAnimationFrame(frame)
+      luisteren.abort()
+      onderbreek.current = null
     }
-    requestAnimationFrame(stap)
+    onderbreek.current = stop
+    for (const s of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(s, stop, { signal: luisteren.signal, passive: true })
+    const stap = (nu) => {
+      const t = Math.max(0, Math.min(1, (nu - begin) / duur))
+      scrollTo(0, van + (naar - van) * t * t * (3 - 2 * t))
+      if (t < 1) frame = requestAnimationFrame(stap)
+      else { stop(); doel.focus({ preventScroll: true }) }
+    }
+    frame = requestAnimationFrame(stap)
   }
 
   return (

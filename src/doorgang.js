@@ -1,3 +1,4 @@
+import { bouwOp } from './bouwers'
 import { milliseconden } from './tijd'
 
 // De gevel en de achterwand bewegen met een verschillende snelheid.
@@ -65,7 +66,9 @@ export async function wandel(link, project, ga) {
     animaties.push(a)
     return a.finished
   }
+  const tijdens = new AbortController()
   const stop = () => {
+    tijdens.abort()
     laag.remove()
     for (const a of animaties) a.cancel()
   }
@@ -111,19 +114,13 @@ export async function wandel(link, project, ga) {
     await ga()
     await new Promise(requestAnimationFrame)
     if (!laag.isConnected) return
-    const doel = document.querySelector('.projectkop .mozaiek')
-    const van = kunst.getBoundingClientRect()
-    const naar = doel?.getBoundingClientRect()
-    // Op gsm staat het mozaïek vaak onder de vouw. Laat dan de tekst meteen vrij.
-    const land = naar && naar.top >= 0 && naar.bottom <= hoog && naar.width
     laag.querySelector('.schaduw').remove()
     opening.classList.add('aankomst')
-    const einde = land ? `translate(${naar.left + naar.width / 2 - breed / 2}px, ${naar.top + naar.height / 2 - hoog / 2}px) scale(${naar.width / van.width})` : 'scale(1.08)'
-    await Promise.all([
-      animeer(laag, [{ opacity: 1, offset: land ? 0.75 : 0.25 }, { opacity: 0 }], aankomst),
-      animeer(kunst, [{ transform: 'none', easing: 'ease-out' }, { transform: einde }], aankomst),
-      animeer(kamer.querySelector('.achterwand'), [{ opacity: 1 }, { opacity: 0 }], aankomst),
-    ])
+    // Zodra de pagina er is, mag de bezoeker meteen verder.
+    for (const actie of ['wheel', 'touchstart', 'pointerdown', 'resize', 'keydown']) {
+      window.addEventListener(actie, stop, { passive: true, signal: tijdens.signal })
+    }
+    await bouwOp({ laag, kamer, kunst, animeer, duur: aankomst })
   } catch (e) {
     if (e.name !== 'AbortError') throw e
   } finally {
