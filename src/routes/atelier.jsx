@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { hoeken, toeval, VELDEN } from '../mozaiek'
 import Muur from '../Muur'
 import Ophangen from '../Ophangen'
+import { milliseconden } from '../tijd'
 
 export const Route = createFileRoute('/atelier')({
   head: () => ({ meta: [{ title: 'Atelier | Kyan Collier' }, { name: 'description', content: 'Maak van je eigen foto een Romeins mozaïek, gewoon in je browser.' }] }),
@@ -54,10 +55,12 @@ function Atelier() {
     const ctx = c.getContext('2d')
     ctx.fillStyle = getComputedStyle(c).getPropertyValue('--color-grout')
     ctx.fillRect(0, 0, c.width, c.height)
-    zetStaat('klaar')
+    zetAantal(0)
+    zetStaat('leggen')
     const R = toeval(3)
     const begin = performance.now()
-    const duur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2400
+    const duur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : milliseconden(c, '--time-mosaic')
+    ctx.strokeStyle = getComputedStyle(c).getPropertyValue('--tile-highlight')
     let i = 0
     const stap = (nu) => {
       const t = duur ? Math.min(1, (nu - begin) / duur) : 1
@@ -72,17 +75,19 @@ function Atelier() {
         ctx.fill()
         // licht op de bovenkant, schaduw onderaan
         ctx.lineWidth = 1.4
-        ctx.strokeStyle = 'rgb(255 255 255 / 0.16)'
         ctx.beginPath(); ctx.moveTo(h[3][0] * GROF, h[3][1] * GROF); ctx.lineTo(h[0][0] * GROF, h[0][1] * GROF); ctx.lineTo(h[1][0] * GROF, h[1][1] * GROF); ctx.stroke()
       }
       zetAantal(i)
       if (t < 1) loop.current = requestAnimationFrame(stap)
+      else zetStaat('klaar')
     }
     loop.current = requestAnimationFrame(stap)
   }
 
   const open = async (blob, vanBezoeker = true) => {
     if (!blob || hangt) return
+    cancelAnimationFrame(loop.current)
+    werker.current?.terminate()
     if (blob.type && !blob.type.startsWith('image/')) return mis('Dit is geen foto. Kies een jpg, png of webp.')
     if (blob.size > MAX) return mis('Deze foto is groter dan 25 MB. Kies een kleinere.')
     zetStaat('bezig')
@@ -135,7 +140,7 @@ function Atelier() {
         <input ref={kiezer} type="file" accept="image/*" hidden onChange={(e) => { open(e.target.files[0]); e.target.value = '' }} />
         <label className="maat">
           <span>Grootte van de steentjes</span>
-          <input type="range" min="6" max="20" value={steen} disabled={!bron.current || staat === 'bezig'} style={{ '--deel': `${((steen - 6) / 14) * 100}%` }} onChange={(e) => zetSteen(+e.target.value)} onPointerUp={() => bron.current && leg(steen)} onKeyUp={(e) => e.key.startsWith('Arrow') && bron.current && leg(steen)} />
+          <input type="range" min="6" max="20" value={steen} disabled={!bron.current || staat === 'bezig'} style={{ '--deel': `${((steen - 6) / 14) * 100}%` }} onChange={(e) => zetSteen(+e.target.value)} onPointerUp={() => bron.current && leg(steen)} onKeyUp={(e) => /^(Arrow|Home|End|Page)/.test(e.key) && bron.current && leg(steen)} />
         </label>
         {staat === 'klaar' && (
           <div className="knoppen">
@@ -151,10 +156,10 @@ function Atelier() {
         onDragLeave={() => zetSleept(false)}
         onDrop={(e) => { e.preventDefault(); zetSleept(false); open(e.dataTransfer.files[0]) }}
       >
-        <canvas ref={doek} hidden={staat !== 'klaar'} role="img" aria-label="Je foto als mozaïek" />
+        <canvas ref={doek} hidden={staat !== 'klaar' && staat !== 'leggen'} role="img" aria-label="Je foto als mozaïek" />
         {staat === 'leeg' && <div className="leeg"><img src="/mozaiek/logo.webp" width="900" height="900" alt="" /><p>Je kan een foto ook hierheen slepen.</p></div>}
         {staat === 'fout' && <div className="leeg" role="alert"><p>{fout}</p><button className="knop" type="button" onClick={() => kiezer.current.click()}>Kies een andere foto</button></div>}
-        <p className="teller" role="status">{staat === 'bezig' ? 'De steentjes worden gekapt…' : staat === 'klaar' ? `${aantal.toLocaleString('nl-BE')} steentjes gelegd` : ''}</p>
+        <p className="teller" role="status" aria-busy={staat === 'leggen'}>{staat === 'bezig' ? 'De steentjes worden gekapt…' : staat === 'klaar' || staat === 'leggen' ? `${aantal.toLocaleString('nl-BE')} steentjes gelegd` : ''}</p>
       </div>
     </section>
     <Muur nieuw={nieuw} />

@@ -191,7 +191,9 @@ dialog::backdrop { background: var(--veil-dialog); }
 .veld { display: grid; grid-template-columns: var(--size-hit) minmax(0, 1fr) var(--size-hit); border: var(--size-line) solid var(--color-umber); background: var(--color-plaster); }
 .veld > * { min-height: var(--size-hit); border: 0; background: transparent; text-align: center; font-weight: var(--weight-strong); min-width: 0; }
 .veld button { background: var(--color-umber); color: var(--color-plaster); }
-.veld button:hover { background: var(--accent); }
+.veld button:enabled:hover { background: var(--accent); }
+.veld button:disabled { background: var(--panel); color: var(--text-soft); cursor: default; }
+.veld input:focus-visible { outline-offset: calc(-1 * var(--size-focus)); }
 .prijs [role='alert'] { min-height: var(--size-message); font-size: var(--text-small); line-height: var(--leading-snug); color: var(--accent); font-weight: var(--weight-medium); }
 .dessert { display: grid; justify-items: center; background: var(--color-plaster); padding-bottom: var(--space-m); text-align: center; }
 .dessert img { width: 100%; }
@@ -240,7 +242,9 @@ dialog::backdrop { background: var(--veil-dialog); }
 .werkbank canvas { max-height: var(--height-bench-image); width: auto; box-shadow: var(--shadow-frame); }
 .leeg { display: grid; gap: var(--space-m); justify-items: center; text-align: center; }
 .leeg img { width: min(100%, var(--size-image-s)); }
-.teller { position: absolute; bottom: var(--space-m); min-height: 1lh; font-variant-numeric: lining-nums tabular-nums; }
+.teller { min-height: 1lh; font-variant-numeric: lining-nums tabular-nums; text-align: center; }
+.teller:empty { display: none; }
+.werkbank:has(.teller:not(:empty)) { align-content: center; gap: var(--space-m); }
 .werkbank[data-staat='bezig']::before { content: ''; width: min(60%, var(--size-image-s)); aspect-ratio: 1; background: conic-gradient(var(--color-bronze) 25%, transparent 0 50%, var(--color-bronze) 0 75%, transparent 0) 0 0 / var(--size-tile) var(--size-tile); animation: leggen var(--time-lay) steps(6) infinite alternate; }
 @keyframes leggen { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
@@ -317,9 +321,11 @@ dialog::backdrop { background: var(--veil-dialog); }
   .prijs { padding: var(--space-m); }
 }
 /* Staand scherm: de poort boven, de tekst onder */
-@media (max-aspect-ratio: 95/100) {
-  .welkom { inset: auto 0 0; width: auto; padding: var(--space-l) var(--space-edge); align-content: end; gap: var(--space-s); }
-  .toneel::before { background: var(--veil-tall); }
+@media (max-aspect-ratio: 95/100), (max-width: 38rem) and (max-height: 44rem) {
+  /* De schaduw volgt de tekst, ook als het menu of de knoppen over twee regels lopen. */
+  .kop.over::before { content: ''; position: absolute; z-index: -1; inset: 0 0 calc(-1 * var(--space-l)); background: var(--veil-mobile-nav); pointer-events: none; }
+  .welkom { inset: auto 0 0; width: auto; padding: var(--space-l) var(--space-edge); align-content: end; gap: var(--space-s); background: var(--veil-mobile-text); }
+  .toneel::before { background: none; }
 }
 @media (max-height: 44rem) and (min-aspect-ratio: 95/100) {
   .welkom { gap: var(--space-s); }
@@ -329,15 +335,15 @@ dialog::backdrop { background: var(--veil-dialog); }
   .gevel .links { transform: rotateY(calc(-1 * var(--door-touch))); }
   .gevel .rechts { transform: rotateY(var(--door-touch)); }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce), (max-height: 34rem), (scripting: none) {
   .ingang { height: auto; }
   .toneel { position: relative; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
   .gevel:is(:hover, :focus-visible) .links { transform: rotateY(calc(-1 * var(--door-ajar))); }
 }
 @media (scripting: none) {
-  .ingang { height: auto; }
-  .toneel { position: relative; }
   .welkom .knoppen, .ticketpoort label, .greep { display: none; }
 }
 @media print { .ingang { height: auto; } .kop, .strook { display: none; } }

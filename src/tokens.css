@@ -16,10 +16,12 @@
   --color-brick: #6b3b29;
   --color-sand: #d8c3a5;
   --color-grout: #33261f;
+  --tile-highlight: rgb(255 255 255 / 0.16);
   --color-dark: #1c110c;
   /* Donkere sluiers zodat tekst op de muur leesbaar blijft */
   --veil-wide: linear-gradient(90deg, rgb(58 16 9 / 0.88), rgb(58 16 9 / 0.62) 34%, transparent 58%), linear-gradient(rgb(40 14 8 / 0.7), transparent 18%);
-  --veil-tall: linear-gradient(rgb(40 14 8 / 0.75), transparent 20%), linear-gradient(0deg, rgb(46 13 8 / 0.97) 34%, rgb(46 13 8 / 0.75) 50%, transparent 66%);
+  --veil-mobile-nav: linear-gradient(rgb(40 14 8 / 0.8), rgb(40 14 8 / 0.68) calc(100% - var(--space-l)), transparent);
+  --veil-mobile-text: linear-gradient(transparent, rgb(46 13 8 / 0.76) var(--space-l), rgb(46 13 8 / 0.97) 75%);
   --veil-dialog: rgb(25 12 7 / 0.85);
 
   /* Betekenis. Een vertrek (data-vertrek) kiest zijn eigen set. */
@@ -34,7 +36,7 @@
 
   --font-text: 'Ysabeau Variable', 'Gill Sans', 'Trebuchet MS', sans-serif;
   --font-carved: 'Cinzel', 'Trajan Pro', serif;
-  --text-small: 1.05rem;
+  --text-small: 1.125rem;
   --text-body: clamp(1.2rem, 1.12rem + 0.3vw, 1.4rem);
   --text-large: clamp(1.4rem, 1.25rem + 0.7vw, 1.9rem);
   --text-sub: clamp(1.6rem, 1.4rem + 0.8vw, 2.1rem);
@@ -59,11 +61,11 @@
   --numeral-gap: 0.12em;
 
   /* Afstanden */
-  --space-2xs: 0.3rem;
+  --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
-  --space-s: 0.85rem;
-  --space-m: 1.4rem;
-  --space-l: 2.4rem;
+  --space-s: 0.75rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
   --space-xl: clamp(4.5rem, 9vw, 9rem);
   --space-edge: clamp(1.15rem, 4.5vw, 5rem);
   --space-page: clamp(2.5rem, 5vw, 5rem);
@@ -121,6 +123,8 @@
   --time-slow: 700ms;
   --time-door: 1050ms;
   --time-lay: 900ms;
+  --time-mosaic: 2400ms;
+  --time-ticket-frame: 62ms;
   --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   --ease-door: cubic-bezier(0.55, 0.05, 0.25, 1);
   /* Hoe ver een deur opengaat */

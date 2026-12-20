@@ -9,7 +9,7 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: 'Kyan Collier | Achter elke poort een project' },
       { name: 'description', content: 'Portfolio van Kyan Collier, student Application Development & AI aan Thomas More in Geel. Achter elke Romeinse poort zit een project.' },
-      { name: 'theme-color', content: '#2b1b14' },
+      { name: 'theme-color', content: __THEMAKLEUR__ },
     ],
     links: [
       { rel: 'stylesheet', href: css },

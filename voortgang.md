@@ -8,9 +8,11 @@ Dit is mijn ontwerpverslag. Je ziet hier met screenshots wat ik geprobeerd heb. 
 
 ## Voor wie maak ik dit?
 
-Stel dat ik tijdens een stagegesprek vertel dat we voor TismVR een reservatiesysteem gemaakt hebben. Dan kan je mij direct vragen welk deel ik nu eigenlijk zelf gemaakt heb. Ik wil dat je dat ook kan terugvinden als ik er niet bij ben. Daarom staat bij de reservatiepagina dat ik zowel het scherm als de endpoints voor de reservaties gemaakt heb.
+Stel dat ik tijdens een stagegesprek vertel dat we voor Artrium een museum gemaakt hebben dat je met je gsm kan bezoeken. Dan kan je mij direct vragen welk deel ik nu eigenlijk zelf gemaakt heb. Ik wil dat je dat ook kan terugvinden als ik er niet bij ben. Daarom staat bovenaan bij Artrium al dat ik aan het scannen van het tekenblad, het ticket en de tempelpoort werkte.
 
 Iemand die tijd heeft, mag gerust wat rondkijken. Wie alleen mijn cv wil, moet daar ook meteen bij kunnen.
+
+Wie mijn huidige site wil vergelijken met de eerste ideeën, kan meteen naar [de Romeinse straat](#waarom-bouw-ik-in-version4-een-romeinse-straat) en [de laatste schermcontroles](#wat-als-er-iets-misgaat).
 
 ## Welke richtingen probeer ik uit?
 
@@ -194,6 +196,8 @@ Tijdens het nakijken liep mijn achternaam eerst onder mijn foto door en stond de
 
 Artrium is mijn favoriete project en in het middelbaar volgde ik Latijn. Die twee wilde ik samenbrengen. In version4 open je dus poorten om mijn projecten te zien, net zoals in onze app. Het moest wel een website van nu blijven en geen geschiedenisboek worden.
 
+Bij de slaapkamer moest je eerst doorhebben op welk voorwerp je kon klikken. Nu staat de naam van het project onder elke poort, met één zin erbij. Wie mijn cv zoekt, kan het menu al gebruiken voor de eerste poort opengaat. De letters van een Romeins opschrift passen bij de mijlpalen, maar een hele uitleg in hoofdletters leest lastig. Daarom gebruik ik daarvoor Ysabeau. Het brons en het omber komen uit mijn logo.
+
 | De ingang | Dezelfde poort als 3D-model |
 | --- | --- |
 | ![Een witte tempelpoort met mijn naam tegen een rode muur](verslag/romeins-start.png) | ![Een ronde lens toont de lijnen van het 3D-model](verslag/romeins-lens.png) |
@@ -273,9 +277,28 @@ Bij het openen van de lokale HTML gaf Chrome eerst geen downloadmelding voor mij
 
 De automatische controle heeft de navigatie, de vier projecten, het teruggaan, de klikzones en de bediening van de kaart en de rover nagekeken op 320, 390 en 1440 px. De startschermen zijn ook gecontroleerd op tussenmaten en een breed scherm. Deze controles zeggen nog niets over wat iemand uit zichzelf zou aanklikken.
 
+### Wat als er iets misgaat?
+
+Op een smalle gsm kwam de titel over de lichte zuilen te staan. Bij 320 op 640 pixels zakte het contrast plaatselijk tot ongeveer 1,8 op 1. De schaduw begon altijd op dezelfde hoogte, ook als de titel drie regels innam. Nu volgt ze de tekst en het menu. Bij dezelfde controle op het vaste beeld kwam het laagste contrast uit op ongeveer 7,2 op 1. De opdracht vraagt minstens 4,5 op 1.
+
+| Vaste schaduw | Schaduw die de tekst volgt |
+| --- | --- |
+| ![De lichte letters staan over de zuilen en de dakrand](verslag/contrast-voor.png) | ![De titel en het menu blijven leesbaar op dezelfde gsm](verslag/contrast-na.png) |
+
+| Voor | Na |
+| --- | --- |
+| ![De schuif blijft grijs als een beeld ontbreekt](verslag/artrium-voor.png) | ![Onder de poort staat wat er misging en kan je opnieuw proberen](verslag/artrium-na.png) |
+| ![Na een klik op plus is de prijs gezakt tot 99,90 euro](verslag/prijs-voor.png) | ![Bij 99,99 euro kan je alleen nog op min klikken of zelf een prijs typen](verslag/prijs-na.png) |
+
+De poort van Artrium bestaat uit 72 beelden. Bij de controle is één beeld tegengehouden. De tekst zei nog dat je moest schuiven, maar dat ging niet meer. Nu kan je de beelden opnieuw laden zonder de pagina te verlaten.
+
+Bij Feest op Tafel kon ik de tiramisu goedkoper maken door op de plus te klikken. Ik vulde 99,99 euro in en kreeg 99,90 euro. Nu kan je er alleen tien cent bij doen als dat nog binnen de grenzen van het veld past. In het atelier zat er ook zoiets. Je kon de afbeelding al opslaan terwijl de laatste steentjes nog moesten vallen. De knop verschijnt nu zodra het mozaïek af is.
+
 ### Wat wil ik nog testen?
 
-Ik wil iemand zonder verdere uitleg vragen om uit te zoeken wat ik zelf voor de reservaties van TismVR gemaakt heb en daarna mijn cv te downloaden. Ik noteer waar die persoon eerst op klikt, waar die twijfelt en wat die achteraf over mijn bijdrage kan vertellen. Daarna kan ik tonen wat ik na de test nog veranderd heb. Er is nog geen gebruikerstest met proefpersonen gebeurd.
+Ik wil een of twee mensen deze opdracht geven. “Je zoekt een stagiair en je hebt mijn portfolio gekregen. Zoek uit wat ik zelf aan Artrium gemaakt heb en download mijn cv. Vertel ondertussen hardop wat je denkt.”
+
+Ik geef geen tips. Ik noteer waar die persoon eerst op klikt, wat die over mijn bijdrage kan vertellen en waar die eventueel twijfelt bij het downloaden. Er is nog geen gebruikerstest met proefpersonen gebeurd.
 
 ## Waar haalde ik inspiratie?
 
@@ -288,7 +311,7 @@ Ik wil iemand zonder verdere uitleg vragen om uit te zoeken wat ik zelf voor de 
 ## Welke hulpmiddelen gebruikte ik?
 
 - Claude (Opus 5.5) voor de schetsen, de logovoorstellen, de code en de tekstvoorstellen van version2, version3 en version4, de beeldscripts en het opruimen van de mappen.
-- OpenAI Codex (GPT-6) voor de voorstellen, de webpagina’s, de SVG-tekening, de tekstvoorstellen, de documentatie en het nakijken van de schermen. Mijn eigen portfolio en mijn Tismrover-verslag waren voorbeelden voor de inhoud en schrijfstijl.
+- OpenAI Codex (GPT-6) voor de voorstellen, de webpagina’s, de SVG-tekening, de tekstvoorstellen, de documentatie en het nakijken van de schermen. Mijn eigen portfolio en mijn Tismrover-verslag waren voorbeelden voor de inhoud en schrijfstijl. Voor de Romeinse versie hielp Codex ook om de site naast de opgave en de lessen te leggen, fouten na te bootsen en de bediening te verbeteren.
 - OpenAI Video Understanding voor de beelden uit mijn schermopname. OpenAI ImageGen voor het huis, de fictieve wandelkaart en het openingsbeeld van de Tismrover. De exacte modelversies van die twee hulpmiddelen werden niet getoond.
 - [Three.js](https://threejs.org/) voor de slaapkamer, de camera en de modellen. De [MIT-licentie](public/THREE-LICENSE.txt) zit bij de code. Codex hielp met de modellen en bediening. Voor het uitzicht buiten is ImageGen gebruikt.
 - React en TanStack Start voor version1 en version4. Voor version4 maakte een script van Claude de gevels in Blender 5.1. Voor version1 is Blender 5.1.2 via Blender MCP gebruikt voor de stoffen en de planten. De texturen kwamen van Poly Haven. Codex hielp met de scripts, de modellen en de belichting.

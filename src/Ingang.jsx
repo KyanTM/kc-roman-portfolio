@@ -19,6 +19,8 @@ export default function Ingang() {
     let weg = false
     const voortgang = () => {
       const r = el.getBoundingClientRect()
+      // Op een laag scherm scrollt de hele ingang mee, ook de knoppen.
+      if (r.height <= el.firstElementChild.offsetHeight) return 0
       return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)))
     }
     const rol = () => {
@@ -33,6 +35,7 @@ export default function Ingang() {
     }
     const eraf = () => spel.current?.weg()
     addEventListener('scroll', rol, { passive: true })
+    addEventListener('resize', rol)
     el.addEventListener('pointermove', beweeg)
     el.addEventListener('pointerleave', eraf)
     const kijk = new IntersectionObserver(([e]) => spel.current?.zicht(e.isIntersecting))
@@ -48,6 +51,7 @@ export default function Ingang() {
     return () => {
       weg = true
       removeEventListener('scroll', rol)
+      removeEventListener('resize', rol)
       el.removeEventListener('pointermove', beweeg)
       el.removeEventListener('pointerleave', eraf)
       kijk.disconnect()
@@ -59,7 +63,11 @@ export default function Ingang() {
   const binnen = () => {
     const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches
     const doel = document.getElementById('atrium')
-    if (rustig) { doel.scrollIntoView(); doel.focus({ preventScroll: true }); return }
+    if (rustig || doos.current.offsetHeight <= doos.current.firstElementChild.offsetHeight) {
+      doel.scrollIntoView()
+      doel.focus({ preventScroll: true })
+      return
+    }
     const van = scrollY, naar = doel.getBoundingClientRect().top + scrollY, begin = performance.now()
     const stop = () => { gestopt = true }
     let gestopt = false

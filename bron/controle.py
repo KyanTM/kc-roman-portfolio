@@ -48,7 +48,7 @@ MEET = '''() => {
    while (b) { const c = kl(getComputedStyle(b).backgroundColor); if (c.length < 4 || c[3] > .9) { g = c; break } b = b.parentElement }
    if (!g) continue
    const s = getComputedStyle(e), A = lum(kl(s.color).slice(0, 3)), B = lum(g.slice(0, 3)), k = (Math.max(A, B) + .05) / (Math.min(A, B) + .05)
-   const px = parseFloat(s.fontSize), eis = px >= 24 || (px >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5
+   const eis = 4.5
    if (k < eis) zwak.push(e.textContent.slice(0, 25) + ' ' + k.toFixed(2))
  }
  return { breed: document.documentElement.scrollWidth > innerWidth, klein, uit, zwak, h1: document.querySelectorAll('h1').length, alt: [...document.images].filter(i => !i.hasAttribute('alt')).length }
@@ -259,6 +259,11 @@ def alles(br):
     check('tussen 0' in pg.inner_text('#prijsfout'), 'geen foutmelding bij een verkeerde prijs')
     pg.fill('#tiramisu', '6,40')
     check('6,40' in pg.inner_text('.dessert'), 'de prijs wordt niet aangepast')
+    pg.fill('#tiramisu', '99,89')
+    pg.click('[aria-label="10 cent meer"]')
+    check(pg.input_value('#tiramisu') == '99,99' and pg.is_disabled('[aria-label="10 cent meer"]'), 'bovengrens prijs')
+    pg.fill('#tiramisu', '0,09')
+    check(pg.is_disabled('[aria-label="10 cent minder"]'), 'ondergrens prijs')
     pg.click('.kijker .podium')
     check(pg.locator('dialog[open]').count() == 1, 'vergroten werkt niet')
     pg.keyboard.press('Escape')
@@ -278,8 +283,9 @@ def alles(br):
     # Atelier: voorbeeld, eigen bestand, fout
     pg.goto(URL + '/atelier')
     pg.click('text=Gebruik mijn bosfoto')
+    pg.wait_for_selector('.werkbank[data-staat=leggen]', timeout=20000)
+    check(not pg.locator('text=Bewaar als afbeelding').count(), 'download tijdens het leggen')
     pg.wait_for_selector('.werkbank[data-staat=klaar]', timeout=20000)
-    pg.wait_for_timeout(3000)
     check(int(''.join(c for c in pg.inner_text('.teller') if c.isdigit()) or 0) > 2000, 'er worden te weinig steentjes gelegd')
     pg.screenshot(path=UIT / 'atelier.png')
     with pg.expect_download() as d:
@@ -289,6 +295,20 @@ def alles(br):
     pg.wait_for_selector('.werkbank[data-staat=fout]', timeout=5000)
     pg.set_input_files('input[type=file]', 'public/beeld/hond-licht.webp')
     pg.wait_for_selector('.werkbank[data-staat=klaar]', timeout=20000)
+    pg.context.close()
+
+    # Beschikbare ruimte in een laag browservenster bij 200% zoom
+    pg = pagina(br, 631, 352)
+    pg.goto(URL)
+    pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
+    pg.focus('.welkom button:first-child')
+    pg.keyboard.press('Tab')
+    pg.wait_for_timeout(300)
+    check(pg.evaluate("""() => {
+      const knop = document.activeElement, r = knop.getBoundingClientRect()
+      return knop.matches('.welkom button.stil') && r.top >= 0 && r.bottom <= innerHeight + 1 &&
+        getComputedStyle(knop.closest('.welkom')).opacity === '1'
+    }"""), 'de tweede knop verdwijnt bij inzoomen')
     pg.context.close()
 
     # Minder beweging: geen lange scroll, deuren openen meteen
