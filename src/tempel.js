@@ -1,7 +1,8 @@
-// De startscène: mijn tempelpoort uit Artrium, in een Romeinse straat. Scrollen opent de deuren en brengt je naar binnen.
+// De startscène: mijn tempelpoort uit Artrium, in een Romeinse straat. De deuren gaan open en je vliegt door een zuilengang naar binnen.
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import { milliseconden } from './tijd'
 
 const S = 20 // het model is 16 cm breed, hier wordt het 3,2 meter
 const zacht = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
@@ -52,6 +53,107 @@ function vloer() {
   return { net, leg }
 }
 
+// Achter de poort: een lange zuilengang met een mozaïekpad, Pompejaans rode muren en bogen om onder door te vliegen
+export const GANG = { begin: -0.4, einde: -74, stap: 3.2, breed: 2.7 }
+function zuilengang(muurTex) {
+  const groep = new THREE.Group()
+  const [licht, donker, rood, oker] = ['light', 'dark', 'red', 'ochre'].map((n) => kleur(`--scene-stone-${n}`))
+  const lengte = GANG.begin - GANG.einde, midden = (GANG.begin + GANG.einde) / 2
+  const mat = (verf, extra = {}) => new THREE.MeshStandardMaterial({ color: verf, roughness: 0.85, ...extra })
+
+  // De vloer en het pad: elk steentje is een blokje
+  const vloer = new THREE.Mesh(new THREE.PlaneGeometry(GANG.breed * 2 + 3, lengte), mat(kleur('--scene-room-floor')))
+  vloer.rotation.x = -Math.PI / 2
+  vloer.position.set(0, 0.5, midden)
+  groep.add(vloer)
+  const s = 0.16, kol = 21, begin = -5.2
+  const rijen = Math.floor((begin - GANG.einde) / s)
+  const pad = new THREE.InstancedMesh(new THREE.BoxGeometry(s * 0.88, 0.04, s * 0.88), mat(licht, { roughness: 0.6 }), kol * rijen)
+  const o = new THREE.Object3D(), c = new THREE.Color()
+  let n = 0
+  for (let r = 0; r < rijen; r++) {
+    for (let k = 0; k < kol; k++) {
+      const dx = Math.abs(k - (kol - 1) / 2), dz = Math.abs((r % 20) - 9.5)
+      let verf = licht
+      if (dx > 9) verf = donker
+      else if (dx > 8) verf = oker
+      else if (dx + dz < 7.5 && dx + dz > 5.5) verf = rood
+      else if (dx + dz < 3) verf = oker
+      o.position.set((k - (kol - 1) / 2) * s, 0.52, begin - r * s)
+      o.rotation.y = (toeval(n) - 0.5) * 0.12
+      o.updateMatrix()
+      pad.setMatrixAt(n, o.matrix)
+      pad.setColorAt(n, c.set(verf).multiplyScalar(0.82 + toeval(n * 7) * 0.3))
+      n++
+    }
+  }
+  pad.frustumCulled = false
+  groep.add(pad)
+
+  // Zuilen met een voet en een kapiteel, links en rechts
+  const plekken = []
+  for (let z = GANG.begin - 1.6; z > GANG.einde + 2; z -= GANG.stap) for (const kant of [-1, 1]) plekken.push([kant * GANG.breed, z])
+  const marmer = mat(kleur('--scene-wall'), { roughness: 0.5 })
+  const delen = [
+    [new THREE.CylinderGeometry(0.22, 0.26, 3.5, 20), 2.35],
+    [new THREE.BoxGeometry(0.72, 0.22, 0.72), 0.61],
+    [new THREE.CylinderGeometry(0.34, 0.24, 0.26, 20), 4.2],
+    [new THREE.BoxGeometry(0.78, 0.16, 0.78), 4.4],
+  ]
+  for (const [geo, y] of delen) {
+    const zuil = new THREE.InstancedMesh(geo, marmer, plekken.length)
+    plekken.forEach(([x, z], i) => { o.position.set(x, y, z); o.rotation.set(0, 0, 0); o.updateMatrix(); zuil.setMatrixAt(i, o.matrix) })
+    zuil.frustumCulled = false
+    groep.add(zuil)
+  }
+
+  // Een balk over de zuilen en daarachter een beschilderde muur met een okeren band
+  muurTex.wrapS = THREE.RepeatWrapping
+  const muurBeeld = muurTex.clone()
+  muurBeeld.repeat.set(lengte / 8, 1)
+  muurBeeld.needsUpdate = true
+  for (const kant of [-1, 1]) {
+    const balk = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.45, lengte), marmer)
+    balk.position.set(kant * GANG.breed, 4.7, midden)
+    const wand = new THREE.Mesh(new THREE.PlaneGeometry(lengte, 6), mat(kleur('--scene-room-side'), { map: muurBeeld }))
+    wand.rotation.y = -kant * Math.PI / 2
+    wand.position.set(kant * (GANG.breed + 1.6), 3.5, midden)
+    const band = new THREE.Mesh(new THREE.PlaneGeometry(lengte, 0.35), mat(oker))
+    band.rotation.y = -kant * Math.PI / 2
+    band.position.set(kant * (GANG.breed + 1.58), 1.6, midden)
+    groep.add(balk, wand, band)
+  }
+
+  // Bogen over het pad
+  const boog = new THREE.TorusGeometry(GANG.breed, 0.24, 12, 40, Math.PI)
+  for (let z = GANG.begin - 1.6 - GANG.stap * 2; z > GANG.einde + 6; z -= GANG.stap * 4) {
+    const b = new THREE.Mesh(boog, marmer)
+    b.position.set(0, 4.9, z)
+    groep.add(b)
+  }
+
+  // Op het einde: een muur met een boog, en daarachter alleen licht
+  const b = GANG.breed * 2 + 3.2, gat = 1.8
+  const eind = new THREE.Shape([[-b / 2, 0.5], [b / 2, 0.5], [b / 2, 9], [-b / 2, 9]].map((q) => new THREE.Vector2(...q)))
+  const opening = new THREE.Path()
+  opening.moveTo(-gat, 0.5)
+  opening.lineTo(gat, 0.5)
+  opening.lineTo(gat, 3.6)
+  opening.absarc(0, 3.6, gat, 0, Math.PI, false)
+  opening.lineTo(-gat, 0.5)
+  eind.holes.push(opening)
+  const eindmuur = new THREE.Mesh(new THREE.ShapeGeometry(eind, 24), mat(kleur('--scene-room-side'), { side: THREE.DoubleSide }))
+  eindmuur.position.z = GANG.einde
+  const omlijsting = new THREE.Mesh(new THREE.TorusGeometry(gat + 0.12, 0.14, 10, 40, Math.PI), marmer)
+  omlijsting.position.set(0, 3.6, GANG.einde + 0.05)
+  const licht2 = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshBasicMaterial({ color: kleur('--scene-lamp'), fog: false }))
+  licht2.position.set(0, 3.5, GANG.einde - 4)
+  const gloed = new THREE.PointLight(kleur('--scene-lamp'), 18, 30, 1.4)
+  gloed.position.set(0, 3.5, GANG.einde + 4)
+  groep.add(eindmuur, omlijsting, licht2, gloed)
+  return groep
+}
+
 // Sterkte en plaats van het licht per moment van de dag
 const LICHT = {
   ochtend: { plek: [-9, 5, 8], zon: 3.1, hemel: 1.4, lamp: 20, vuur: 0 },
@@ -73,7 +175,8 @@ function vlamVorm() {
   return geo
 }
 
-export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
+export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
+  const volgduur = milliseconden(canvas, '--time-follow')
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' })
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.NeutralToneMapping
@@ -85,9 +188,9 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
 
   const laad = new THREE.TextureLoader()
   const textuur = async (pad) => { const t = await laad.loadAsync(pad); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
-  const [gltf, muurTex, portretTex, logoTex] = await Promise.all([
+  const [gltf, muurTex, logoTex] = await Promise.all([
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/model/poort.glb'),
-    textuur('/beeld/muur.webp'), textuur('/mozaiek/kyan.webp'), textuur('/mozaiek/logo.webp'),
+    textuur('/beeld/muur.webp'), textuur('/mozaiek/logo.webp'),
   ])
 
   const scene = new THREE.Scene()
@@ -124,34 +227,17 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
   const steentjes = vloer()
   scene.add(steentjes.net)
 
-  // Binnen: een vertrek met mijn portret op de achterwand
+  // Binnen: mijn logo op de drempel en daarachter de zuilengang
   const kamer = new THREE.Group()
-  const wand = (b, h, x, y, z, ry, verf) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(b, h), new THREE.MeshStandardMaterial({ color: verf, roughness: 0.9 }))
-    m.position.set(x, y, z)
-    m.rotation.y = ry
-    kamer.add(m)
-    return m
-  }
-  wand(7, 5, 0, 2.5, -7.6, 0, kleur('--scene-room-back'))
-  wand(7.3, 5, -3.2, 2.5, -4, Math.PI / 2, kleur('--scene-room-side'))
-  wand(7.3, 5, 3.2, 2.5, -4, -Math.PI / 2, kleur('--scene-room-side'))
-  const binnenvloer = wand(6.4, 7.3, 0, 0.5, -4, 0, kleur('--scene-room-floor'))
-  binnenvloer.rotation.set(-Math.PI / 2, 0, 0)
   const embleem = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshStandardMaterial({ map: logoTex, roughness: 0.6 }))
   embleem.rotation.x = -Math.PI / 2
   embleem.position.set(0, 0.512, -3.4)
-  kamer.add(embleem)
-  const plafond = wand(6.4, 7.3, 0, 5, -4, 0, kleur('--scene-room-ceiling'))
-  plafond.rotation.set(Math.PI / 2, 0, 0)
-  const lijst = new THREE.Mesh(new THREE.BoxGeometry(2.62, 3.42, 0.08), new THREE.MeshStandardMaterial({ color: kleur('--scene-frame'), roughness: 0.4, metalness: 0.5 }))
-  lijst.position.set(0, 2.5, -7.55)
-  const portret = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.2), new THREE.MeshStandardMaterial({ map: portretTex, roughness: 0.6 }))
-  portret.position.set(0, 2.5, -7.5)
   const lamp = new THREE.PointLight(kleur('--scene-lamp'), 20, 14, 1.6)
   lamp.position.set(0, 3.9, -5)
-  kamer.add(lijst, portret, lamp)
+  kamer.add(embleem, lamp, zuilengang(muurTex.clone()))
   scene.add(kamer)
+  // Verderop in de gang verdwijnt alles in een warme nevel
+  scene.fog = new THREE.Fog(kleur('--scene-back'), 24, 60)
 
   // 's Ochtends staat de zon laag links, 's middags hoog en 's avonds laag rechts. Dan branden de vuurschalen.
   const l = LICHT[uur]
@@ -217,11 +303,11 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
   randScene.add(rand)
 
   const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 80)
-  const st = { p: 0, doel: 0, gelegd: rustig ? 1 : 0, lens: 0, lensDoel: 0, vol: 0, volDoel: 0, mx: 0.62, my: 0.45, x: 0.62, y: 0.45, kracht: 0, krachtDoel: 0, smal: false }
+  const st = { p: 0, doel: 0, v: 0, gelegd: rustig ? 1 : 0, lens: 0, lensDoel: 0, vol: 0, volDoel: 0, mx: 0.62, my: 0.45, x: 0.62, y: 0.45, kracht: 0, krachtDoel: 0, smal: false }
   const straal = new THREE.Raycaster()
   const vlak = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
   const muis = new THREE.Vector3()
-  let W = 1, H = 1, loop = 0, vorig = 0, weg = false, zichtbaar = true
+  let W = 1, H = 1, loop = 0, vlamTimer, vorig = 0, weg = false, zichtbaar = true
 
   const zetCamera = () => {
     const p = st.p
@@ -235,6 +321,17 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
     // Op een breed scherm staat de poort rechts, op een gsm bovenaan. Tijdens het stappen komt ze in het midden.
     const uitX = st.smal ? 0 : -0.19 * (1 - nader), uitY = st.smal ? 0.115 * (1 - nader) : -0.022 * (1 - nader)
     camera.setViewOffset(W, H, uitX * W, uitY * H, W, H)
+    // De vlucht door de zuilengang: snel vooruit, even omhoog en licht slingerend
+    if (st.v > 0) {
+      const v = st.v, boog = Math.sin(v * Math.PI), in_ = zacht(0, 0.18, v)
+      const vz = meng(z, GANG.einde - 3, v)
+      const zwaai = Math.sin(v * Math.PI * 3) * 0.45 * boog, hoog = 2.45 + boog * 0.8
+      camera.position.set(zwaai, hoog, vz)
+      camera.lookAt(zwaai * 0.4, meng(2.5, hoog - 0.15, in_), meng(-2 - binnen * 5, vz - 10, in_))
+      camera.rotateZ(-Math.cos(v * Math.PI * 3) * 0.05 * boog)
+    }
+    const fov = (st.smal ? 34 : 36) + Math.sin(st.v * Math.PI) * 16
+    if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix() }
     const open = zacht(0.16, 0.6, p) * 1.78
     for (const d of deuren) d.rotation.y = d.userData.begin + (d.name.includes('Left') ? open : -open)
   }
@@ -243,11 +340,22 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
   const teken = (nu) => {
     loop = 0
     if (weg || !zichtbaar) return
-    const dt = Math.min(0.05, (nu - vorig) / 1000 || 0.016)
+    const dt = nu - vorig > 80 ? 1 / 60 : Math.min(0.05, (nu - vorig) / 1000)
     vorig = nu
-    const naar = (a, b, k) => a + (b - a) * Math.min(1, dt * k)
+    const naar = (a, b, k) => a + (b - a) * (1 - Math.exp(-dt * k))
     const pOud = st.p
-    st.p = rustig ? st.doel : naar(st.p, st.doel, 7)
+    // Eén gedempte beweging voor de tekst, de schaduw en de camera.
+    const verschil = st.p - st.doel
+    const k = 1000 / volgduur
+    const veer = snelheid + k * verschil
+    const demping = Math.exp(-k * dt)
+    st.p = st.doel + (verschil + veer * dt) * demping
+    snelheid = (snelheid - k * veer * dt) * demping
+    if (Math.abs(st.p - st.doel) < 0.0001 && Math.abs(snelheid) < 0.005) {
+      st.p = st.doel
+      snelheid = 0
+    }
+    if (pOud !== st.p) toon(st.p)
     st.x = naar(st.x, st.mx, 5); st.y = naar(st.y, st.my, 5)
     st.lens = naar(st.lens, st.lensDoel, 8); st.vol = naar(st.vol, st.volDoel, 5)
     st.kracht = naar(st.kracht, st.krachtDoel, 4)
@@ -260,7 +368,9 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
     straal.setFromCamera({ x: st.x * 2 - 1, y: 1 - st.y * 2 }, camera)
     const raak = straal.ray.intersectPlane(vlak, muis)
     if (st.p < 0.6 && (legt || st.kracht > 0.01 || st.lag)) { steentjes.leg(st.gelegd, raak, st.kracht); st.lag = st.kracht > 0.01 }
-    if (legt || Math.abs(pOud - st.p) > 0.0004 || !st.schaduw) { renderer.shadowMap.needsUpdate = true; st.schaduw = true }
+    // De zon en de gevel staan stil. Alleen de draaiende deuren veranderen hun schaduw.
+    const deurstand = zacht(0.16, 0.6, st.p)
+    if (st.schaduw !== deurstand) { renderer.shadowMap.needsUpdate = true; st.schaduw = deurstand }
     renderer.clear()
     renderer.render(scene, camera)
     const r = Math.max(st.lens * (st.smal ? 0.16 : 0.15), st.vol * 1.5) * Math.min(W * (st.smal ? 1.6 : 1), H * 1.6) * (1 - zacht(0.25, 0.5, st.p))
@@ -273,10 +383,14 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
       renderer.render(randScene, lensCam)
     }
     const rest = Math.abs(st.doel - st.p) + Math.abs(st.mx - st.x) + Math.abs(st.my - st.y) + Math.abs(st.lensDoel - st.lens) + Math.abs(st.volDoel - st.vol) + Math.abs(st.krachtDoel - st.kracht)
-    if (legt || rest > 0.002) vraag()
-    else if (vuurt) setTimeout(vraag, 70)
+    if (legt || rest > 0.002 || st.p !== st.doel || snelheid) vraag()
+    else if (vuurt) vlamTimer = setTimeout(vraag, 70)
   }
-  const vraag = () => { if (!loop && !weg) loop = requestAnimationFrame(teken) }
+  let snelheid = 0
+  const vraag = () => {
+    clearTimeout(vlamTimer)
+    if (!loop && !weg && zichtbaar) loop = requestAnimationFrame(teken)
+  }
   const pas = () => {
     W = canvas.clientWidth || 1; H = canvas.clientHeight || 1
     st.smal = W / H < 0.95
@@ -296,13 +410,20 @@ export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
   later(() => { if (!weg) { maakPlan(); vraag() } })
 
   return {
-    scroll: (p) => { st.doel = p; vraag() },
+    scroll: (p, meteen = false) => {
+      if (meteen || rustig || !zichtbaar) { snelheid = 0; st.p = p; toon(p) }
+      if (st.doel === p && !meteen) return
+      st.doel = p
+      vraag()
+    },
     muis: (x, y, lens) => { st.mx = x; st.my = y; st.lensDoel = lens ? 1 : 0; st.krachtDoel = lens && !rustig ? 1 : 0; vraag() },
     weg: () => { st.lensDoel = 0; st.krachtDoel = 0; vraag() },
     lijnen: (aan) => { maakPlan(); st.volDoel = aan ? 1 : 0; if (rustig) st.vol = st.volDoel; vraag() },
+    vlieg: (v) => { st.v = v; vraag() },
     zicht: (z) => { zichtbaar = z; if (z) vraag() },
     stop: () => {
       weg = true
+      clearTimeout(vlamTimer)
       cancelAnimationFrame(loop)
       maat.disconnect()
       for (const s of [scene, plan, lensScene, randScene]) s.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose() } })

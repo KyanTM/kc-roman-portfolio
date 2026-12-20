@@ -8,14 +8,14 @@ Ik ben Kyan Collier en studeer Application Development & AI aan Thomas More in G
 
 ## Welke pagina's zijn er?
 
-De site begint met een poort waar mijn naam op staat. Daarachter leer je me kennen en sta je in een straat met vier projecten. Wie tijdens een selectie maar een paar minuten heeft, kan in het menu rechtstreeks naar Projecten, Cv of Contact. Elk project heeft een eigen pagina zodat ik ook één voorbeeld kan doorsturen.
+Wie de site laadt, ziet eerst een poort waar mijn naam op staat. Met ‘Open de poort’ gaan de deuren open en vlieg je door een Romeinse zuilengang naar de startpagina. Wie meteen verder wil, kiest iets in het menu, dat altijd bereikbaar blijft. Het intro komt één keer per bezoek. Daarachter leer je me kennen en sta je in een straat met vier projecten. Wie tijdens een selectie maar een paar minuten heeft, kan in het menu rechtstreeks naar Projecten, Cv of Contact. Elk project heeft een eigen pagina zodat ik ook één voorbeeld kan doorsturen.
 
 Op de startpagina vertel ik eerst hoe ik van Latijn bij informatica terechtkwam. Daarna zie je de vier poorten. Wie een bepaalde techniek zoekt, vindt daaronder per techniek een voorbeeld en een link naar het project. De honden staan verderop omdat je ze niet hoeft te kennen om mijn werk te beoordelen. Hun mozaïek brengt me bij het atelier, waar je zelf een foto in steentjes kan omzetten.
 
 | Pagina | Voor wie en waarom hier? | Kernboodschap |
 | --- | --- | --- |
-| Start | Iedereen komt hier binnen. Je ziet meteen mijn naam, mijn opleiding en een project van mij. Het licht op de poort volgt het uur van de bezoeker: ochtend, middag of avond. | Ik ben Kyan. Achter deze poort zit wat ik maak. |
-| Projecten | Wie weinig tijd heeft, kiest een poort. | Vier projecten, telkens met wat ik zelf deed. |
+| Start | Iedereen komt hier binnen. Eerst staat de poort uit Artrium ervoor, daarna zie je mijn naam, mijn opleiding en mijn projecten. Het licht op de poort volgt het uur van de bezoeker: ochtend, middag of avond. | Ik ben Kyan. Achter deze poort zit wat ik maak. |
+| Projecten | Wie weinig tijd heeft, kiest een poort. Bovenaan elk project kan je meteen naar het vorige of volgende project of terug naar het overzicht. | Vier projecten, telkens met wat ik zelf deed. |
 | Artrium | Staat eerst omdat het mijn nieuwste en favoriete project is. | Een poort rijst op uit een papieren ticket. |
 | Tismrover | Toont hardware en een demo op YouTube. | Test onderdelen apart. |
 | Feest op Tafel | Toont werk voor een echte klant. Je kan zelf een prijs aanpassen. | Ik leg het scherm naast het datamodel. |
@@ -24,6 +24,10 @@ Op de startpagina vertel ik eerst hoe ik van Latijn bij informatica terechtkwam.
 | Muur van bezoekers | Staat onder het atelier, want je hebt eerst een mozaïek nodig. Wie wil, hangt het naast het mijne. | Hier is nog plaats voor jou. |
 | Cv | Voor wie mijn opleiding wil bekijken. | Drie mijlpalen, mijn kennis en de pdf. |
 | Contact | Altijd bereikbaar via het menu. | Mail, GitHub en LinkedIn. |
+
+## Hoe ga je van het ene project naar het andere?
+
+De vier poorten staan altijd in dezelfde volgorde. Onder het menu staan de namen van de twee buren. In het midden zie je hoeveel projecten er zijn en waar je zit. Na KVV Rauw kom je weer bij Artrium uit. Onderaan zie je de volgende poort met de naam van het project en één zin uitleg. Als je ze opent, zie je het mozaïek al aan de muur hangen. Twee Romeinse dragers brengen het mozaïek naar zijn plaats op de projectpagina. Wie minder beweging heeft ingesteld, slaat de overgang over.
 
 ## Welke Romeinse verwijzingen zitten erin?
 

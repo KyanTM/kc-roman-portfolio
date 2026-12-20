@@ -43,7 +43,7 @@ MEET = '''() => {
  const kl = s => s.match(/[\\d.]+/g).map(Number)
  const zwak = []
  for (const e of document.querySelectorAll('h1,h2,h3,p,dt,dd,a,button,strong,small,label,legend,output,span')) {
-   if (!zicht(e) || e.closest('.welkom, .kop.over, [aria-hidden], .overslaan, :disabled') || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) continue
+   if (!zicht(e) || e.closest('.welkom, [aria-hidden], .overslaan, :disabled') || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) continue
    let b = e, g
    while (b) { const c = kl(getComputedStyle(b).backgroundColor); if (c.length < 4 || c[3] > .9) { g = c; break } b = b.parentElement }
    if (!g) continue
@@ -64,12 +64,15 @@ def tokens():
             check(False, f'stijl.css:{nr}: losse waarde {los}')
     code = css + ''.join(p.read_text('utf-8') for p in Path('src').rglob('*.js*'))
     bekend = set(re.findall(r'(--[\w-]+)\s*:', bron + css)) | set(re.findall(r"'(--[\w-]+)':", code))
-    for naam in sorted(set(re.findall(r'var\((--[\w-]+)', css + bron)) - bekend - {'--p'}):
+    for naam in sorted(set(re.findall(r'var\((--[\w-]+)', css + bron)) - bekend - {'--p', '--v'}):
         check(False, f'{naam} bestaat niet')
 
 
-def pagina(br, b, h, **kw):
+def pagina(br, b, h, intro=False, **kw):
     ctx = br.new_context(viewport={'width': b, 'height': h}, **kw)
+    if not intro:
+        # Het intro is al gezien in dit bezoek, dan opent de startpagina meteen.
+        ctx.add_init_script("sessionStorage.setItem('intro', 'gezien')")
     pg = ctx.new_page()
     pg.on('pageerror', lambda e: fout.append(f'{b}: {str(e)[:200]}'))
     pg.on('console', lambda m: m.type == 'error' and fout.append(f'{b} console: {m.text[:200]}'))
@@ -84,7 +87,7 @@ def op_uur(pg, m):
 def ingang(br):
     # Breder dan elk gewoon scherm, zodat de hoogte altijd de grootte bepaalt, net als in de 3D-scène
     for m, (naam, b, h) in product(UREN, (('ingang', 2700, 1000), ('ingang-gsm', 816, 860))):
-        pg = op_uur(pagina(br, b, h, device_scale_factor=1 if b > 1000 else 2), m)
+        pg = op_uur(pagina(br, b, h, intro=True, device_scale_factor=1 if b > 1000 else 2), m)
         pg.goto(URL)
         pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
         pg.add_style_tag(content='.welkom,.kop{visibility:hidden}.toneel::before{display:none}')
@@ -193,7 +196,7 @@ def muur(br):
 def sprong(br):
     """Het vaste beeld en de 3D-scène moeten op elke schermmaat en elk uur samenvallen"""
     for m, (b, h) in product(UREN, ((2560, 1080), (1536, 730), (1024, 768), (768, 1024), (390, 844))):
-        pg = op_uur(pagina(br, b, h), m)
+        pg = op_uur(pagina(br, b, h, intro=True), m)
         pg.goto(URL)
         pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
         pg.add_style_tag(content='.welkom,.kop{visibility:hidden}.toneel::before{display:none}')
@@ -231,7 +234,7 @@ def alles(br):
 
     # Alle inhoud staat in de HTML, ook zonder JavaScript
     pg = pagina(br, 1280, 800, java_script_enabled=False)
-    for pad, tekst in (('/', 'Van Latijn naar code'), ('/projecten', 'KVV Rauw'), ('/projecten/artrium', 'Scan je ticket'), ('/cv', 'Latijn-Wiskunde'), ('/contact', 'contact@kyancollier.be')):
+    for pad, tekst in (('/', 'Portfolio Kyan Collier'), ('/projecten', 'KVV Rauw'), ('/projecten/artrium', 'Scan je ticket'), ('/cv', 'Latijn-Wiskunde'), ('/contact', 'contact@kyancollier.be')):
         pg.goto(URL + pad)
         check(tekst in pg.inner_text('main'), f'zonder JS ontbreekt: {tekst}')
     pg.goto(URL + '/projecten')
@@ -239,14 +242,23 @@ def alles(br):
     check(pg.url.rstrip('/').endswith('tismrover'), 'zonder JS opent de poort niet')
     pg.context.close()
 
-    pg = pagina(br, 1280, 800)
+    pg = pagina(br, 1280, 800, intro=True)
     pg.goto(URL)
     pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
-    pg.click('text=Toon het 3D-model')
-    check(pg.get_attribute('[aria-pressed]', 'aria-pressed') == 'true', '3D-model blijft uit')
+    # Het intro ligt over de startpagina. Alleen het menu en het intro zijn bereikbaar.
+    check(pg.evaluate("document.querySelector('#atrium').inert && !document.querySelector('.kop').inert"), 'achter het intro kan je de pagina nog bedienen')
+    check(pg.locator('text=Toon het 3D-model').count() == 0, 'de knop voor het 3D-model staat er nog')
+    check(pg.locator('text=Sla de intro over').count() == 0, 'de knop om het intro over te slaan staat er nog')
     pg.click('text=Open de poort')
-    pg.wait_for_timeout(5200)
-    check(pg.evaluate('document.activeElement.id') == 'atrium', 'de poort brengt je niet binnen')
+    pg.wait_for_timeout(5000)
+    # Halverwege vlieg je door de zuilengang: de poort is nog open en de pagina nog niet zichtbaar.
+    check(0 < float(pg.evaluate("document.querySelector('.ingang').style.getPropertyValue('--v')")) < 1, 'er is geen vlucht na de poort')
+    pg.wait_for_selector('.ingang', state='detached', timeout=12000)
+    check(pg.evaluate("document.activeElement.matches('main h1') && scrollY < 5 && !document.querySelector('#atrium').inert"), 'de poort brengt je niet bovenaan de startpagina')
+    # Een tweede keer in hetzelfde bezoek opent de startpagina meteen.
+    pg.reload()
+    pg.wait_for_timeout(500)
+    check(pg.locator('.ingang').count() == 0, 'het intro komt terug bij herladen')
     # Een poort openen met het toetsenbord
     pg.focus('.gevel >> nth=2')
     pg.keyboard.press('Enter')
@@ -279,6 +291,28 @@ def alles(br):
     pg.goto(URL + '/projecten/kvv-rauw')
     pg.click('text=Speler 10')
     check('Speler 10' in pg.inner_text('.koppel'), 'datamodel werkt niet')
+    pg.click('.wissel .verder')
+    pg.wait_for_url('**/artrium')
+    pg.click('.wissel .terug')
+    pg.wait_for_url('**/kvv-rauw')
+    pg.click('.wissel .overzicht')
+    pg.wait_for_selector('.gevels')
+    pg.locator('.gevel').first.click()
+    pg.wait_for_selector('.doorgang .tableau')
+    pg.keyboard.press('Escape')
+    pg.wait_for_selector('.doorgang', state='detached')
+    check(pg.url.rstrip('/').endswith('/projecten'), 'Escape annuleert de stap niet')
+    pg.locator('.gevel').nth(1).click()
+    pg.wait_for_url('**/tismrover', timeout=6000)
+    pg.wait_for_selector('.doorgang .ploeg', state='attached', timeout=4000)
+    check(pg.locator('.doorgang .drager').count() == 2, 'de dragers ontbreken')
+    pg.keyboard.press('Escape')
+    pg.wait_for_selector('.doorgang', state='detached')
+    check(pg.evaluate("getComputedStyle(document.querySelector('.projectkop h1')).opacity === '1'"), 'titel blijft verborgen na Escape')
+    pg.click('.volgende .knop')
+    pg.wait_for_url('**/feest-op-tafel', timeout=6000)
+    pg.wait_for_selector('.doorgang', state='detached')
+    check(pg.inner_text('h1') == 'Feest op Tafel', 'de verkeerde kamer ging open')
 
     # Atelier: voorbeeld, eigen bestand, fout
     pg.goto(URL + '/atelier')
@@ -298,25 +332,25 @@ def alles(br):
     pg.context.close()
 
     # Beschikbare ruimte in een laag browservenster bij 200% zoom
-    pg = pagina(br, 631, 352)
+    pg = pagina(br, 631, 352, intro=True)
     pg.goto(URL)
     pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
-    pg.focus('.welkom button:first-child')
-    pg.keyboard.press('Tab')
+    pg.focus('.welkom button')
     pg.wait_for_timeout(300)
     check(pg.evaluate("""() => {
-      const knop = document.activeElement, r = knop.getBoundingClientRect()
-      return knop.matches('.welkom button.stil') && r.top >= 0 && r.bottom <= innerHeight + 1 &&
-        getComputedStyle(knop.closest('.welkom')).opacity === '1'
-    }"""), 'de tweede knop verdwijnt bij inzoomen')
+      const r = document.activeElement.getBoundingClientRect()
+      return r.top >= 0 && r.bottom <= innerHeight + 1
+    }"""), 'Open de poort valt weg bij inzoomen')
     pg.context.close()
 
     # Minder beweging: geen lange scroll, deuren openen meteen
-    pg = pagina(br, 1280, 800, reduced_motion='reduce')
+    pg = pagina(br, 1280, 800, intro=True, reduced_motion='reduce')
     pg.goto(URL)
-    check(pg.evaluate("document.querySelector('.ingang').offsetHeight") <= 820, 'rustige ingang is te lang')
+    pg.wait_for_timeout(300)
+    check(pg.locator('.ingang').count() == 0, 'intro bij minder beweging')
     pg.locator('.gevel').first.click()
     pg.wait_for_url('**/artrium', timeout=3000)
+    check(pg.locator('.doorgang').count() == 0, 'toch een overgang bij minder beweging')
     pg.context.close()
 
 

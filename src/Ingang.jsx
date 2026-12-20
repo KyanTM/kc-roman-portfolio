@@ -1,107 +1,130 @@
 import { useEffect, useRef, useState } from 'react'
 import { beeld, moment } from './uur'
+import { milliseconden } from './tijd'
 
 // Kiest het vaste beeld van het juiste uur nog voor de pagina getoond wordt
 const kies = `(()=>{const m=(${moment})();if(m!=='middag')for(const e of document.currentScript.previousElementSibling.children){const k=e.srcset?'srcset':'src';e.setAttribute(k,e.getAttribute(k).replace('.webp','-'+m+'.webp'))}})()`
 
-// De ingang: een vast beeld van mijn poort in de HTML, met daarover de 3D-scène zodra die geladen is.
+// Het intro verschijnt één keer per bezoek, als je de site op de startpagina laadt.
+// Zonder JavaScript of met minder beweging zie je meteen de startpagina.
+const intro = `(()=>{try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('intro','gezien')}catch(e){return}document.documentElement.dataset.intro=''})()`
+
+// Alles op de pagina behalve het intro en het menu
+const achter = (el) => [...el.parentElement.children, document.querySelector('.voet')].filter((e) => e && e !== el)
+
+// Of het intro in dit bezoek nog moet verschijnen. Het script hierboven beslist dat bij het laden.
+let actief = null
+let open = 0
+
+// De ingang: mijn poort als intro over de startpagina, met de 3D-scène zodra die geladen is.
 export default function Ingang() {
   const doos = useRef(null)
   const doek = useRef(null)
   const spel = useRef(null)
-  const [staat, zetStaat] = useState('beeld') // beeld, klaar
-  const [lijnen, zetLijnen] = useState(false)
+  const [staat, zetStaat] = useState('beeld') // beeld, klaar, binnen
+  const [toon, zetToon] = useState(true)
   const [uur] = useState(() => (typeof window === 'undefined' ? 'middag' : moment()))
 
+  // Sluit het intro, dan ruimt dit effect alles op: de scène, de tegenhouders en het kenmerk op <html>.
   useEffect(() => {
+    if (!toon) return
+    if (actief === null) actief = 'intro' in document.documentElement.dataset
+    if (!actief) return zetToon(false)
+    document.documentElement.dataset.intro = ''
+    open++
     const el = doos.current
     const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches
     let weg = false
-    const voortgang = () => {
-      const r = el.getBoundingClientRect()
-      // Op een laag scherm scrollt de hele ingang mee, ook de knoppen.
-      if (r.height <= el.firstElementChild.offsetHeight) return 0
-      return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)))
-    }
-    const rol = () => {
-      const p = voortgang()
-      el.style.setProperty('--p', p.toFixed(3))
-      spel.current?.scroll(rustig ? 0 : p)
-    }
+    const verborgen = achter(el)
+    for (const e of verborgen) e.inert = true
+    const zetP = p => el.style.setProperty('--p', p.toFixed(5))
     const beweeg = (e) => {
       const r = doek.current.getBoundingClientRect()
       const lens = e.pointerType === 'mouse' && e.target === doek.current
       spel.current?.muis((e.clientX - r.x) / r.width, (e.clientY - r.y) / r.height, lens)
     }
     const eraf = () => spel.current?.weg()
-    addEventListener('scroll', rol, { passive: true })
-    addEventListener('resize', rol)
     el.addEventListener('pointermove', beweeg)
     el.addEventListener('pointerleave', eraf)
-    const kijk = new IntersectionObserver(([e]) => spel.current?.zicht(e.isIntersecting))
-    kijk.observe(el)
-    rol()
-    import('./tempel').then(({ maakTempel }) => (weg ? null : maakTempel(doek.current, { rustig, uur }))).then((s) => {
+    import('./tempel').then(({ maakTempel }) => (weg ? null : maakTempel(doek.current, { rustig, uur, toon: zetP }))).then((s) => {
       if (!s) return
       if (weg) return s.stop()
       spel.current = s
-      rol()
-      zetStaat('klaar')
+      s.scroll(0, true)
+      zetStaat((nu) => (nu === 'beeld' ? 'klaar' : nu))
     }).catch(() => {}) // zonder WebGL blijft het beeld staan
     return () => {
       weg = true
-      removeEventListener('scroll', rol)
-      removeEventListener('resize', rol)
+      open--
+      // Ga je via het menu weg, dan is het intro voorbij. (React kan het effect ook meteen opnieuw starten.)
+      setTimeout(() => { if (!open) { actief = false; delete document.documentElement.dataset.intro } })
+      for (const e of verborgen) e.inert = false
       el.removeEventListener('pointermove', beweeg)
       el.removeEventListener('pointerleave', eraf)
-      kijk.disconnect()
       spel.current?.stop()
       spel.current = null
     }
-  }, [])
+  }, [toon])
 
-  const binnen = () => {
-    const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const doel = document.getElementById('atrium')
-    if (rustig || doos.current.offsetHeight <= doos.current.firstElementChild.offsetHeight) {
-      doel.scrollIntoView()
-      doel.focus({ preventScroll: true })
-      return
+  // Het intro verdwijnt en je staat bovenaan de startpagina.
+  const sluit = () => {
+    const klaar = () => {
+      actief = false
+      delete document.documentElement.dataset.intro
+      for (const e of achter(doos.current)) e.inert = false
+      zetToon(false)
+      scrollTo(0, 0)
+      const kop = document.querySelector('main h1')
+      kop?.setAttribute('tabindex', '-1')
+      kop?.focus({ preventScroll: true })
     }
-    const van = scrollY, naar = doel.getBoundingClientRect().top + scrollY, begin = performance.now()
-    const stop = () => { gestopt = true }
-    let gestopt = false
-    for (const s of ['wheel', 'touchstart', 'keydown']) addEventListener(s, stop, { once: true, passive: true })
+    if (document.startViewTransition) document.startViewTransition(klaar)
+    else klaar()
+  }
+
+  // De deuren gaan open, je stapt naar binnen en vliegt door de zuilengang tot op de startpagina.
+  const binnen = () => {
+    if (staat === 'binnen') return
+    zetStaat('binnen')
+    const el = doos.current
+    const deur = milliseconden(el, '--time-walk'), vlucht = milliseconden(el, '--time-flight'), begin = performance.now()
+    const glad = (t) => t * t * (3 - 2 * t)
     const stap = (nu) => {
-      if (gestopt) return
-      const t = Math.min(1, (nu - begin) / 3400)
-      scrollTo(0, van + (naar - van) * (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2))
-      if (t < 1) requestAnimationFrame(stap)
-      else doel.focus({ preventScroll: true })
+      const t = nu - begin
+      const p = glad(Math.min(1, t / deur))
+      // De vlucht vertrekt al terwijl de camera nog door de deur stapt
+      const v = Math.max(0, Math.min(1, (t - deur * 0.85) / vlucht))
+      const vv = v * v * v * (v * (v * 6 - 15) + 10)
+      if (spel.current) { spel.current.scroll(p, true); spel.current.vlieg(vv) }
+      else el.style.setProperty('--p', p.toFixed(5))
+      el.style.setProperty('--v', vv.toFixed(5))
+      if (v < 1) requestAnimationFrame(stap)
+      else sluit()
     }
     requestAnimationFrame(stap)
   }
 
+  if (!toon) return null
   return (
-    <section className="ingang" data-vertrek="rood" data-staat={staat} ref={doos}>
-      <div className="toneel">
-        <picture>
-          <source media="(max-aspect-ratio: 95/100)" srcSet={beeld('ingang-gsm', uur)} suppressHydrationWarning />
-          <img className="stil" src={beeld('ingang', uur)} suppressHydrationWarning alt="Een witte tempelpoort met rode deuren tegen een rode, beschilderde muur. Op het fries staat Kyan Collier." fetchPriority="high" />
-        </picture>
-        <script dangerouslySetInnerHTML={{ __html: kies }} />
-        <canvas ref={doek} aria-hidden="true" />
-        <div className="welkom">
-          <h1>Ik ben Kyan. Achter deze poort zit wat ik maak.</h1>
-          <p>Ik studeer Application Development &amp; AI aan Thomas More in Geel. Deze tempel modelleerde ik voor Artrium, mijn favoriete project.</p>
-          <div className="knoppen">
-            <button className="knop" type="button" onClick={binnen}>Open de poort</button>
-            <button className="knop stil" type="button" aria-pressed={lijnen} disabled={staat !== 'klaar'} onClick={() => { zetLijnen(!lijnen); spel.current?.lijnen(!lijnen) }}>
-              {lijnen ? 'Toon het marmer' : 'Toon het 3D-model'}
-            </button>
+    <>
+      <script dangerouslySetInnerHTML={{ __html: intro }} />
+      <section className="ingang" data-vertrek="rood" data-staat={staat} ref={doos} aria-labelledby="welkom">
+        <div className="toneel">
+          <picture>
+            <source media="(max-aspect-ratio: 95/100)" srcSet={beeld('ingang-gsm', uur)} suppressHydrationWarning />
+            <img className="stil" src={beeld('ingang', uur)} suppressHydrationWarning alt="Een witte tempelpoort met rode deuren tegen een rode, beschilderde muur. Op het fries staat Kyan Collier." fetchPriority="high" />
+          </picture>
+          <script dangerouslySetInnerHTML={{ __html: kies }} />
+          <canvas ref={doek} aria-hidden="true" />
+          <div className="welkom">
+            <h2 id="welkom">Ik ben Kyan. Achter deze poort zit wat ik maak.</h2>
+            <p>Deze tempel modelleerde ik voor Artrium, mijn favoriete project.</p>
+            <div className="knoppen">
+              <button className="knop" type="button" onClick={binnen} disabled={staat === 'binnen'}>Open de poort</button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

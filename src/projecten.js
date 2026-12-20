@@ -71,4 +71,8 @@ export const PROJECTEN = [
   },
 ]
 export const zoekProject = (id) => PROJECTEN.find((p) => p.id === id)
-export const volgende = (id) => PROJECTEN[(PROJECTEN.findIndex((p) => p.id === id) + 1) % PROJECTEN.length]
+export function buren(id) {
+  const i = PROJECTEN.findIndex(p => p.id === id)
+  const n = PROJECTEN.length
+  return { nummer: i + 1, totaal: n, vorige: PROJECTEN[(i + n - 1) % n], volgende: PROJECTEN[(i + 1) % n] }
+}

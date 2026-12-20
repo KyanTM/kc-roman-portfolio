@@ -81,6 +81,8 @@
 
   /* Lijnen, randen en bediening */
   --size-hit: 2.9rem;
+  --size-arrow: 1.65rem;
+  --size-grid-icon: 0.9rem;
   --size-line: 2px;
   --size-focus: 3px;
   --size-border: 0.3rem;
@@ -108,7 +110,6 @@
   --column-numeral: 7rem;
   --column-term: 9rem;
   --column-post: 6.5rem;
-  --height-entrance: 320vh;
   --height-stage: 100svh;
   --height-stage-min: 34rem;
   --height-viewer: 44rem;
@@ -121,12 +122,34 @@
 
   --time-fast: 160ms;
   --time-slow: 700ms;
-  --time-door: 1050ms;
+  --time-door: 1360ms;
+  --time-arrive: 1620ms;
+  --time-walk: 3200ms;
+  --time-flight: 4200ms;
+  --time-follow: 48ms;
+  --size-tableau: min(54vw, 51vh);
+  --size-carrier: min(22vh, 36vw, 12rem);
+  --size-beam: calc(var(--size-carrier) * 0.065);
+  --skin: #ce8550;
+  --skin-shade: #914b2d;
+  --tunic: #b43e24;
+  --tunic-shadow: #772117;
+  --trim: var(--color-bronze-light);
+  --beam-wood: linear-gradient(var(--color-bronze-light) 14%, var(--color-brick) 15% 65%, var(--color-umber) 68%);
+  --shadow-carrier: drop-shadow(0 var(--space-2xs) var(--space-2xs) var(--room-shadow));
+  --size-floor: 17vh;
+  --room-gold: rgb(235 193 110 / 0.68);
+  --depth-floor: 48vh;
+  --angle-floor: 67deg;
+  --room-light: radial-gradient(ellipse at 50% 32%, rgb(255 221 159 / 0.2), transparent 42%, rgb(20 9 4 / 0.72) 95%);
+  --room-shadow: rgb(18 9 4 / 0.84);
+  --room-column: linear-gradient(90deg, var(--color-umber-soft), var(--color-sand) 16%, var(--color-plaster) 38%, var(--color-bronze) 82%, var(--color-umber-soft));
+  --room-flutes: repeating-linear-gradient(90deg, transparent 0 7%, rgb(40 14 8 / 0.26) 9%, transparent 10%);
+  --floor-tiles: conic-gradient(var(--color-sand) 25%, var(--color-umber-soft) 0 50%, var(--color-sand) 0 75%, var(--color-umber-soft) 0);
   --time-lay: 900ms;
   --time-mosaic: 2400ms;
   --time-ticket-frame: 62ms;
   --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
-  --ease-door: cubic-bezier(0.55, 0.05, 0.25, 1);
   /* Hoe ver een deur opengaat */
   --door-touch: 24deg;
   --door-ajar: 38deg;

@@ -23,7 +23,7 @@ export const Route = createRootRoute({
 
 function Document({ children }) {
   return (
-    <html lang="nl-BE">
+    <html lang="nl-BE" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -59,7 +59,7 @@ function Huis() {
   return (
     <>
       <a className="overslaan" href="#inhoud">Naar de inhoud</a>
-      <header className={`kop ${pad === '/' ? 'over' : ''}`}>
+      <header className="kop">
         <Link className="merk" to="/" aria-label="Kyan Collier, naar de startpagina">
           <svg viewBox="28 40 456 412" aria-hidden="true"><use href="/logo.svg#temple" /><use href="/logo.svg#monogram" /></svg>
           <span>Kyan Collier</span>

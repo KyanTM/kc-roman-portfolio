@@ -7,9 +7,9 @@ import { legMozaiek, hoeken, pak, toeval, VELDEN } from '../src/mozaiek.js'
 const LIJST = {
   kyan: { steen: 8.5, deel: 0.1, vaag: 2, breed: 1200 },
   hond: { steen: 9, deel: 0.3, vaag: 2, breed: 1100 },
-  rover: { steen: 8, deel: 0.12, vaag: 2, breed: 1100 },
+  rover: { steen: 6.5, deel: 0.14, mengsel: 0.48, vaag: 2, breed: 1100 },
   artrium: { steen: 7, deel: 0.3, vaag: 1, breed: 1100 },
-  feest: { steen: 8, deel: 0.1, vaag: 2, breed: 1100 },
+  feest: { steen: 6.5, deel: 0.16, mengsel: 0.46, vaag: 2, breed: 1100 },
   kvv: { steen: 8, deel: 0.12, vaag: 1, breed: 1100 },
   logo: { steen: 8, deel: 0.5, vaag: 1, breed: 900 },
   'rand-rood': { steen: 8, deel: 0.5, vaag: 1, breed: 1800 },
@@ -44,6 +44,9 @@ for (const [naam, { breed, ...opties }] of Object.entries(LIJST)) {
     svg += `<path d="${d}" fill="rgb(${r | 0},${g | 0},${b | 0})"/><path d="${d}" fill="url(#g)"/>`
   }
   await sharp(Buffer.from(svg + '</svg>'), { unlimited: true }).webp({ quality: 80 }).toFile(`${UIT}${naam}.webp`)
+  if (['artrium', 'rover', 'feest', 'kvv'].includes(naam)) {
+    await sharp(`${UIT}${naam}.webp`).resize(440, 440).webp({ quality: 88 }).toFile(`${UIT}${naam}-klein.webp`)
+  }
   const buf = pak(m)
   writeFileSync(`${UIT}${naam}.bin`, Buffer.from(buf))
   console.log(naam, m.w + 'x' + m.h, m.n, 'steentjes', Math.round(duur), 'ms', Math.round(buf.byteLength / 1024), 'kB')

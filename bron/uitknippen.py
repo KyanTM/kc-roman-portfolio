@@ -116,6 +116,31 @@ def kader(im, kleur, grond, cel=10):
     return np.array(im)
 
 
+def tiramisu():
+    # Tiramisu op een marmeren bord
+    t = lees(FOTOS / 'desserts.webp')[152:439, 438:814]
+    t = cv2.resize(t, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+    # De bovenste punt en de donkere onderkant hebben bijna dezelfde kleur
+    # als de cacao op het bord. Volg daarom de rand van het gebak zelf.
+    rand = [(48, 80), (54, 72), (158, 16), (173, 12), (189, 14),
+            (325, 63), (333, 72), (332, 92), (335, 104), (332, 125),
+            (334, 139), (331, 154), (332, 171), (215, 247), (204, 246),
+            (48, 183), (45, 170), (48, 148), (46, 134), (49, 114)]
+    ta = np.zeros(t.shape[:2], np.uint8)
+    cv2.fillPoly(ta, [np.array(rand) * 2], 255)
+    ta = cv2.GaussianBlur(ta, (5, 5), 0)
+    groen = (77, 106, 69)
+    k = Image.new('RGB', (800, 800), groen)
+    d = ImageDraw.Draw(k)
+    d.ellipse((115, 330, 685, 665), fill=(185, 165, 138))
+    d.ellipse((115, 315, 685, 640), fill=(240, 232, 218))
+    d.ellipse((165, 350, 635, 610), fill=(212, 196, 170))
+    d.ellipse((140, 332, 660, 624), outline=(169, 130, 73), width=7)
+    d.ellipse((190, 375, 610, 577), fill=(178, 152, 120))
+    t = Image.fromarray(contrast(t, 1.6, 1.25)[..., ::-1])
+    k.paste(t.resize((600, 458)), (92, 118), Image.fromarray(ta).resize((600, 458)))
+    bewaar('feest', kader(k, (236, 226, 208), groen)[..., ::-1])
+
 def main():
     # Portret met hond: 700 breed
     k = schaal(lees(FOTOS / 'kyan.webp'), 700)
@@ -203,28 +228,7 @@ def main():
     bl, ba = render('bal')
     bewaar('kvv', leg(bl, ba, (185, 130, 49), ZWART, 440))
 
-    # Tiramisu op een marmeren bord
-    t = lees(FOTOS / 'desserts.webp')[152:439, 438:814]
-    t = cv2.resize(t, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
-    P = [(x * 2, y * 2) for x, y in ((56, 97), (175, 32), (330, 84), (330, 207), (207, 258), (58, 187))]
-
-    def hint(m):
-        m[:] = 0
-        vlak(m, 3, *P)
-        cv2.polylines(m, [np.array(P)], True, 3, 26)
-        c = np.mean(P, 0)
-        vlak(m, 1, *[tuple(int(v) for v in c + (np.array(q) - c) * .85) for q in P])
-        return m
-    ta = knip(t, hint)
-    groen = (77, 106, 69)
-    k = Image.new('RGB', (800, 800), groen)
-    d = ImageDraw.Draw(k)
-    d.ellipse((115, 330, 685, 665), fill=(185, 165, 138))
-    d.ellipse((115, 315, 685, 640), fill=(240, 232, 218))
-    d.ellipse((165, 350, 635, 610), fill=(212, 196, 170))
-    t = Image.fromarray(contrast(t, 1.6, 1.25)[..., ::-1])
-    k.paste(t.resize((600, 458)), (92, 118), Image.fromarray(ta).resize((600, 458)))
-    bewaar('feest', kader(k, (236, 226, 208), groen)[..., ::-1])
+    tiramisu()
 
     # Een strook meander als grens tussen twee vertrekken. De zijkanten sluiten op elkaar aan.
     for naam, kl, gr in (('rand-rood', (124, 36, 24), (236, 226, 208)), ('rand-zwart', ZWART, (217, 169, 79))):
