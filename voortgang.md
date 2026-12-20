@@ -2,17 +2,25 @@
 
 **Kyan Collier · UI/UX · van schets naar 3D**
 
-Dit is mijn ontwerpverslag. Je ziet hier met screenshots wat ik geprobeerd heb. Version1 was een kamer in 3D, version2 een zwerm van deeltjes en version3 ging over geocachen. Ik werk verder aan version4, mijn Romeinse portfolio. Dat staat nu in de hoofdmap. De andere versies heb ik apart bewaard, maar hun screenshots staan hier nog.
+Dit is mijn ontwerpverslag. Je ziet hier met screenshots wat ik geprobeerd heb. Version1 was een kamer in 3D, version2 een zwerm van deeltjes en version3 ging over geocachen. Version4, mijn Romeinse portfolio, is de versie die ik indien. Die staat in de hoofdmap. De andere versies heb ik apart bewaard, maar hun screenshots staan hier nog.
 
 [Bekijk de eerdere vergelijking als pdf](verslag/eerdere-vergelijking.pdf). Die is van 13 december, dus de nieuwste vormgeving staat er nog niet in.
+
+## Waar vind je wat?
+
+| Vraag uit de opdracht | Waar het staat |
+| --- | --- |
+| 1. Voor wie is de site, en wat moet die bezoeker kunnen doen? | [Voor wie maak ik dit?](#voor-wie-maak-ik-dit) |
+| 2. Welke richtingen verkende ik, en waarom koos ik deze? | [De drie eerste richtingen](#welke-richtingen-probeer-ik-uit), [de slaapkamer](#waarom-koos-ik-de-slaapkamer), [version2](#wat-probeer-ik-in-version2), [version3](#wat-probeer-ik-in-version3) en [waarom het Romeins werd](#waarom-bouw-ik-in-version4-een-romeinse-straat) |
+| 3. Welke keuzes maakte ik zelf? | [Wat heb ik zelf bepaald?](#wat-heb-ik-zelf-bepaald), met een overzicht van [waar ik afweek van wat AI voorstelde](#waar-week-ik-af-van-wat-ai-voorstelde) |
+| 4. Wat liep er mis, en hoe loste ik het op? | [Wat liep er mis?](#wat-liep-er-mis), [Wat als er iets misgaat?](#wat-als-er-iets-misgaat) en [de test met andere mensen](#wat-wil-ik-nog-testen) |
+| Welke tools en modellen gebruikte ik? | [Welke hulpmiddelen gebruikte ik?](#welke-hulpmiddelen-gebruikte-ik) |
 
 ## Voor wie maak ik dit?
 
 Stel dat ik tijdens een stagegesprek vertel dat we voor Artrium een museum gemaakt hebben dat je met je gsm kan bezoeken. Dan kan je mij direct vragen welk deel ik nu eigenlijk zelf gemaakt heb. Ik wil dat je dat ook kan terugvinden als ik er niet bij ben. Daarom staat bovenaan bij Artrium al dat ik aan het scannen van het tekenblad, het ticket en de tempelpoort werkte.
 
 Iemand die tijd heeft, mag gerust wat rondkijken. Wie alleen mijn cv wil, moet daar ook meteen bij kunnen.
-
-Wie mijn huidige site wil vergelijken met de eerste ideeën, kan meteen naar [de Romeinse straat](#waarom-bouw-ik-in-version4-een-romeinse-straat) en [de laatste schermcontroles](#wat-als-er-iets-misgaat).
 
 ## Welke richtingen probeer ik uit?
 
@@ -202,7 +210,7 @@ Bij de slaapkamer moest je eerst doorhebben op welk voorwerp je kon klikken. Nu 
 | --- | --- |
 | ![Een witte tempelpoort met mijn naam tegen een rode muur](verslag/romeins-start.png) | ![Een ronde lens toont de lijnen van het 3D-model](verslag/romeins-lens.png) |
 
-De poort op de startpagina is die uit Artrium, met mijn naam op het fries. Als je scrolt, gaan de deuren open en stap je naar binnen. Beweeg je met je muis over de tempel, dan zie je het 3D-model eronder. Romeinse mozaïeken en schermen hebben ook iets gemeen. Ze bouwen allebei een beeld op uit kleine blokjes kleur. Daarom worden de mozaïeken op de site echt steentje per steentje berekend.
+De poort op de startpagina is die uit Artrium, met mijn naam op het fries. In deze eerste Romeinse versie gingen de deuren open als je scrolde. Dat heb ik later veranderd: nu is de poort een intro en opent de knop ‘Open de poort’ ze (zie [Scrollen of de poort openen?](#scrollen-of-de-poort-openen) en [Een intro in plaats van een bovenste scherm](#een-intro-in-plaats-van-een-bovenste-scherm)). Beweeg je met je muis over de tempel, dan zie je het 3D-model eronder. Romeinse mozaïeken en schermen hebben ook iets gemeen. Ze bouwen allebei een beeld op uit kleine blokjes kleur. Daarom worden de mozaïeken op de site echt steentje per steentje berekend.
 
 | Vier poorten | Feest op Tafel | Onze hond |
 | --- | --- | --- |
@@ -262,6 +270,21 @@ Ik wilde van nul beginnen. Mijn bestaande site tel ik dus ook niet mee als een v
 | [![Eerste huis zonder volledige nok](verslag/eerste-huis.png)](verslag/eerste-huis.png) | [![Huis met het volledige dak en de gamehoek](verslag/1-desktop.png)](verslag/1-desktop.png) |
 
 In de eerste illustratie viel de bovenkant van het dak weg en kon het bureau evengoed van iemand anders zijn. In de tweede versie herken je de gamehoek aan de headset en de controller. De rover heeft nu ook rupsbanden en een vlaggetje zoals op [onze foto](verslag/tismrover-foto.jpeg). Het huis is een illustratie. De cameraovergang is in deze schets een zoom op dat beeld.
+
+### Waar week ik af van wat AI voorstelde?
+
+Een groot deel van de code en de beelden maakte ik samen met AI. Wat er uiteindelijk op de site staat, heb ik telkens zelf gekozen. Hieronder staan de belangrijkste keuzes. Elke rij verwijst naar het stuk met de screenshots ervoor en erna.
+
+| Wat AI voorstelde of eerst bouwde | Wat ik besliste |
+| --- | --- |
+| Elk mozaïek op de muur van bezoekers moest ik eerst goedkeuren. | Een mozaïek hangt er meteen, en ik kan een ongepast beeld achteraf weghalen. [Een muur voor bezoekers](#een-muur-voor-bezoekers) |
+| Het script knipte een stuk van mijn haar en oor weg uit mijn portret. | Ik zag het en vroeg om de omtrek opnieuw te tekenen. [Een stuk van mijn hoofd was weg](#een-stuk-van-mijn-hoofd-was-weg) |
+| Scrollen opende de deuren, en er stond een knop ‘Toon het 3D-model’. | Scrollen is gewoon scrollen, en er blijft één knop over: ‘Open de poort’. [Scrollen of de poort openen?](#scrollen-of-de-poort-openen) |
+| Bij het intro hoorde een knop ‘Sla de intro over’. | Weggehaald, want het intro is net de manier om binnen te komen. Het menu blijft altijd bereikbaar. [Een intro in plaats van een bovenste scherm](#een-intro-in-plaats-van-een-bovenste-scherm) |
+| Aan het einde van de zuilengang zag je de startpagina al door de boog. | Toen ik het zag, vond ik het vreemd. Nu valt het beeld als mozaïek uiteen. [Hoe kom je uit de zuilengang?](#hoe-kom-je-uit-de-zuilengang) |
+| Het einde van de gang was een vlak wit licht. | Er moest iets zijn om naartoe te vliegen: een atrium met mijn logo als mozaïek. [Hoe kom je uit de zuilengang?](#hoe-kom-je-uit-de-zuilengang) |
+| De titel van de startpagina was ‘Van Latijn naar code’. | Ik koos gewoon ‘Portfolio Kyan Collier’. |
+| Bij de opbouw van een projectpagina zweefden de zuilen. | Ik zag het en liet ze op de vloer zetten. [Staan de zuilen op de grond?](#staan-de-zuilen-op-de-grond) |
 
 ## Wat liep er mis?
 
