@@ -317,6 +317,22 @@ In [de korte video](verslag/binnenkomst-dragers.mp4) zie je de hele overgang. De
 
 Op de startpagina verdween de tekst bij de eerste beweging van het muiswiel al voor een groot stuk, terwijl de camera nog maar net vertrok. De tekst volgde de positie van de schuifbalk en de camera volgde met wat vertraging. Nu bewegen ze samen. Bij de controle in Chrome zakte de zichtbaarheid van de tekst na 160 pixels scrollen eerst in één stap naar 55%. Bij dezelfde beweging ging ze daarna geleidelijk van 100% naar 55%.
 
+### Scrollen of de poort openen?
+
+De deuren gingen open terwijl je scrolde. Wie gewoon naar beneden wilde, bleef zo drie schermen lang in de poort hangen. Stopte je halverwege, dan stond de camera half in de deuropening. De stap door de poort na een klik op ‘Open de poort’ vond ik wel mooi. Die hou ik dus, en scrollen is nu gewoon scrollen. De ingang is één scherm hoog. Ook de knop ‘Toon het 3D-model’ is weg. Er was maar één knop nodig om binnen te gaan. Met je muis zie je de lijnen van het model nog altijd onder de lens.
+
+| De ingang | Na een klik op de knop |
+| --- | --- |
+| ![De startpagina met alleen de knop Open de poort](verslag/ingang-een-knop.jpg) | ![De camera stapt door de open deuren naar mijn mozaïek](verslag/ingang-stap.jpg) |
+
+### Staan de zuilen op de grond?
+
+Bij de opbouw van een projectpagina zweefden de zuilen boven de tegels. Ze stopten lager dan de muur en groeiden vanuit het midden van het scherm. Daardoor gleed hun voet over de vloer. Nu staan ze op de lijn tussen de muur en de vloer, en groeien ze van daaruit.
+
+| Voor | Na |
+| --- | --- |
+| ![De zuilen hangen boven de vloer](verslag/zuilen-voor.webp) | ![De zuilen staan op de rand van de vloer](verslag/zuilen-na.jpg) |
+
 ### Wat als er iets misgaat?
 
 Op een smalle gsm kwam de titel over de lichte zuilen te staan. Bij 320 op 640 pixels zakte het contrast plaatselijk tot ongeveer 1,8 op 1. De schaduw begon altijd op dezelfde hoogte, ook als de titel drie regels innam. Nu volgt ze de tekst en het menu. Bij dezelfde controle op het vaste beeld kwam het laagste contrast uit op ongeveer 7,2 op 1. De opdracht vraagt minstens 4,5 op 1.

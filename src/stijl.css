@@ -64,8 +64,8 @@ a:hover { text-decoration-color: currentColor; }
 .mozaiek[data-staat] img { opacity: 0; }
 
 /* Ingang */
-.ingang { position: relative; height: var(--height-entrance); }
-.toneel { position: sticky; top: 0; height: var(--height-stage); min-height: var(--height-stage-min); overflow: hidden; }
+.ingang { position: relative; }
+.toneel { position: relative; height: var(--height-stage); min-height: var(--height-stage-min); overflow: hidden; }
 .toneel .stil, .toneel canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Het vaste beeld valt samen met de 3D-scène: de poort staat op 69% (zie zetCamera in tempel.js) en de hoogte bepaalt de grootte */
 .toneel img { object-position: 69% 50%; }
@@ -78,7 +78,6 @@ a:hover { text-decoration-color: currentColor; }
 .welkom h1 { font-size: var(--text-hero); }
 .welkom p { max-width: var(--measure-short); font-size: var(--text-large); line-height: var(--leading-snug); }
 .welkom .knoppen { pointer-events: auto; }
-.welkom .knop.stil { position: static; }
 
 /* Atrium */
 .atrium { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
@@ -130,9 +129,11 @@ a:hover { text-decoration-color: currentColor; }
 .achterwand::before { content: ''; position: absolute; inset: 8% 0 19%; border-block: var(--size-line) solid var(--color-bronze-light); background: url('/mozaiek/rand-zwart.webp') top center / auto var(--size-frieze) repeat-x; box-shadow: var(--shadow-door); }
 .vloer { position: absolute; inset: 81% -50% -80%; transform-origin: center top; transform: perspective(var(--depth-floor)) rotateX(var(--angle-floor)); background: var(--floor-tiles) center / var(--size-floor) var(--size-floor); }
 .achterwand::after { content: ''; position: absolute; inset: 81% 0 0; background: linear-gradient(var(--room-shadow), transparent 55%, var(--room-shadow)); }
-.zuilen { z-index: 1; }
-.zuilen::before, .zuilen::after { content: ''; position: absolute; inset: 0 auto 16% 16%; width: 6%; background: var(--room-flutes), var(--room-column); border-block: var(--space-l) double var(--color-bronze); box-shadow: var(--shadow-frame); }
+/* De zuilen staan op de vloerlijn (81%) en groeien van daaruit, zodat hun voet op de grond blijft. */
+.zuilen { z-index: 1; transform-origin: 50% 81%; }
+.zuilen::before, .zuilen::after { content: ''; position: absolute; inset: 0 auto 19% 16%; width: 6%; background: var(--room-flutes), var(--room-column); border-block: var(--space-l) double var(--color-bronze); box-shadow: var(--shadow-frame); }
 .zuilen::after { left: auto; right: 16%; transform: scaleX(-1); }
+.zuilen.dichtbij { transform-origin: 50% 50%; }
 .dichtbij::before, .dichtbij::after { bottom: 0; filter: brightness(0.55); }
 .tableau { width: var(--size-tableau); position: relative; z-index: 2; box-shadow: var(--shadow-frame); outline: var(--size-line) solid var(--room-gold); outline-offset: var(--space-xs); }
 .doorgang.bouwen { pointer-events: none; }
@@ -380,10 +381,6 @@ dialog::backdrop { background: var(--veil-dialog); }
   .gevel .links { transform: rotateY(calc(-1 * var(--door-touch))); }
   .gevel .rechts { transform: rotateY(var(--door-touch)); }
 }
-@media (prefers-reduced-motion: reduce), (max-height: 34rem), (scripting: none) {
-  .ingang { height: auto; }
-  .toneel { position: relative; }
-}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .gevel:is(:hover, :focus-visible) .links { transform: rotateY(calc(-1 * var(--door-ajar))); }
@@ -391,6 +388,6 @@ dialog::backdrop { background: var(--veil-dialog); }
 @media (scripting: none) {
   .welkom .knoppen, .ticketpoort label, .greep { display: none; }
 }
-@media print { .ingang { height: auto; } .kop, .strook { display: none; } }
+@media print { .kop, .strook { display: none; } }
 /* Dezelfde grens als st.smal in tempel.js: hier staat de poort in het midden */
 @media (max-aspect-ratio: 95/100) { .toneel img { object-position: 50% 50%; } }

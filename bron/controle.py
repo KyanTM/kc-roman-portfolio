@@ -242,23 +242,16 @@ def alles(br):
     pg = pagina(br, 1280, 800)
     pg.goto(URL)
     pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
-    # Een losse stap met het muiswiel mag de tekst niet vooruit laten springen.
-    verloop = pg.evaluate("""async () => {
-      const el = document.querySelector('.ingang')
-      const lees = () => Number(el.style.getPropertyValue('--p'))
-      scrollTo(0, 160)
-      const stappen = []
-      for (let n = 0; n < 40; n++) {
-        await new Promise(requestAnimationFrame)
-        stappen.push(lees())
-      }
+    # Scrollen is gewoon scrollen: de poort blijft dicht tot je op de knop drukt.
+    p = pg.evaluate("""async () => {
+      scrollTo(0, 400)
+      for (let n = 0; n < 30; n++) await new Promise(requestAnimationFrame)
+      const p = Number(document.querySelector('.ingang').style.getPropertyValue('--p'))
       scrollTo(0, 0)
-      return stappen
+      return p
     }""")
-    check(any(0 < p < verloop[-1] for p in verloop) and verloop == sorted(verloop), 'de tekst verspringt bij de eerste scroll')
-    pg.wait_for_function("Number(document.querySelector('.ingang').style.getPropertyValue('--p')) === 0")
-    pg.click('text=Toon het 3D-model')
-    check(pg.get_attribute('[aria-pressed]', 'aria-pressed') == 'true', '3D-model blijft uit')
+    check(p == 0, f'scrollen opent de poort nog: {p}')
+    check(pg.locator('text=Toon het 3D-model').count() == 0, 'de knop voor het 3D-model staat er nog')
     pg.click('text=Open de poort')
     pg.wait_for_timeout(5200)
     check(pg.evaluate('document.activeElement.id') == 'atrium', 'de poort brengt je niet binnen')
@@ -338,20 +331,18 @@ def alles(br):
     pg = pagina(br, 631, 352)
     pg.goto(URL)
     pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
-    pg.focus('.welkom button:first-child')
-    pg.keyboard.press('Tab')
+    pg.focus('.welkom button')
     pg.wait_for_timeout(300)
     check(pg.evaluate("""() => {
       const knop = document.activeElement, r = knop.getBoundingClientRect()
-      return knop.matches('.welkom button.stil') && r.top >= 0 && r.bottom <= innerHeight + 1 &&
-        getComputedStyle(knop.closest('.welkom')).opacity === '1'
-    }"""), 'de tweede knop verdwijnt bij inzoomen')
+      return r.top >= 0 && r.bottom <= innerHeight + 1 && getComputedStyle(knop.closest('.welkom')).opacity === '1'
+    }"""), 'de knop verdwijnt bij inzoomen')
     pg.context.close()
 
     # Minder beweging: geen lange scroll, deuren openen meteen
     pg = pagina(br, 1280, 800, reduced_motion='reduce')
     pg.goto(URL)
-    check(pg.evaluate("document.querySelector('.ingang').offsetHeight") <= 820, 'rustige ingang is te lang')
+    check(pg.evaluate("document.querySelector('.ingang').offsetHeight") <= 820, 'de ingang is te lang')
     pg.locator('.gevel').first.click()
     pg.wait_for_url('**/artrium', timeout=3000)
     check(pg.locator('.doorgang').count() == 0, 'toch een overgang bij minder beweging')
