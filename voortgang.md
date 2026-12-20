@@ -300,6 +300,23 @@ Bij het openen van de poort viel er nog een stuk weg. Het vierkante mozaïek wer
 
 [Dezelfde poort op gsm voor](verslag/stap-voor-390.png) en [na de aanpassing](verslag/stap-na-390.png).
 
+### Wie hangt het mozaïek op?
+
+Het eerste stuk van de overgang vond ik al leuk. Je zag de deuren opengaan en je stapte de kamer binnen. Daarna zag je de pagina ineens door de kamer heen. Als je goed keek, hing de tiramisu zelfs even twee keer aan de muur.
+
+Ik wilde dat je zag hoe alles op zijn plaats terechtkwam. Vandaar de twee Romeinse dragers. Ze nemen het mozaïek mee op een balk. Terwijl zij naar rechts stappen, komt er links plaats vrij voor de titel en de uitleg. Op gsm staat het mozaïek onder de tekst en brengen ze het dus naar beneden. Als je al verder scrolt, gaan ze meteen uit de weg.
+
+| Voor | Na |
+| --- | --- |
+| [![De projectpagina schijnt door de kamer](verslag/bouwers-voor-1280.png)](verslag/bouwers-voor-1280.png) | [![Twee dragers brengen het mozaïek van de tiramisu op zijn plaats](verslag/bouwers-na-1280.png)](verslag/bouwers-na-1280.png) |
+| [Op gsm zonder dragers](verslag/bouwers-voor-390.png) | [Op gsm met dragers](verslag/bouwers-na-390.png) |
+
+In [de korte video](verslag/binnenkomst-dragers.mp4) zie je de hele overgang. De beelden komen uit de browser en zijn op 30 beelden per seconde achter elkaar gezet.
+
+### Waarom haperde de eerste scroll?
+
+Op de startpagina verdween de tekst bij de eerste beweging van het muiswiel al voor een groot stuk, terwijl de camera nog maar net vertrok. De tekst volgde de positie van de schuifbalk en de camera volgde met wat vertraging. Nu bewegen ze samen. Bij de controle in Chrome zakte de zichtbaarheid van de tekst na 160 pixels scrollen eerst in één stap naar 55%. Bij dezelfde beweging ging ze daarna geleidelijk van 100% naar 55%.
+
 ### Wat als er iets misgaat?
 
 Op een smalle gsm kwam de titel over de lichte zuilen te staan. Bij 320 op 640 pixels zakte het contrast plaatselijk tot ongeveer 1,8 op 1. De schaduw begon altijd op dezelfde hoogte, ook als de titel drie regels innam. Nu volgt ze de tekst en het menu. Bij dezelfde controle op het vaste beeld kwam het laagste contrast uit op ongeveer 7,2 op 1. De opdracht vraagt minstens 4,5 op 1.
@@ -334,7 +351,7 @@ Ik geef geen tips. Ik noteer waar die persoon eerst op klikt, wat die over mijn 
 ## Welke hulpmiddelen gebruikte ik?
 
 - Claude (Opus 5.5) voor de schetsen, de logovoorstellen, de code en de tekstvoorstellen van version2, version3 en version4, de beeldscripts en het opruimen van de mappen.
-- OpenAI Codex (GPT-6) voor de voorstellen, de webpagina’s, de SVG-tekening, de tekstvoorstellen, de documentatie en het nakijken van de schermen. Mijn eigen portfolio en mijn Tismrover-verslag waren voorbeelden voor de inhoud en schrijfstijl. Voor de Romeinse versie hielp Codex ook om de site naast de opgave en de lessen te leggen, fouten na te bootsen en de bediening te verbeteren. Ook de overgang tussen de poorten, de projectnavigatie en de aanpassingen aan de mozaïeken zijn met Codex uitgewerkt.
+- OpenAI Codex (GPT-6) voor de voorstellen, de webpagina’s, de SVG-tekening, de tekstvoorstellen, de documentatie en het nakijken van de schermen. Mijn eigen portfolio en mijn Tismrover-verslag waren voorbeelden voor de inhoud en schrijfstijl. Voor de Romeinse versie hielp Codex ook om de site naast de opgave en de lessen te leggen, fouten na te bootsen en de bediening te verbeteren. Ook de twee getekende dragers, de beweging van de camera, de overgang tussen de poorten, de projectnavigatie en de aanpassingen aan de mozaïeken zijn met Codex uitgewerkt.
 - OpenAI Video Understanding voor de beelden uit mijn schermopname. OpenAI ImageGen voor het huis, de fictieve wandelkaart en het openingsbeeld van de Tismrover. De exacte modelversies van die twee hulpmiddelen werden niet getoond.
 - [Three.js](https://threejs.org/) voor de slaapkamer, de camera en de modellen. De [MIT-licentie](public/THREE-LICENSE.txt) zit bij de code. Codex hielp met de modellen en bediening. Voor het uitzicht buiten is ImageGen gebruikt.
 - React en TanStack Start voor version1 en version4. Voor version4 maakte een script van Claude de gevels in Blender 5.1. Voor version1 is Blender 5.1.2 via Blender MCP gebruikt voor de stoffen en de planten. De texturen kwamen van Poly Haven. Codex hielp met de scripts, de modellen en de belichting.

@@ -27,7 +27,7 @@ Op de startpagina vertel ik eerst hoe ik van Latijn bij informatica terechtkwam.
 
 ## Hoe ga je van het ene project naar het andere?
 
-De vier poorten staan altijd in dezelfde volgorde. Onder het menu staan de namen van de twee buren. In het midden zie je hoeveel projecten er zijn en waar je zit. Na KVV Rauw kom je weer bij Artrium uit. Onderaan zie je de volgende poort met de naam van het project en één zin uitleg. Als je ze opent, zie je het mozaïek al aan de muur hangen. Op de projectpagina herken je datzelfde beeld.
+De vier poorten staan altijd in dezelfde volgorde. Onder het menu staan de namen van de twee buren. In het midden zie je hoeveel projecten er zijn en waar je zit. Na KVV Rauw kom je weer bij Artrium uit. Onderaan zie je de volgende poort met de naam van het project en één zin uitleg. Als je ze opent, zie je het mozaïek al aan de muur hangen. Twee Romeinse dragers brengen het mozaïek naar zijn plaats op de projectpagina. Wie minder beweging heeft ingesteld, slaat de overgang over.
 
 ## Welke Romeinse verwijzingen zitten erin?
 
