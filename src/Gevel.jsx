@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import { useNavigate, useRouter } from '@tanstack/react-router'
+import { milliseconden } from './tijd'
 
 const B = 4, H = 6 // meter, zie bron/poorten.py
-const DUUR = 1050
 
 // Een gevel met een echte dubbele deur. Aanwijzen zet ze op een kier, klikken opent ze en je stapt naar binnen.
 export default function Gevel({ project: p, kop: Kop = 'h3' }) {
@@ -20,7 +20,8 @@ export default function Gevel({ project: p, kop: Kop = 'h3' }) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return naar(doel)
     router.preloadRoute(doel).catch(() => {})
     zetOpen(true)
-    setTimeout(() => naar(doel), DUUR)
+    const duur = milliseconden(e.currentTarget, '--time-door')
+    setTimeout(() => naar(doel), duur)
   }
   const pc = (v) => `${(v * 100).toFixed(3)}%`
   return (

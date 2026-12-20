@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import sys
 import time
+from itertools import product
+from datetime import datetime
 from pathlib import Path
 from tempfile import mkdtemp
 
@@ -22,6 +24,9 @@ POORT = 4199
 URL = f'http://127.0.0.1:{POORT}'
 PADEN = ['/', '/projecten', '/projecten/artrium', '/projecten/tismrover', '/projecten/feest-op-tafel', '/projecten/kvv-rauw', '/atelier', '/cv', '/contact', '/404']
 fout = []
+# De ingang volgt het uur van de bezoeker. Het middagbeeld heeft geen achtervoegsel.
+UREN = {'ochtend': 8, 'middag': 13, 'avond': 20}
+achter = lambda m: '' if m == 'middag' else '-' + m
 
 
 def check(ok, tekst):
@@ -43,7 +48,7 @@ MEET = '''() => {
    while (b) { const c = kl(getComputedStyle(b).backgroundColor); if (c.length < 4 || c[3] > .9) { g = c; break } b = b.parentElement }
    if (!g) continue
    const s = getComputedStyle(e), A = lum(kl(s.color).slice(0, 3)), B = lum(g.slice(0, 3)), k = (Math.max(A, B) + .05) / (Math.min(A, B) + .05)
-   const px = parseFloat(s.fontSize), eis = px >= 24 || (px >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5
+   const eis = 4.5
    if (k < eis) zwak.push(e.textContent.slice(0, 25) + ' ' + k.toFixed(2))
  }
  return { breed: document.documentElement.scrollWidth > innerWidth, klein, uit, zwak, h1: document.querySelectorAll('h1').length, alt: [...document.images].filter(i => !i.hasAttribute('alt')).length }
@@ -71,16 +76,21 @@ def pagina(br, b, h, **kw):
     return pg
 
 
+def op_uur(pg, m):
+    pg.clock.set_fixed_time(datetime(2026, 12, 19, UREN[m]))
+    return pg
+
+
 def ingang(br):
     # Breder dan elk gewoon scherm, zodat de hoogte altijd de grootte bepaalt, net als in de 3D-scène
-    for naam, b, h in (('ingang', 2700, 1000), ('ingang-gsm', 816, 860)):
-        pg = pagina(br, b, h, device_scale_factor=1 if b > 1000 else 2)
+    for m, (naam, b, h) in product(UREN, (('ingang', 2700, 1000), ('ingang-gsm', 816, 860))):
+        pg = op_uur(pagina(br, b, h, device_scale_factor=1 if b > 1000 else 2), m)
         pg.goto(URL)
         pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
         pg.add_style_tag(content='.welkom,.kop{visibility:hidden}.toneel::before{display:none}')
         pg.wait_for_timeout(5000)
         pg.screenshot(path=UIT / 'x.png')
-        Image.open(UIT / 'x.png').convert('RGB').save(f'public/beeld/{naam}.webp', quality=80)
+        Image.open(UIT / 'x.png').convert('RGB').save(f'public/beeld/{naam}{achter(m)}.webp', quality=80)
         pg.context.close()
 
 
@@ -181,9 +191,9 @@ def muur(br):
 
 
 def sprong(br):
-    """Het vaste beeld en de 3D-scène moeten op elke schermmaat samenvallen"""
-    for b, h in ((2560, 1080), (1536, 730), (1024, 768), (768, 1024), (390, 844)):
-        pg = pagina(br, b, h)
+    """Het vaste beeld en de 3D-scène moeten op elke schermmaat en elk uur samenvallen"""
+    for m, (b, h) in product(UREN, ((2560, 1080), (1536, 730), (1024, 768), (768, 1024), (390, 844))):
+        pg = op_uur(pagina(br, b, h), m)
         pg.goto(URL)
         pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
         pg.add_style_tag(content='.welkom,.kop{visibility:hidden}.toneel::before{display:none}')
@@ -194,7 +204,8 @@ def sprong(br):
             pg.screenshot(path=UIT / 'x.png')
             beelden.append(Image.open(UIT / 'x.png').convert('L').resize((b // 4, h // 4)))
         verschil = ImageStat.Stat(ImageChops.difference(*beelden)).mean[0]
-        check(verschil < 5, f'de ingang verspringt op {b}x{h}: {verschil:.1f}')
+        check(verschil < 5, f'de ingang verspringt op {b}x{h} in de {m}: {verschil:.1f}')
+        check(pg.get_attribute('.toneel img', 'src').endswith(f'ingang{achter(m)}.webp'), f'verkeerd vast beeld in de {m}')
         pg.context.close()
 
 
@@ -248,6 +259,11 @@ def alles(br):
     check('tussen 0' in pg.inner_text('#prijsfout'), 'geen foutmelding bij een verkeerde prijs')
     pg.fill('#tiramisu', '6,40')
     check('6,40' in pg.inner_text('.dessert'), 'de prijs wordt niet aangepast')
+    pg.fill('#tiramisu', '99,89')
+    pg.click('[aria-label="10 cent meer"]')
+    check(pg.input_value('#tiramisu') == '99,99' and pg.is_disabled('[aria-label="10 cent meer"]'), 'bovengrens prijs')
+    pg.fill('#tiramisu', '0,09')
+    check(pg.is_disabled('[aria-label="10 cent minder"]'), 'ondergrens prijs')
     pg.click('.kijker .podium')
     check(pg.locator('dialog[open]').count() == 1, 'vergroten werkt niet')
     pg.keyboard.press('Escape')
@@ -267,8 +283,9 @@ def alles(br):
     # Atelier: voorbeeld, eigen bestand, fout
     pg.goto(URL + '/atelier')
     pg.click('text=Gebruik mijn bosfoto')
+    pg.wait_for_selector('.werkbank[data-staat=leggen]', timeout=20000)
+    check(not pg.locator('text=Bewaar als afbeelding').count(), 'download tijdens het leggen')
     pg.wait_for_selector('.werkbank[data-staat=klaar]', timeout=20000)
-    pg.wait_for_timeout(3000)
     check(int(''.join(c for c in pg.inner_text('.teller') if c.isdigit()) or 0) > 2000, 'er worden te weinig steentjes gelegd')
     pg.screenshot(path=UIT / 'atelier.png')
     with pg.expect_download() as d:
@@ -278,6 +295,20 @@ def alles(br):
     pg.wait_for_selector('.werkbank[data-staat=fout]', timeout=5000)
     pg.set_input_files('input[type=file]', 'public/beeld/hond-licht.webp')
     pg.wait_for_selector('.werkbank[data-staat=klaar]', timeout=20000)
+    pg.context.close()
+
+    # Beschikbare ruimte in een laag browservenster bij 200% zoom
+    pg = pagina(br, 631, 352)
+    pg.goto(URL)
+    pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
+    pg.focus('.welkom button:first-child')
+    pg.keyboard.press('Tab')
+    pg.wait_for_timeout(300)
+    check(pg.evaluate("""() => {
+      const knop = document.activeElement, r = knop.getBoundingClientRect()
+      return knop.matches('.welkom button.stil') && r.top >= 0 && r.bottom <= innerHeight + 1 &&
+        getComputedStyle(knop.closest('.welkom')).opacity === '1'
+    }"""), 'de tweede knop verdwijnt bij inzoomen')
     pg.context.close()
 
     # Minder beweging: geen lange scroll, deuren openen meteen

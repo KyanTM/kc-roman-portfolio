@@ -8,11 +8,13 @@ Ik ben Kyan Collier en studeer Application Development & AI aan Thomas More in G
 
 ## Welke pagina's zijn er?
 
-De site begint met een poort waar mijn naam op staat. Daarachter leer je me kennen en sta je in een straat met vier projecten.
+De site begint met een poort waar mijn naam op staat. Daarachter leer je me kennen en sta je in een straat met vier projecten. Wie tijdens een selectie maar een paar minuten heeft, kan in het menu rechtstreeks naar Projecten, Cv of Contact. Elk project heeft een eigen pagina zodat ik ook één voorbeeld kan doorsturen.
+
+Op de startpagina vertel ik eerst hoe ik van Latijn bij informatica terechtkwam. Daarna zie je de vier poorten. Wie een bepaalde techniek zoekt, vindt daaronder per techniek een voorbeeld en een link naar het project. De honden staan verderop omdat je ze niet hoeft te kennen om mijn werk te beoordelen. Hun mozaïek brengt me bij het atelier, waar je zelf een foto in steentjes kan omzetten.
 
 | Pagina | Voor wie en waarom hier? | Kernboodschap |
 | --- | --- | --- |
-| Start | Iedereen komt hier binnen. Je ziet meteen mijn naam, mijn opleiding en een project van mij. | Ik ben Kyan. Achter deze poort zit wat ik maak. |
+| Start | Iedereen komt hier binnen. Je ziet meteen mijn naam, mijn opleiding en een project van mij. Het licht op de poort volgt het uur van de bezoeker: ochtend, middag of avond. | Ik ben Kyan. Achter deze poort zit wat ik maak. |
 | Projecten | Wie weinig tijd heeft, kiest een poort. | Vier projecten, telkens met wat ik zelf deed. |
 | Artrium | Staat eerst omdat het mijn nieuwste en favoriete project is. | Een poort rijst op uit een papieren ticket. |
 | Tismrover | Toont hardware en een demo op YouTube. | Test onderdelen apart. |
@@ -38,9 +40,9 @@ De foto blijft in je eigen browser en de steentjes worden op je toestel berekend
 ## Nog aan te vullen
 
 - In [cv/taaltesten](cv/taaltesten/) staan mijn resultaten van twee online taaltesten. Voor Engels haalde ik 20 op 25 en raadt Cambridge aan om voor B2 First te oefenen. Voor Frans haalde ik 36 op 40 bij ESL, ongeveer B2. Ze staan nog niet op de site. Het zijn oefentesten en geen certificaten.
-- Ik heb nog een openbare Git-repo nodig, of een die ik met mijn docent deel.
-- Ik kijk na of de tekst over de drie honden klopt.
-- Er is nog geen gebruikerstest gebeurd. Ik wil vooral weten of iemand zonder uitleg bij een project geraakt.
+- Mijn [Git-repo](https://github.com/KyanTM/kc-roman-portfolio) is privé. Voor ik indien, kijk ik na of mijn docent toegang heeft en of de laatste versie erin staat.
+- Ik kijk zelf na of de tekst over de drie honden klopt.
+- Er is nog geen gebruikerstest gebeurd. Ik wil vooral weten of iemand zonder uitleg bij Artrium geraakt en kan navertellen wat ik zelf deed.
 
 ## Bronnen
 

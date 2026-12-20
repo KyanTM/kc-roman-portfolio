@@ -52,7 +52,28 @@ function vloer() {
   return { net, leg }
 }
 
-export async function maakTempel(canvas, { rustig }) {
+// Sterkte en plaats van het licht per moment van de dag
+const LICHT = {
+  ochtend: { plek: [-9, 5, 8], zon: 3.1, hemel: 1.4, lamp: 20, vuur: 0 },
+  middag: { plek: [-6, 8.5, 9], zon: 3.5, hemel: 1.25, lamp: 20, vuur: 0 },
+  avond: { plek: [9, 4.2, 8], zon: 1.5, hemel: 0.55, lamp: 30, vuur: 6 },
+}
+// Waar de vuurschalen naast de zuilen staan
+const VUUR = { x: 1.3, y: 1.03, z: 0.64 }
+
+// Een druppel die naar boven spits toeloopt
+function vlamVorm() {
+  const geo = new THREE.SphereGeometry(0.07, 12, 10)
+  const p = geo.attributes.position
+  for (let i = 0; i < p.count; i++) {
+    const y = p.getY(i) / 0.07
+    const smal = y > 0 ? 1 - y * 0.85 : 1
+    p.setXYZ(i, p.getX(i) * smal, y > 0 ? p.getY(i) * 2.2 : p.getY(i), p.getZ(i) * smal)
+  }
+  return geo
+}
+
+export async function maakTempel(canvas, { rustig, uur = 'middag' }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' })
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.NeutralToneMapping
@@ -132,14 +153,31 @@ export async function maakTempel(canvas, { rustig }) {
   kamer.add(lijst, portret, lamp)
   scene.add(kamer)
 
-  const zon = new THREE.DirectionalLight(kleur('--scene-sun'), 3.5)
-  zon.position.set(-6, 8.5, 9)
+  // 's Ochtends staat de zon laag links, 's middags hoog en 's avonds laag rechts. Dan branden de vuurschalen.
+  const l = LICHT[uur]
+  const zon = new THREE.DirectionalLight(kleur(`--scene-sun-${uur}`), l.zon)
+  zon.position.set(...l.plek)
   zon.castShadow = true
   zon.shadow.mapSize.set(2048, 2048)
   Object.assign(zon.shadow.camera, { left: -8, right: 8, top: 8, bottom: -4, near: 1, far: 26 })
   zon.shadow.bias = -0.0004
   zon.shadow.normalBias = 0.015
-  scene.add(zon, new THREE.HemisphereLight(kleur('--scene-sky'), kleur('--scene-bounce'), 1.25))
+  scene.add(zon, new THREE.HemisphereLight(kleur(`--scene-sky-${uur}`), kleur(`--scene-bounce-${uur}`), l.hemel))
+  lamp.intensity = l.lamp
+  const vuren = l.vuur ? [-1, 1].map((kant) => {
+    const licht = new THREE.PointLight(kleur('--scene-fire'), l.vuur, 7, 1.8)
+    const vlam = new THREE.Mesh(vlamVorm(), new THREE.MeshBasicMaterial({ color: kleur('--scene-flame') }))
+    licht.position.set(kant * VUUR.x, VUUR.y + 0.25, VUUR.z + 0.2)
+    vlam.position.set(kant * VUUR.x, VUUR.y, VUUR.z)
+    scene.add(licht, vlam)
+    return { licht, vlam }
+  }) : []
+  // Het vuur flakkert, behalve bij minder beweging
+  const flakker = (t) => vuren.forEach(({ licht, vlam }, i) => {
+    const f = 0.82 + 0.1 * Math.sin(t * 7.3 + i * 2) + 0.08 * Math.sin(t * 17.9 + i * 5)
+    licht.intensity = l.vuur * f
+    vlam.scale.set(f, f * f, f)
+  })
 
   // De lens: hetzelfde model, maar dan als lijntekening. Een ronde stencil bepaalt waar je erdoor kijkt.
   const plan = new THREE.Scene()
@@ -216,6 +254,8 @@ export async function maakTempel(canvas, { rustig }) {
     const legt = st.gelegd < 1
     if (legt) st.gelegd = Math.min(1, st.gelegd + dt / 2.4)
     zetCamera()
+    const vuurt = vuren.length && !rustig && st.p < 0.7
+    if (vuurt) flakker(nu / 1000)
     camera.updateMatrixWorld()
     straal.setFromCamera({ x: st.x * 2 - 1, y: 1 - st.y * 2 }, camera)
     const raak = straal.ray.intersectPlane(vlak, muis)
@@ -234,6 +274,7 @@ export async function maakTempel(canvas, { rustig }) {
     }
     const rest = Math.abs(st.doel - st.p) + Math.abs(st.mx - st.x) + Math.abs(st.my - st.y) + Math.abs(st.lensDoel - st.lens) + Math.abs(st.volDoel - st.vol) + Math.abs(st.krachtDoel - st.kracht)
     if (legt || rest > 0.002) vraag()
+    else if (vuurt) setTimeout(vraag, 70)
   }
   const vraag = () => { if (!loop && !weg) loop = requestAnimationFrame(teken) }
   const pas = () => {
