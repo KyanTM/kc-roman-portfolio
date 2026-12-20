@@ -1,8 +1,9 @@
-import { createFileRoute, notFound } from '@tanstack/react-router'
-import Gevel from '../Gevel'
+import { createFileRoute, Link, notFound } from '@tanstack/react-router'
+import { useRef } from 'react'
+import Gevel, { usePoort } from '../Gevel'
 import Mozaiek from '../Tableau'
 import { Datamodel, Kijker, Prijs, Ticketpoort } from '../Stukken'
-import { volgende, zoekProject } from '../projecten'
+import { buren, zoekProject } from '../projecten'
 import { Verdwaald } from './__root'
 
 export const Route = createFileRoute('/projecten/$id')({
@@ -105,13 +106,36 @@ const VERHAAL = {
   ),
 }
 
+function Richting({ project, terug = false }) {
+  const richting = terug ? 'Vorige' : 'Volgende'
+  return (
+    <Link className={terug ? 'terug' : 'verder'} to="/projecten/$id" params={{ id: project.id }} viewTransition
+      aria-label={`${richting} project, ${project.naam}`}>
+      <svg viewBox="0 0 32 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M1 10H30M21 1l9 9-9 9" />
+      </svg>
+      <span>{project.naam}</span>
+    </Link>
+  )
+}
+
 function Project() {
   const { id } = Route.useParams()
   const p = zoekProject(id)
-  const v = volgende(id)
+  const { nummer, totaal, vorige, volgende: v } = buren(id)
+  const poort = useRef(null)
+  const open = usePoort(v, poort)
   const Verhaal = VERHAAL[id]
   return (
     <article>
+      <nav className="wissel" aria-label="Wissel van project" data-vertrek={p.vertrek}>
+        <Richting project={vorige} terug />
+        <Link className="overzicht" to="/projecten" aria-label={`Alle projecten, project ${nummer} van ${totaal}`}>
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z" /></svg>
+          <span>Alle projecten</span> {nummer} / {totaal}
+        </Link>
+        <Richting project={v} />
+      </nav>
       <section className="vertrek projectkop" data-vertrek={p.vertrek}>
         <div className="tekst">
           <h1>{p.naam}</h1>
@@ -122,8 +146,17 @@ function Project() {
       </section>
       <Verhaal />
       <section className="volgende" data-vertrek={v.vertrek} data-gevel={v.gevel}>
-        <div><h2>Een deur verder</h2><p className="lead">{v.naam} is het volgende project in de straat.</p></div>
-        <Gevel project={v} key={v.id} />
+        <div>
+          <p>Volgend project</p>
+          <h2>{v.naam}</h2>
+          <p className="lead">{v.zin}</p>
+          <div className="knoppen">
+            <a className="knop" {...open}>Open de poort</a>
+            <Link className="knop stil" to="/projecten">Alle projecten</Link>
+          </div>
+          <Richting project={vorige} terug />
+        </div>
+        <Gevel ref={poort} project={v} key={v.id} />
       </section>
     </article>
   )

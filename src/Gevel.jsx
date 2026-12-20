@@ -1,39 +1,41 @@
-import { useRef, useState } from 'react'
 import { useNavigate, useRouter } from '@tanstack/react-router'
-import { milliseconden } from './tijd'
+import { wandel } from './doorgang'
 
 const B = 4, H = 6 // meter, zie bron/poorten.py
 
-// Een gevel met een echte dubbele deur. Aanwijzen zet ze op een kier, klikken opent ze en je stapt naar binnen.
-export default function Gevel({ project: p, kop: Kop = 'h3' }) {
-  const [open, zetOpen] = useState(false)
-  const bezig = useRef(false)
+// De knop naast een poort en de poort zelf openen dezelfde deur.
+export function usePoort(p, poort) {
   const router = useRouter()
   const naar = useNavigate()
   const doel = { to: '/projecten/$id', params: { id: p.id } }
-  const [gb, gh, gz] = p.gat
-  const stap = (e) => {
+  const stap = async (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return
     e.preventDefault()
-    if (bezig.current) return
-    bezig.current = true
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return naar(doel)
+    if (document.querySelector('.doorgang')) return
+    const link = poort?.current ?? e.currentTarget
+    if (!link.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return naar(doel)
     router.preloadRoute(doel).catch(() => {})
-    zetOpen(true)
-    const duur = milliseconden(e.currentTarget, '--time-door')
-    setTimeout(() => naar(doel), duur)
+    link.classList.add('open')
+    try {
+      await wandel(link, p, () => link.isConnected && naar(doel))
+    } catch {
+      if (link.isConnected) location.assign(link.href)
+    } finally {
+      link.classList.remove('open')
+    }
   }
+  const laad = () => router.preloadRoute(doel).catch(() => {})
+  return { href: `/projecten/${p.id}`, onClick: stap, onPointerEnter: laad, onFocus: laad }
+}
+
+export default function Gevel({ project: p, kop: Kop = 'h3', ref }) {
+  const link = usePoort(p)
+  const [gb, gh, gz] = p.gat
   const pc = (v) => `${(v * 100).toFixed(3)}%`
   return (
-    <a
-      className={`gevel ${open ? 'open' : ''}`}
-      href={`/projecten/${p.id}`}
-      onClick={stap}
-      onPointerEnter={() => router.preloadRoute(doel).catch(() => {})}
-      style={{ '--ox': '50%', '--oy': pc(1 - (gz + gh * 0.55) / H) }}
-    >
+    <a ref={ref} className="gevel" aria-label={ref ? `Open de poort naar ${p.naam}` : undefined} {...link}>
       <span className="bouw">
-        <span className="gat" style={{ left: pc((B / 2 - gb / 2) / B - 0.002), width: pc(gb / B + 0.004), top: pc(1 - (gz + gh) / H - 0.001), height: pc(gh / H + 0.002) }}>
+        <span className="gat" data-vertrek={p.vertrek} style={{ left: pc((B / 2 - gb / 2) / B - 0.002), width: pc(gb / B + 0.004), top: pc(1 - (gz + gh) / H - 0.001), height: pc(gh / H + 0.002) }}>
           <img className="binnen" src={`/mozaiek/${p.mozaiek}-klein.webp`} alt="" width="440" height="440" fetchPriority="low" decoding="sync" />
           <span className="deur links"><img src={`/beeld/deur-${p.gevel}.webp`} alt="" fetchPriority="low" decoding="sync" /></span>
           <span className="deur rechts"><img src={`/beeld/deur-${p.gevel}.webp`} alt="" fetchPriority="low" decoding="sync" /></span>
