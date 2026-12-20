@@ -126,6 +126,9 @@
   --time-arrive: 1620ms;
   --time-walk: 3200ms;
   --time-flight: 4200ms;
+  /* Het laatste beeld wordt mozaïek en valt dan uiteen */
+  --time-mosaic-set: 450ms;
+  --time-mosaic-break: 1700ms;
   --time-follow: 48ms;
   --size-tableau: min(54vw, 51vh);
   --size-carrier: min(22vh, 36vw, 12rem);

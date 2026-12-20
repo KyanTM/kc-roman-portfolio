@@ -25,7 +25,7 @@ export function usePoort(p, poort) {
     }
   }
   const laad = () => router.preloadRoute(doel).catch(() => {})
-  return { href: `/projecten/${p.id}`, onClick: stap, onPointerEnter: laad, onFocus: laad }
+  return { href: `/projecten/${p.id}/`, onClick: stap, onPointerEnter: laad, onFocus: laad }
 }
 
 export default function Gevel({ project: p, kop: Kop = 'h3', ref }) {

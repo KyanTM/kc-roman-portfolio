@@ -4,9 +4,10 @@ import { hoeken, toeval, VELDEN } from '../mozaiek'
 import Muur from '../Muur'
 import Ophangen from '../Ophangen'
 import { milliseconden } from '../tijd'
+import { kanoniek } from '../adres'
 
 export const Route = createFileRoute('/atelier')({
-  head: () => ({ meta: [{ title: 'Atelier | Kyan Collier' }, { name: 'description', content: 'Maak van je eigen foto een Romeins mozaïek, gewoon in je browser.' }] }),
+  head: () => ({ meta: [{ title: 'Atelier | Kyan Collier' }, { name: 'description', content: 'Maak van je eigen foto een Romeins mozaïek, gewoon in je browser.' }], links: [kanoniek('/atelier')] }),
   component: Atelier,
 })
 

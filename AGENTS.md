@@ -28,8 +28,8 @@ Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’
 ## Waar staat wat?
 
 - [tokens.css](src/tokens.css) bevat alle kleuren, lettertypes, lettergroottes, afstanden en tijden. `data-vertrek` op een sectie kiest een kleurenset. [stijl.css](src/stijl.css) bevat de vormgeving en gebruikt alleen tokens. Verhoudingen zoals `1fr` of `50%` mogen er wel staan. Een schermbreedte in `@media` ook, want daar werkt een variabele niet.
-- [routes](src/routes/) bevat de pagina's. De feiten van de projecten staan in [projecten.js](src/projecten.js).
-- [tempel.js](src/tempel.js) is de 3D-ingang en leest haar kleuren uit de tokens, [Ingang.jsx](src/Ingang.jsx) zet die op de pagina. Zonder WebGL blijft een vast beeld staan. [uur.js](src/uur.js) kiest met de klok van de bezoeker ochtend, middag of avond. Elk moment heeft eigen lichttokens en een eigen vast beeld.
+- [routes](src/routes/) bevat de pagina's. De feiten van de projecten staan in [projecten.js](src/projecten.js). [adres.js](src/adres.js) geeft elke pagina een canonieke link met een schuine streep op het einde. Na `npm run build` schrijft [sitemap.mjs](scripts/sitemap.mjs) de sitemap, en [robots.txt](public/robots.txt) wijst ernaar. Een nieuwe pagina komt ook in die sitemap.
+- [tempel.js](src/tempel.js) is de 3D-ingang en leest haar kleuren uit de tokens, [Ingang.jsx](src/Ingang.jsx) zet die op de pagina. Zonder WebGL blijft een vast beeld staan. [uur.js](src/uur.js) kiest met de klok van de bezoeker ochtend, middag of avond. Elk moment heeft eigen lichttokens en een eigen vast beeld. Na ‘Open de poort’ vlieg je door een zuilengang. [scherven.js](src/scherven.js) laat het laatste beeld daarvan als mozaïek uiteenvallen, met de startpagina erachter.
 - [Gevel.jsx](src/Gevel.jsx) is een poort die opengaat. [doorgang.js](src/doorgang.js) berekent de stap tot in de kamer op basis van de deuropening. [bouwers.js](src/bouwers.js) laat twee dragers het mozaïek naar zijn plaats op de pagina brengen. De pijlen bovenaan wisselen meteen van project. [Stukken.jsx](src/Stukken.jsx) bevat wat je op een projectpagina kan bedienen.
 - [mozaiek.js](src/mozaiek.js) legt de steentjes, zowel voor de vaste mozaïeken als in het atelier. De kleuren van de steentjes staan daar ook, omdat die code ook zonder browser draait. [Tableau.jsx](src/Tableau.jsx) toont ze.
 - [Muur.jsx](src/Muur.jsx) toont de muur van bezoekers onder het atelier en [Ophangen.jsx](src/Ophangen.jsx) is het venster om er iets op te hangen. [muurkern.mjs](scripts/muurkern.mjs) bevat de regels van de muur. Op mijn computer bewaart [muur.mjs](scripts/muur.mjs) de steentjes in de map `muur`, die niet in Git staat. Online doet [netlify/muur.mjs](netlify/muur.mjs) dat in Netlify Blobs. Dat zijn twee aparte muren.
@@ -48,6 +48,17 @@ Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’
 - Gebruik voor een kleur, letter, afstand of tijd altijd een token. Bestaat die nog niet, maak ze dan eerst in [tokens.css](src/tokens.css) met een naam die zegt waarvoor ze dient.
 - Gebruik de bestaande knop (`.knop` en `.knop.stil`). Elk onderdeel heeft een zichtbare focus. Laadt er iets of kan er iets mislukken, voorzie dan ook een lege, laad- en foutstatus zoals in [het atelier](src/routes/atelier.jsx).
 - Verandert er iets aan de structuur, pas dan content.md aan. Zet belangrijke keuzes met een voor en na in voortgang.md, met de screenshots in [verslag](verslag/).
+
+## Zoekmachines en crawlers
+
+De opdracht vraagt dat de inhoud al in de HTML staat die de server stuurt. Zoekmachines en AI-crawlers voeren vaak geen JavaScript uit. Ze moeten mijn site even goed kunnen lezen als een bezoeker.
+
+- Elke pagina wordt bij `npm run build` als volledige HTML gebouwd (TanStack Start met prerender). Tekst, titels, links en alt-teksten staan in die HTML. JavaScript maakt de pagina alleen levend: de poort, het 3D-model, het atelier en de muur. Laat nooit inhoud pas in de browser verschijnen.
+- Een intro, animatie of 3D-scène mag de tekst niet verbergen. Zonder JavaScript zie je meteen de inhoud.
+- Elke pagina heeft een eigen `title`, `description`, precies één `h1` en een canonieke link via [adres.js](src/adres.js). Een nieuwe pagina komt ook in [sitemap.mjs](scripts/sitemap.mjs).
+- Links zijn gewone `<a href>` naar het adres met een schuine streep op het einde, zodat er geen doorverwijzing nodig is.
+- Netlify stuurt de bestanden uit `dist/client` door zoals ze zijn, met [robots.txt](public/robots.txt) en `sitemap.xml`. Komt er ooit andere hosting, dan moet die ook gewoon die statische HTML sturen.
+- `npm test` kijkt dit na zonder JavaScript. Na `npm run online` zie je met `curl https://kyancollier.be/cv/` wat een crawler krijgt.
 
 ## Git
 

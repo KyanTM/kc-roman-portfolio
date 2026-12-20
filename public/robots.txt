@@ -1,0 +1,6 @@
+# Iedereen mag alles lezen, behalve de foutpagina en de muur van bezoekers achter de schermen.
+User-agent: *
+Disallow: /404/
+Disallow: /api/
+
+Sitemap: https://kyancollier.be/sitemap.xml

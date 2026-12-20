@@ -237,6 +237,11 @@ def alles(br):
     for pad, tekst in (('/', 'Portfolio Kyan Collier'), ('/projecten', 'KVV Rauw'), ('/projecten/artrium', 'Scan je ticket'), ('/cv', 'Latijn-Wiskunde'), ('/contact', 'contact@kyancollier.be')):
         pg.goto(URL + pad)
         check(tekst in pg.inner_text('main'), f'zonder JS ontbreekt: {tekst}')
+        # Wat een zoekmachine nodig heeft: een eigen titel, een beschrijving, één h1 en een vast adres
+        kop = pg.evaluate("""() => ({
+          titel: document.title, uitleg: document.querySelector('meta[name=description]')?.content,
+          h1: document.querySelectorAll('h1').length, adres: document.querySelector('link[rel=canonical]')?.href })""")
+        check(kop['titel'] and kop['uitleg'] and kop['h1'] == 1 and (kop['adres'] or '').endswith(pad.rstrip('/') + '/'), f'zonder JS mist {pad}: {kop}')
     pg.goto(URL + '/projecten')
     pg.click('.gevel >> nth=1')
     check(pg.url.rstrip('/').endswith('tismrover'), 'zonder JS opent de poort niet')
@@ -250,9 +255,8 @@ def alles(br):
     check(pg.locator('text=Toon het 3D-model').count() == 0, 'de knop voor het 3D-model staat er nog')
     check(pg.locator('text=Sla de intro over').count() == 0, 'de knop om het intro over te slaan staat er nog')
     pg.click('text=Open de poort')
-    pg.wait_for_timeout(5000)
-    # Halverwege vlieg je door de zuilengang: de poort is nog open en de pagina nog niet zichtbaar.
-    check(0 < float(pg.evaluate("document.querySelector('.ingang').style.getPropertyValue('--v')")) < 1, 'er is geen vlucht na de poort')
+    # Na de vlucht door de zuilengang valt het laatste beeld als mozaïek uiteen.
+    pg.wait_for_selector('.ingang[data-breekt]', timeout=12000)
     pg.wait_for_selector('.ingang', state='detached', timeout=12000)
     check(pg.evaluate("document.activeElement.matches('main h1') && scrollY < 5 && !document.querySelector('#atrium').inert"), 'de poort brengt je niet bovenaan de startpagina')
     # Een tweede keer in hetzelfde bezoek opent de startpagina meteen.
@@ -264,7 +268,7 @@ def alles(br):
     pg.keyboard.press('Enter')
     pg.wait_for_timeout(500)
     check(pg.locator('.gevel.open').count() == 1, 'de deur gaat niet open')
-    pg.wait_for_url('**/feest-op-tafel', timeout=6000)
+    pg.wait_for_url('**/feest-op-tafel/', timeout=6000)
     pg.wait_for_timeout(500)
     check(pg.evaluate('document.activeElement.textContent') == 'Feest op Tafel' and pg.evaluate('scrollY') < 5, 'focus of scroll na een stap')
     pg.fill('#tiramisu', 'veel')
@@ -292,9 +296,9 @@ def alles(br):
     pg.click('text=Speler 10')
     check('Speler 10' in pg.inner_text('.koppel'), 'datamodel werkt niet')
     pg.click('.wissel .verder')
-    pg.wait_for_url('**/artrium')
+    pg.wait_for_url('**/artrium/')
     pg.click('.wissel .terug')
-    pg.wait_for_url('**/kvv-rauw')
+    pg.wait_for_url('**/kvv-rauw/')
     pg.click('.wissel .overzicht')
     pg.wait_for_selector('.gevels')
     pg.locator('.gevel').first.click()
@@ -303,14 +307,14 @@ def alles(br):
     pg.wait_for_selector('.doorgang', state='detached')
     check(pg.url.rstrip('/').endswith('/projecten'), 'Escape annuleert de stap niet')
     pg.locator('.gevel').nth(1).click()
-    pg.wait_for_url('**/tismrover', timeout=6000)
+    pg.wait_for_url('**/tismrover/', timeout=6000)
     pg.wait_for_selector('.doorgang .ploeg', state='attached', timeout=4000)
     check(pg.locator('.doorgang .drager').count() == 2, 'de dragers ontbreken')
     pg.keyboard.press('Escape')
     pg.wait_for_selector('.doorgang', state='detached')
     check(pg.evaluate("getComputedStyle(document.querySelector('.projectkop h1')).opacity === '1'"), 'titel blijft verborgen na Escape')
     pg.click('.volgende .knop')
-    pg.wait_for_url('**/feest-op-tafel', timeout=6000)
+    pg.wait_for_url('**/feest-op-tafel/', timeout=6000)
     pg.wait_for_selector('.doorgang', state='detached')
     check(pg.inner_text('h1') == 'Feest op Tafel', 'de verkeerde kamer ging open')
 
@@ -349,7 +353,7 @@ def alles(br):
     pg.wait_for_timeout(300)
     check(pg.locator('.ingang').count() == 0, 'intro bij minder beweging')
     pg.locator('.gevel').first.click()
-    pg.wait_for_url('**/artrium', timeout=3000)
+    pg.wait_for_url('**/artrium/', timeout=3000)
     check(pg.locator('.doorgang').count() == 0, 'toch een overgang bij minder beweging')
     pg.context.close()
 

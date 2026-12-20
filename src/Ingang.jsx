@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { beeld, moment } from './uur'
 import { milliseconden } from './tijd'
+import { breek } from './scherven'
 
 // Kiest het vaste beeld van het juiste uur nog voor de pagina getoond wordt
 const kies = `(()=>{const m=(${moment})();if(m!=='middag')for(const e of document.currentScript.previousElementSibling.children){const k=e.srcset?'srcset':'src';e.setAttribute(k,e.getAttribute(k).replace('.webp','-'+m+'.webp'))}})()`
@@ -8,6 +9,9 @@ const kies = `(()=>{const m=(${moment})();if(m!=='middag')for(const e of documen
 // Het intro verschijnt één keer per bezoek, als je de site op de startpagina laadt.
 // Zonder JavaScript of met minder beweging zie je meteen de startpagina.
 const intro = `(()=>{try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('intro','gezien')}catch(e){return}document.documentElement.dataset.intro=''})()`
+
+// Hoe ver je door de zuilengang vliegt: vlak voor de laatste boog
+const EIND = 0.83
 
 // Alles op de pagina behalve het intro en het menu
 const achter = (el) => [...el.parentElement.children, document.querySelector('.voet')].filter((e) => e && e !== el)
@@ -20,6 +24,7 @@ let open = 0
 export default function Ingang() {
   const doos = useRef(null)
   const doek = useRef(null)
+  const scherven = useRef(null)
   const spel = useRef(null)
   const [staat, zetStaat] = useState('beeld') // beeld, klaar, binnen
   const [toon, zetToon] = useState(true)
@@ -67,7 +72,7 @@ export default function Ingang() {
   }, [toon])
 
   // Het intro verdwijnt en je staat bovenaan de startpagina.
-  const sluit = () => {
+  const sluit = (vervagen = true) => {
     const klaar = () => {
       actief = false
       delete document.documentElement.dataset.intro
@@ -78,11 +83,12 @@ export default function Ingang() {
       kop?.setAttribute('tabindex', '-1')
       kop?.focus({ preventScroll: true })
     }
-    if (document.startViewTransition) document.startViewTransition(klaar)
+    if (vervagen && document.startViewTransition) document.startViewTransition(klaar)
     else klaar()
   }
 
-  // De deuren gaan open, je stapt naar binnen en vliegt door de zuilengang tot op de startpagina.
+  // De deuren gaan open, je stapt naar binnen en vliegt door de zuilengang.
+  // Vlak voor de laatste boog wordt het beeld een mozaïek dat uiteenvalt, en daarachter ligt de startpagina.
   const binnen = () => {
     if (staat === 'binnen') return
     zetStaat('binnen')
@@ -94,12 +100,14 @@ export default function Ingang() {
       const p = glad(Math.min(1, t / deur))
       // De vlucht vertrekt al terwijl de camera nog door de deur stapt
       const v = Math.max(0, Math.min(1, (t - deur * 0.85) / vlucht))
-      const vv = v * v * v * (v * (v * 6 - 15) + 10)
-      if (spel.current) { spel.current.scroll(p, true); spel.current.vlieg(vv) }
-      else el.style.setProperty('--p', p.toFixed(5))
-      el.style.setProperty('--v', vv.toFixed(5))
-      if (v < 1) requestAnimationFrame(stap)
-      else sluit()
+      const vv = v * v * (3 - 2 * v)
+      if (spel.current) { spel.current.scroll(p, true); spel.current.vlieg(vv * EIND) }
+      else { el.style.setProperty('--p', p.toFixed(5)); el.style.setProperty('--v', vv.toFixed(5)) }
+      if (v < 1) return requestAnimationFrame(stap)
+      if (!spel.current) return sluit()
+      const beeld = spel.current.kiek()
+      el.dataset.breekt = ''
+      breek(scherven.current, beeld).then(() => sluit(false))
     }
     requestAnimationFrame(stap)
   }
@@ -116,6 +124,7 @@ export default function Ingang() {
           </picture>
           <script dangerouslySetInnerHTML={{ __html: kies }} />
           <canvas ref={doek} aria-hidden="true" />
+          <canvas className="scherven" ref={scherven} aria-hidden="true" />
           <div className="welkom">
             <h2 id="welkom">Ik ben Kyan. Achter deze poort zit wat ik maak.</h2>
             <p>Deze tempel modelleerde ik voor Artrium, mijn favoriete project.</p>

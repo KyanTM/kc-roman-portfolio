@@ -337,6 +337,20 @@ Eerst stond er ook een knop om het intro over te slaan. Die heb ik weggehaald, w
 
 Na de vlucht begint [de startpagina](verslag/intro-binnen.jpg) met de titel ‘Portfolio Kyan Collier’.
 
+### Hoe kom je uit de zuilengang?
+
+Op het einde vloog je door een boog vol wit licht, en daarna verscheen de startpagina. Je had dus niets om naartoe te vliegen, en die laatste stap voelde nog als een gewone overgang. Nu ligt er achter de boog een atrium zonder dak, met mijn tempellogo als groot mozaïek in een gouden lijst en een warme gloed. Het logo verdwijnt niet in de nevel, dus je ziet het al van ver door de gang. Ik probeerde eerst om de startpagina al door de boog te tonen, maar dat zag er vreemd uit. Nu stopt de vlucht voor de laatste boog. Het beeld wordt een mozaïek: de voegen en de steentjes komen op, met de kleuren die je net zag. Daarna vallen de steentjes vanuit de boog naar buiten weg, en door de gaten zie je de startpagina. Zo komt het idee van mijn site ook in de overgang terug: een steentje is een pixel.
+
+In het begin flikkerde het logo op het einde. Het logo, de lijst en de gloed hingen maar een paar centimeter voor de muur, en op 25 meter afstand kon de computer niet meer uitmaken wat vooraan stond. Ze hangen nu verder uit elkaar, en de diepte wordt nauwkeuriger bijgehouden. Er zat ook één leeg beeld tussen de gang en het mozaïek. Nu staat het mozaïek er al voor de gang verdwijnt.
+
+| Van ver in de gang | Voor de laatste boog | De steentjes vallen weg | Bijna op de startpagina |
+| --- | --- | --- | --- |
+| ![Aan het einde van de gang gloeit het logo](verslag/atrium-ver.jpg) | ![Door de boog zie je het logo als mozaïek in een gouden lijst](verslag/scherven-boog.jpg) | ![Het beeld is een mozaïek en valt vanuit het midden uiteen](verslag/scherven-vallen.jpg) | ![De laatste steentjes vallen weg voor de startpagina](verslag/scherven-einde.jpg) |
+
+### Kunnen zoekmachines alles lezen?
+
+Elke pagina wordt bij het bouwen als volledige HTML weggeschreven. Op de live site vroeg ik elke pagina op zonder JavaScript. Ze hadden allemaal een eigen titel, een h1, een beschrijving en hun tekst, bijvoorbeeld 350 woorden op de startpagina en 228 bij Artrium. Er ontbraken nog drie dingen. Er was geen sitemap, er was geen robots.txt, en de links in het menu gingen naar `/projecten` zonder schuine streep. Netlify stuurde die eerst door naar `/projecten/`. Nu is er een sitemap met de negen pagina's, en robots.txt wijst ernaar. Elke pagina zegt met een canonieke link wat haar echte adres is, en alle links gaan meteen naar het juiste adres.
+
 ### Staan de zuilen op de grond?
 
 Bij de opbouw van een projectpagina zweefden de zuilen boven de tegels. Ze stopten lager dan de muur en groeiden vanuit het midden van het scherm. Daardoor gleed hun voet over de vloer. Nu staan ze op de lijn tussen de muur en de vloer, en groeien ze van daaruit.

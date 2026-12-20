@@ -5,12 +5,13 @@ import Mozaiek from '../Tableau'
 import { Datamodel, Kijker, Prijs, Ticketpoort } from '../Stukken'
 import { buren, zoekProject } from '../projecten'
 import { Verdwaald } from './__root'
+import { kanoniek } from '../adres'
 
 export const Route = createFileRoute('/projecten/$id')({
   loader: ({ params }) => { if (!zoekProject(params.id)) throw notFound() },
   head: ({ params }) => {
     const p = zoekProject(params.id)
-    return p ? { meta: [{ title: `${p.naam} | Kyan Collier` }, { name: 'description', content: p.lead }] } : {}
+    return p ? { meta: [{ title: `${p.naam} | Kyan Collier` }, { name: 'description', content: p.lead }], links: [kanoniek(`/projecten/${p.id}`)] } : {}
   },
   component: Project,
   notFoundComponent: Verdwaald,
