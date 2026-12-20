@@ -4,8 +4,9 @@ import Ingang from '../Ingang'
 import Mozaiek from '../Tableau'
 import Gevel from '../Gevel'
 import { PROJECTEN } from '../projecten'
+import { kanoniek } from '../adres'
 
-export const Route = createFileRoute('/')({ component: Start })
+export const Route = createFileRoute('/')({ head: () => ({ links: [kanoniek('/')] }), component: Start })
 
 const GEBRUIKT = [
   ['Flutter', 'De app waarmee je een tekening scant', 'artrium'],

@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { kanoniek } from '../adres'
 
 export const Route = createFileRoute('/cv')({
-  head: () => ({ meta: [{ title: 'Cv | Kyan Collier' }, { name: 'description', content: 'De opleiding en kennis van Kyan Collier.' }] }),
+  head: () => ({ meta: [{ title: 'Cv | Kyan Collier' }, { name: 'description', content: 'De opleiding en kennis van Kyan Collier.' }], links: [kanoniek('/cv')] }),
   component: Cv,
 })
 

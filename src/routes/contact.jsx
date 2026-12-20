@@ -1,9 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import Mozaiek from '../Tableau'
+import { kanoniek } from '../adres'
 
 export const Route = createFileRoute('/contact')({
-  head: () => ({ meta: [{ title: 'Contact | Kyan Collier' }, { name: 'description', content: 'Neem contact op met Kyan Collier.' }] }),
+  head: () => ({ meta: [{ title: 'Contact | Kyan Collier' }, { name: 'description', content: 'Neem contact op met Kyan Collier.' }], links: [kanoniek('/contact')] }),
   component: Contact,
 })
 const ADRES = 'contact@kyancollier.be'

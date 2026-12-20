@@ -347,6 +347,10 @@ In het begin flikkerde het logo op het einde. Het logo, de lijst en de gloed hin
 | --- | --- | --- | --- |
 | ![Aan het einde van de gang gloeit het logo](verslag/atrium-ver.jpg) | ![Door de boog zie je het logo als mozaïek in een gouden lijst](verslag/scherven-boog.jpg) | ![Het beeld is een mozaïek en valt vanuit het midden uiteen](verslag/scherven-vallen.jpg) | ![De laatste steentjes vallen weg voor de startpagina](verslag/scherven-einde.jpg) |
 
+### Kunnen zoekmachines alles lezen?
+
+Elke pagina wordt bij het bouwen als volledige HTML weggeschreven. Op de live site vroeg ik elke pagina op zonder JavaScript. Ze hadden allemaal een eigen titel, een h1, een beschrijving en hun tekst, bijvoorbeeld 350 woorden op de startpagina en 228 bij Artrium. Er ontbraken nog drie dingen. Er was geen sitemap, er was geen robots.txt, en de links in het menu gingen naar `/projecten` zonder schuine streep. Netlify stuurde die eerst door naar `/projecten/`. Nu is er een sitemap met de negen pagina's, en robots.txt wijst ernaar. Elke pagina zegt met een canonieke link wat haar echte adres is, en alle links gaan meteen naar het juiste adres.
+
 ### Staan de zuilen op de grond?
 
 Bij de opbouw van een projectpagina zweefden de zuilen boven de tegels. Ze stopten lager dan de muur en groeiden vanuit het midden van het scherm. Daardoor gleed hun voet over de vloer. Nu staan ze op de lijn tussen de muur en de vloer, en groeien ze van daaruit.
