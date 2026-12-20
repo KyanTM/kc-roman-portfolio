@@ -44,8 +44,8 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Kop */
 .kop { position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-l); padding: var(--space-s) var(--space-edge); background: var(--color-umber); color: var(--color-plaster); --accent: var(--color-bronze-light); }
-/* Tijdens het intro staat het menu doorzichtig boven de poort. */
-[data-intro] .kop { position: fixed; inset: 0 0 auto; background: transparent; }
+/* Tijdens het intro staat het menu doorzichtig boven de poort, op dezelfde plaats als daarna. */
+[data-intro] .kop { background: transparent; }
 .kop a { text-decoration: none; }
 .merk { display: flex; align-items: center; gap: var(--space-s); min-height: var(--size-hit); font-weight: var(--weight-strong); }
 .merk svg { width: var(--size-logo); padding: var(--space-2xs); background: var(--color-plaster); }
@@ -76,6 +76,11 @@ a:hover { text-decoration-color: currentColor; }
 .toneel .stil:not(img) { position: static; width: auto; height: auto; }
 .toneel canvas { opacity: 0; transition: opacity var(--time-slow); touch-action: pan-y; }
 :is([data-staat='klaar'], [data-staat='binnen']) .toneel canvas { opacity: 1; }
+/* Het laatste beeld valt als mozaïek uiteen. Door de gaten zie je de startpagina. */
+.toneel .scherven { z-index: 3; display: none; opacity: 1; transition: none; pointer-events: none; }
+[data-breekt] .toneel .scherven { display: block; }
+[data-intro] .ingang[data-breekt] { background: transparent; }
+[data-breekt] .toneel > :is(picture, canvas:not(.scherven), .welkom), [data-breekt] .toneel::before, [data-breekt] .toneel::after { visibility: hidden; }
 .toneel::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: calc(1 - var(--p, 0) * 3); background: var(--veil-wide); }
 /* Op het einde van de vlucht vervaagt alles naar de kleur van de startpagina. */
 .toneel::after { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: var(--color-umber); opacity: calc((var(--v, 0) - 0.88) * 8.4); }

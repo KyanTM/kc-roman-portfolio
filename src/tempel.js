@@ -55,7 +55,7 @@ function vloer() {
 
 // Achter de poort: een lange zuilengang met een mozaïekpad, Pompejaans rode muren en bogen om onder door te vliegen
 export const GANG = { begin: -0.4, einde: -74, stap: 3.2, breed: 2.7 }
-function zuilengang(muurTex) {
+function zuilengang(muurTex, logoTex) {
   const groep = new THREE.Group()
   const [licht, donker, rood, oker] = ['light', 'dark', 'red', 'ochre'].map((n) => kleur(`--scene-stone-${n}`))
   const lengte = GANG.begin - GANG.einde, midden = (GANG.begin + GANG.einde) / 2
@@ -145,12 +145,47 @@ function zuilengang(muurTex) {
   const eindmuur = new THREE.Mesh(new THREE.ShapeGeometry(eind, 24), mat(kleur('--scene-room-side'), { side: THREE.DoubleSide }))
   eindmuur.position.z = GANG.einde
   const omlijsting = new THREE.Mesh(new THREE.TorusGeometry(gat + 0.12, 0.14, 10, 40, Math.PI), marmer)
-  omlijsting.position.set(0, 3.6, GANG.einde + 0.05)
-  const licht2 = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshBasicMaterial({ color: kleur('--scene-lamp'), fog: false }))
-  licht2.position.set(0, 3.5, GANG.einde - 4)
+  omlijsting.position.set(0, 3.6, GANG.einde + 0.15)
   const gloed = new THREE.PointLight(kleur('--scene-lamp'), 18, 30, 1.4)
   gloed.position.set(0, 3.5, GANG.einde + 4)
-  groep.add(eindmuur, omlijsting, licht2, gloed)
+  groep.add(eindmuur, omlijsting, gloed)
+
+  // Achter de boog: een atrium zonder dak, met mijn tempellogo als groot mozaïek in een gouden gloed.
+  // Het logo en de gloed vallen niet weg in de nevel, zodat je ze al van ver door de gang ziet.
+  const diep = 14, achter = GANG.einde - diep, okerMat = mat(oker, { side: THREE.DoubleSide })
+  const atrium = new THREE.Group()
+  const atriumVloer = new THREE.Mesh(new THREE.PlaneGeometry(b, diep), mat(kleur('--scene-room-floor')))
+  atriumVloer.rotation.x = -Math.PI / 2
+  atriumVloer.position.set(0, 0.5, GANG.einde - diep / 2)
+  const achterwand = new THREE.Mesh(new THREE.PlaneGeometry(b, 9), okerMat)
+  achterwand.position.set(0, 4.5, achter)
+  atrium.add(atriumVloer, achterwand)
+  for (const kant of [-1, 1]) {
+    const zij = new THREE.Mesh(new THREE.PlaneGeometry(diep, 9), okerMat)
+    zij.rotation.y = kant * Math.PI / 2
+    zij.position.set(kant * b / 2, 4.5, GANG.einde - diep / 2)
+    atrium.add(zij)
+  }
+  const lijst = new THREE.Mesh(new THREE.BoxGeometry(5.5, 5.5, 0.2), mat(kleur('--scene-frame'), { roughness: 0.35, metalness: 0.6 }))
+  lijst.position.set(0, 4.2, achter + 0.4)
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshStandardMaterial({ map: logoTex, roughness: 0.6, fog: false, emissive: kleur('--scene-lamp'), emissiveMap: logoTex, emissiveIntensity: 0.35 }))
+  logo.position.set(0, 4.2, achter + 0.56)
+  // De gloed: een zachte cirkel van licht achter het logo
+  const rond = document.createElement('canvas')
+  rond.width = rond.height = 128
+  const rctx = rond.getContext('2d')
+  const verloop = rctx.createRadialGradient(64, 64, 0, 64, 64, 64)
+  verloop.addColorStop(0, kleur('--scene-flame'))
+  verloop.addColorStop(1, 'transparent')
+  rctx.fillStyle = verloop
+  rctx.fillRect(0, 0, 128, 128)
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(rond), blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: 0.9 }))
+  halo.scale.set(13, 13, 1)
+  halo.position.set(0, 4.2, achter + 0.2)
+  const goud = new THREE.PointLight(kleur('--scene-fire'), 45, 20, 1.3)
+  goud.position.set(0, 5.5, achter + 6)
+  atrium.add(lijst, logo, halo, goud)
+  groep.add(atrium)
   return groep
 }
 
@@ -177,7 +212,8 @@ function vlamVorm() {
 
 export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
   const volgduur = milliseconden(canvas, '--time-follow')
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' })
+  // Een logaritmische dieptebuffer houdt ook ver weg in de gang de lagen uit elkaar, zonder flikkeren
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance' })
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.NeutralToneMapping
   renderer.toneMappingExposure = 1.3
@@ -234,7 +270,7 @@ export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
   embleem.position.set(0, 0.512, -3.4)
   const lamp = new THREE.PointLight(kleur('--scene-lamp'), 20, 14, 1.6)
   lamp.position.set(0, 3.9, -5)
-  kamer.add(embleem, lamp, zuilengang(muurTex.clone()))
+  kamer.add(embleem, lamp, zuilengang(muurTex.clone(), logoTex))
   scene.add(kamer)
   // Verderop in de gang verdwijnt alles in een warme nevel
   scene.fog = new THREE.Fog(kleur('--scene-back'), 24, 60)
@@ -420,6 +456,17 @@ export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
     weg: () => { st.lensDoel = 0; st.krachtDoel = 0; vraag() },
     lijnen: (aan) => { maakPlan(); st.volDoel = aan ? 1 : 0; if (rustig) st.vol = st.volDoel; vraag() },
     vlieg: (v) => { st.v = v; vraag() },
+    // Tekent het huidige beeld meteen en geeft er een kopie van, om er een mozaïek van te leggen
+    kiek: () => {
+      zetCamera()
+      renderer.clear()
+      renderer.render(scene, camera)
+      const kopie = document.createElement('canvas')
+      kopie.width = canvas.width
+      kopie.height = canvas.height
+      kopie.getContext('2d').drawImage(canvas, 0, 0)
+      return kopie
+    },
     zicht: (z) => { zichtbaar = z; if (z) vraag() },
     stop: () => {
       weg = true

@@ -250,9 +250,8 @@ def alles(br):
     check(pg.locator('text=Toon het 3D-model').count() == 0, 'de knop voor het 3D-model staat er nog')
     check(pg.locator('text=Sla de intro over').count() == 0, 'de knop om het intro over te slaan staat er nog')
     pg.click('text=Open de poort')
-    pg.wait_for_timeout(5000)
-    # Halverwege vlieg je door de zuilengang: de poort is nog open en de pagina nog niet zichtbaar.
-    check(0 < float(pg.evaluate("document.querySelector('.ingang').style.getPropertyValue('--v')")) < 1, 'er is geen vlucht na de poort')
+    # Na de vlucht door de zuilengang valt het laatste beeld als mozaïek uiteen.
+    pg.wait_for_selector('.ingang[data-breekt]', timeout=12000)
     pg.wait_for_selector('.ingang', state='detached', timeout=12000)
     check(pg.evaluate("document.activeElement.matches('main h1') && scrollY < 5 && !document.querySelector('#atrium').inert"), 'de poort brengt je niet bovenaan de startpagina')
     # Een tweede keer in hetzelfde bezoek opent de startpagina meteen.
