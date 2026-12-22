@@ -106,14 +106,14 @@ function start(canvas, buffer, { legen, klaar }) {
   }
 }
 
-export default function Mozaiek({ naam, alt, breed = 800, hoog = 800, eerst = false, className = '' }) {
+export default function Mozaiek({ naam, alt, breed = 800, hoog = 800, eerst = false, gelegd = false, className = '' }) {
   const doos = useRef(null)
   useEffect(() => {
     const el = doos.current
     if (rustig() || !('IntersectionObserver' in window)) return
     let spel, weg = false, canvas
     // Wat bij het laden al zichtbaar is, blijft gewoon staan. Alles daaronder wordt gelegd terwijl je kijkt.
-    const alZichtbaar = eerst || (el.getBoundingClientRect().top < innerHeight && performance.now() < 4000 && scrollY < 10)
+    const alZichtbaar = eerst || gelegd || (el.getBoundingClientRect().top < innerHeight && performance.now() < 4000 && scrollY < 10)
     const data = fetch(`/mozaiek/${naam}.bin`).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer() }).catch(() => null)
     if (!alZichtbaar) data.then((d) => { if (d && !weg && !spel) el.dataset.staat = 'leeg' })
     const maak = async () => {
@@ -140,7 +140,7 @@ export default function Mozaiek({ naam, alt, breed = 800, hoog = 800, eerst = fa
       canvas?.remove()
       delete el.dataset.staat
     }
-  }, [naam, eerst])
+  }, [naam, eerst, gelegd])
   return (
     <div className={`mozaiek ${className}`} ref={doos} style={{ '--verhouding': `${breed} / ${hoog}` }}>
       <img src={`/mozaiek/${naam}.webp`} width={breed} height={hoog} alt={alt} loading={eerst ? 'eager' : 'lazy'} />

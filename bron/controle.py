@@ -1,6 +1,7 @@
 """Controle van de gebouwde site in Chrome. Start vanuit de hoofdmap:
   npm run build
   python bron/controle.py          alle controles
+  python bron/controle.py opgraving cv   alleen die stukken (zie STUKKEN)
   python bron/controle.py ingang   maakt de vaste beelden van de ingang opnieuw
 Screenshots komen in bron/controle (niet in Git)."""
 import json
@@ -20,7 +21,10 @@ from playwright.sync_api import sync_playwright
 
 UIT = Path('bron/controle')
 UIT.mkdir(exist_ok=True)
-POORT = 4199
+# Elk stuk heeft een eigen poort, zodat je er een paar naast elkaar kan draaien
+STUKKEN = ['schermen', 'gedrag', 'ochtend', 'middag', 'avond', 'cv', 'muur', 'opgraving', 'opgraving-gsm', 'bloot']
+KEUZE = [s for s in STUKKEN if s in sys.argv] or STUKKEN
+POORT = 4199 + (STUKKEN.index(KEUZE[0]) if len(KEUZE) < len(STUKKEN) else 0)
 URL = f'http://127.0.0.1:{POORT}'
 PADEN = ['/', '/projecten', '/projecten/artrium', '/projecten/tismrover', '/projecten/feest-op-tafel', '/projecten/kvv-rauw', '/atelier', '/cv', '/contact', '/404']
 fout = []
@@ -193,9 +197,10 @@ def muur(br):
     pg.close()
 
 
-def sprong(br):
+def sprong(br, m):
     """Het vaste beeld en de 3D-scène moeten op elke schermmaat en elk uur samenvallen"""
-    for m, (b, h) in product(UREN, ((2560, 1080), (1536, 730), (1024, 768), (768, 1024), (390, 844))):
+    foto = UIT / f'x-{m}.png'
+    for b, h in ((2560, 1080), (1536, 730), (1024, 768), (768, 1024), (390, 844)):
         pg = op_uur(pagina(br, b, h, intro=True), m)
         pg.goto(URL)
         pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
@@ -204,8 +209,8 @@ def sprong(br):
         beelden = []
         for css in ('.toneel canvas{opacity:1}', '.toneel canvas{display:none}'):
             pg.add_style_tag(content=css)
-            pg.screenshot(path=UIT / 'x.png')
-            beelden.append(Image.open(UIT / 'x.png').convert('L').resize((b // 4, h // 4)))
+            pg.screenshot(path=foto)
+            beelden.append(Image.open(foto).convert('L').resize((b // 4, h // 4)))
         verschil = ImageStat.Stat(ImageChops.difference(*beelden)).mean[0]
         check(verschil < 5, f'de ingang verspringt op {b}x{h} in de {m}: {verschil:.1f}')
         check(pg.get_attribute('.toneel img', 'src').endswith(f'ingang{achter(m)}.webp'), f'verkeerd vast beeld in de {m}')
@@ -221,7 +226,92 @@ def cv(br):
     pg.context.close()
 
 
-def alles(br):
+def opgraving(br, maten=((1280, 900),)):
+    """De as op het hondenmozaïek: vegen, alles laten wegvegen, opnieuw strooien"""
+    deel = lambda pg: int(re.sub(r'\D', '', pg.inner_text('.tafel span')) or 0)
+    for b, h in maten:
+        pg = pagina(br, b, h, has_touch=b < 800)
+        pg.goto(URL)
+        pg.wait_for_selector('.opgraving')
+        pg.evaluate("document.querySelector('.put').scrollIntoView({block: 'center'})")
+        pg.wait_for_selector('.opgraving[data-staat=as] canvas', timeout=5000)
+        pg.wait_for_timeout(2600)
+        begin = deel(pg)
+        check(0 < begin < 20, f'{b}: de eerste veeg over de ogen klopt niet: {begin}')
+        m = pg.evaluate(MEET)
+        check(not (m['breed'] or m['klein'] or m['uit'] or m['zwak']), f'{b} opgraving: {m}')
+        r = pg.locator('.put').bounding_box()
+        if b > 800:
+            pg.mouse.move(r['x'] + r['width'] * .1, r['y'] + r['height'] * .7)
+            pg.mouse.move(r['x'] + r['width'] * .9, r['y'] + r['height'] * .7, steps=20)
+        else:
+            # Met een vinger: opzij vegen haalt as weg, naar beneden vegen scrolt gewoon
+            cdp = pg.context.new_cdp_session(pg)
+            for stap in ('horizontaal', 'verticaal'):
+                voor, hoogte = deel(pg), pg.evaluate('scrollY')
+                for i in range(13):
+                    x = r['x'] + r['width'] * (.1 + .8 * i / 12 if stap == 'horizontaal' else .5)
+                    y = r['y'] + r['height'] * .7 - (15 * i if stap == 'verticaal' else 0)
+                    cdp.send('Input.dispatchTouchEvent', {'type': 'touchMove' if i else 'touchStart', 'touchPoints': [{'x': x, 'y': y}]})
+                    pg.wait_for_timeout(16)
+                cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+                pg.wait_for_timeout(300)
+                if stap == 'verticaal':
+                    check(pg.evaluate('scrollY') > hoogte + 60, 'de opgraving houdt het scrollen op gsm tegen')
+                else:
+                    check(deel(pg) > voor + 5 and pg.evaluate('scrollY') == hoogte, 'vegen met een vinger werkt niet')
+        pg.wait_for_timeout(200)
+        check(deel(pg) > begin + 5, f'{b}: vegen haalt geen as weg')
+        # Met het toetsenbord: de knop doet alles, en dezelfde knop strooit er opnieuw as over
+        pg.focus('.opgraving button')
+        pg.keyboard.press('Enter')
+        pg.wait_for_selector('.opgraving[data-staat=vrij]', timeout=12000)
+        check('ligt vrij' in pg.inner_text('.opgraving [role=status]') and pg.evaluate("document.activeElement.matches('.opgraving button')"), 'het einde van de opgraving wordt niet gemeld')
+        pg.reload()
+        pg.wait_for_selector('.opgraving')
+        pg.evaluate("document.querySelector('.put').scrollIntoView({block: 'center'})")
+        pg.wait_for_selector('.opgraving[data-staat=vrij]', timeout=5000)
+        pg.click('.opgraving button')
+        pg.wait_for_selector('.opgraving[data-staat=as]')
+        pg.wait_for_timeout(2600)
+        check(deel(pg) == 0, 'er ligt niet opnieuw as')
+        # De knop staat onder het mozaïek. Na een klik moet je het vegen kunnen zien, ook op een laag scherm.
+        pg.set_viewport_size({'width': b, 'height': 600})
+        pg.evaluate("document.querySelector('.opgraving button').scrollIntoView({block: 'center'})")
+        pg.click('.opgraving button')
+        pg.wait_for_timeout(1300)
+        check(pg.evaluate("""() => {
+          const r = document.querySelector('.put').getBoundingClientRect()
+          return r.height > innerHeight ? Math.abs(r.top) < 3 : r.top >= 0 && r.bottom <= innerHeight
+        }"""), f'{b}: na een klik zie je het vegen niet')
+        pg.wait_for_selector('.opgraving[data-staat=vrij]', timeout=12000)
+        # Klikken terwijl de as nog valt: daarna begint het vegen alsnog
+        pg.click('.opgraving button')
+        pg.wait_for_timeout(500)
+        pg.click('.opgraving button')
+        pg.wait_for_timeout(300)
+        pg.wait_for_selector('.opgraving[data-staat=vrij]', timeout=14000)
+        pg.context.close()
+
+def opgraving_gsm(br):
+    opgraving(br, ((320, 640),))
+
+
+def bloot(br):
+    # Zonder JavaScript, met minder beweging of zonder WebGL ligt het mozaïek gewoon bloot
+    for kw in ({'java_script_enabled': False}, {'reduced_motion': 'reduce'}, {}):
+        pg = pagina(br, 1280, 900, **kw)
+        if not kw:
+            pg.add_init_script('HTMLCanvasElement.prototype.getContext = () => null')
+        pg.goto(URL)
+        pg.wait_for_timeout(400)
+        pg.locator('.put').scroll_into_view_if_needed()
+        pg.wait_for_timeout(600)
+        check(pg.locator('.opgraving[data-staat=bloot]').count() == 1 and pg.locator('.opgraving button, .as canvas').count() == 0 and 'Pas op voor de hond' in pg.inner_text('.tafel'), f'het mozaïek ligt niet bloot: {kw or "zonder WebGL"}')
+        pg.context.close()
+
+
+def schermen(br):
     for b, h in ((1440, 900), (1920, 1080), (1024, 640), (768, 1024), (390, 844), (320, 640)):
         pg = pagina(br, b, h, has_touch=b < 800)
         for pad in PADEN:
@@ -232,6 +322,8 @@ def alles(br):
             check(not (m['breed'] or m['klein'] or m['uit'] or m['zwak']), f'{b} {pad}: {m}')
         pg.context.close()
 
+
+def gedrag(br):
     # Alle inhoud staat in de HTML, ook zonder JavaScript
     pg = pagina(br, 1280, 800, java_script_enabled=False)
     for pad, tekst in (('/', 'Portfolio Kyan Collier'), ('/projecten', 'KVV Rauw'), ('/projecten/artrium', 'Scan je ticket'), ('/cv', 'Latijn-Wiskunde'), ('/contact', 'contact@kyancollier.be')):
@@ -367,7 +459,7 @@ time.sleep(1)
 try:
     with sync_playwright() as p:
         br = p.chromium.launch(channel='chrome', args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'])
-        ingang(br) if 'ingang' in sys.argv else (alles(br), sprong(br), cv(br), muur(br))
+        ingang(br) if 'ingang' in sys.argv else [sprong(br, s) if s in UREN else globals()[s.replace('-', '_')](br) for s in KEUZE]
         br.close()
 finally:
     server.terminate()

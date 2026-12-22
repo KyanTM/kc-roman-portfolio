@@ -18,6 +18,14 @@
   --color-grout: #33261f;
   --tile-highlight: rgb(255 255 255 / 0.16);
   --color-dark: #1c110c;
+  /* De opgraving: as en puimsteen van de Vesuvius, en het water waarmee je een mozaïek spoelt */
+  --ash-light: #b3a796;
+  --ash-dark: #71675b;
+  --ash-pumice: #d9d0c0;
+  --water-shine: #fff3dc;
+  --travertine: linear-gradient(174deg, #f4ebdc, #e6d8c1 45%, #eee2cf 60%, #dccbb0);
+  --travertine-veins: repeating-linear-gradient(178deg, transparent 0 0.5rem, rgb(143 95 34 / 0.09) 0.6rem 0.65rem, transparent 0.8rem 1.3rem);
+  --shadow-carved: 0 1px 0 rgb(255 255 255 / 0.75);
   /* Donkere sluiers zodat tekst op de muur leesbaar blijft */
   --veil-wide: linear-gradient(90deg, rgb(58 16 9 / 0.88), rgb(58 16 9 / 0.62) 34%, transparent 58%), linear-gradient(rgb(40 14 8 / 0.7), transparent 18%);
   --veil-mobile-nav: linear-gradient(rgb(40 14 8 / 0.8), rgb(40 14 8 / 0.68) calc(100% - var(--space-l)), transparent);
@@ -96,6 +104,11 @@
   --size-thumbnail: clamp(5rem, 7vw, 6.5rem);
   --size-card-min: 15rem;
   --size-door: 5.5rem;
+  /* Even breed als --size-ash-edge, maar gemeten op de hoogte: 7% x 860 / 1040. Hoort bij RAND in vesuvius.js. */
+  --size-ash-edge-y: 5.788%;
+  --size-ash-edge: 7%;
+  --size-ansa: clamp(1.4rem, 2.4vw, 2.2rem);
+  --size-tablet: 19rem;
   --size-portrait: 13rem;
   --size-check: 1.6rem;
   --size-image-s: 22rem;

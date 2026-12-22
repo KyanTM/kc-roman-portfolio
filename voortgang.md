@@ -261,6 +261,22 @@ Ik vroeg Claude om ideeën voor het portfolio en koos hiervoor. Claude toonde ee
 
 Het vaste beeld dat je ziet voor de 3D-scène geladen is, bestaat nu ook in drie versies. Anders zou de poort 's avonds van licht naar donker springen. Een klein script kiest het juiste beeld nog voor de pagina getoond wordt. Zonder JavaScript zie je het middagbeeld. Bij minder beweging flakkert het vuur niet. De controle zet de klok op acht uur, één uur en acht uur 's avonds en kijkt telkens na of het vaste beeld en de 3D-scène samenvallen.
 
+### De hond ligt onder de as
+
+Ik vroeg Claude om ideeën die je niet vaak ziet. Claude raadde een kaart met mijn 10 000 geocaches aan. Ik koos voor de opgraving en wilde die volledig in Romeinse stijl. Het mozaïek van onze hond ligt nu onder as, zoals het Romeinse mozaïek in Pompeii na de uitbarsting van de Vesuvius.
+
+| Voor: het mozaïek ligt bloot | Na: eerst zie je alleen de ogen |
+| --- | --- |
+| ![Een mozaïek van een zwarte hond met de tekst Cave canem](verslag/romeins-hond.png) | ![Een laag as met een vrijgeveegde strook, waarin de ogen van de hond te zien zijn](verslag/opgraving-as.jpg) |
+
+| Vegen | Het water spoelt het stof weg | Opgegraven |
+| --- | --- | --- |
+| ![Een bezem van twijgen veegt banen in de as](verslag/opgraving-vegen.jpg) | ![Een glanzende golf loopt over het stoffige mozaïek](verslag/opgraving-water.jpg) | ![Het mozaïek van de hond in volle kleur](verslag/opgraving-vrij.jpg) |
+
+Een bezem van twijgen veegt eerst één baan vrij, precies over de ogen. Daarna veeg je zelf verder met je muis of je vinger. Onder de fijne as ligt puimsteen en die steentjes rollen weg. Het bordje eronder telt in Romeinse cijfers mee, met het gewone getal erbij. Als bijna alles weg is, loopt er water over het mozaïek en komen de kleuren terug.
+
+Bij de eerste versie leek de as op gebreide stof, was het stof te dicht en bleef de bezem op de ogen liggen. Op smalle schermen maakte de as de pagina te breed. Dat is opgelost. Ik merkte daarna dat de knop ‘Veeg alle as weg’ niet werkte. Klikte je terwijl de as nog viel, dan bleef de knop hangen. Op een laag scherm stond het mozaïek ook grotendeels boven beeld, dus zag je de bezem niet bezig. Nu wacht de bezem tot de as ligt en schuift het mozaïek eerst in beeld. Op gsm veeg je opzij en scrol je nog altijd gewoon naar beneden. Wie niet wil vegen, gebruikt de knop ‘Veeg alle as weg’. Zonder JavaScript, zonder WebGL of met minder beweging ligt het mozaïek meteen bloot.
+
 ## Wat heb ik zelf bepaald?
 
 Ik wilde van nul beginnen. Mijn bestaande site tel ik dus ook niet mee als een van de drie ideeën. De vier projecten en mijn cv komen wel van die site. Ik heb gekozen voor de combinatie van mijn hobby’s en de rover in het huis. Bij de andere twee voorstellen heb ik de geocachekaart en de technische tekening gekozen om uit te proberen. De concrete vormgeving en code van deze schetsen zijn met AI gemaakt.
@@ -283,6 +299,7 @@ Een groot deel van de code en de beelden maakte ik samen met AI. Wat er uiteinde
 | Bij het intro hoorde een knop ‘Sla de intro over’. | Weggehaald, want het intro is net de manier om binnen te komen. Het menu blijft altijd bereikbaar. [Een intro in plaats van een bovenste scherm](#een-intro-in-plaats-van-een-bovenste-scherm) |
 | Aan het einde van de zuilengang zag je de startpagina al door de boog. | Toen ik het zag, vond ik het vreemd. Nu valt het beeld als mozaïek uiteen. [Hoe kom je uit de zuilengang?](#hoe-kom-je-uit-de-zuilengang) |
 | Het einde van de gang was een vlak wit licht. | Er moest iets zijn om naartoe te vliegen: een atrium met mijn logo als mozaïek. [Hoe kom je uit de zuilengang?](#hoe-kom-je-uit-de-zuilengang) |
+| Van vier nieuwe ideeën raadde AI de kaart met mijn geocaches aan. | Ik koos de opgraving, en wilde die volledig in Romeinse stijl. [De hond ligt onder de as](#de-hond-ligt-onder-de-as) |
 | De titel van de startpagina was ‘Van Latijn naar code’. | Ik koos gewoon ‘Portfolio Kyan Collier’. |
 | Bij de opbouw van een projectpagina zweefden de zuilen. | Tom Sterckx merkte het op tijdens het testen. Ik liet ze op de vloer zetten. [Staan de zuilen op de grond?](#staan-de-zuilen-op-de-grond) |
 
@@ -417,7 +434,7 @@ Ik geef dan geen tips. Ik noteer waar die persoon eerst op klikt, wat die over m
 
 ## Welke hulpmiddelen gebruikte ik?
 
-- Claude (Opus 5.5) voor de schetsen, de logovoorstellen, de code en de tekstvoorstellen van version2, version3 en version4, de beeldscripts en het opruimen van de mappen.
+- Claude (Opus 5.5, en Opus 5.6 voor de opgraving) voor de schetsen, de logovoorstellen, de code en de tekstvoorstellen van version2, version3 en version4, de beeldscripts en het opruimen van de mappen.
 - OpenAI Codex (GPT-6) voor de voorstellen, de webpagina’s, de SVG-tekening, de tekstvoorstellen, de documentatie en het nakijken van de schermen. Mijn eigen portfolio en mijn Tismrover-verslag waren voorbeelden voor de inhoud en schrijfstijl. Voor de Romeinse versie hielp Codex ook om de site naast de opgave en de lessen te leggen, fouten na te bootsen en de bediening te verbeteren. Ook de twee getekende dragers, de beweging van de camera, de overgang tussen de poorten, de projectnavigatie en de aanpassingen aan de mozaïeken zijn met Codex uitgewerkt.
 - OpenAI Video Understanding voor de beelden uit mijn schermopname. OpenAI ImageGen voor het huis, de fictieve wandelkaart en het openingsbeeld van de Tismrover. De exacte modelversies van die twee hulpmiddelen werden niet getoond.
 - [Three.js](https://threejs.org/) voor de slaapkamer, de camera en de modellen. De [MIT-licentie](public/THREE-LICENSE.txt) zit bij de code. Codex hielp met de modellen en bediening. Voor het uitzicht buiten is ImageGen gebruikt.
