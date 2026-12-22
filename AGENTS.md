@@ -23,7 +23,38 @@ De oudere versies staan in de map `Portfolio-backup`, naast deze map. Pas daar n
 - Een knop begint met een werkwoord of zegt wat je krijgt, zoals ‘Open de poort’.
 - Een foutmelding zegt wat er misging en wat je kan doen.
 
-Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’ voor mijn bijdrage. Laat marketingtaal en em-dashes weg. Zet geen uitleg op de site over hoe de site gemaakt is, zoals “probeer maar” of “dit bouwde ik na”. Leg een Latijns woord meteen uit.
+Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’ voor mijn bijdrage. Laat marketingtaal weg. Zet geen uitleg op de site over hoe de site gemaakt is, zoals “probeer maar” of “dit bouwde ik na”. Leg een Latijns woord meteen uit.
+
+### Zinnen
+
+- Zet één gedachte in een zin. De meeste zinnen tellen 10 à 12 woorden, en boven de 20 splits je ze.
+- Wissel af. Na een langere zin mag een korte komen: “De Romeinen maakten beelden uit kleine blokjes kleur. Een scherm doet precies hetzelfde.”
+- Begin met wie iets doet of met wanneer het gebeurt: “Ik hielp de camera en de sensoren aan de praat te krijgen.” Schrijf actief, dus “ik maakte” en niet “er werd gemaakt”.
+- Zet een voorwaarde vooraan: “Als er geen beeld binnenkwam, zocht ik mee uit waar het misliep.”
+- Verbind zinnen met gewone woorden zoals ‘daarom’, ‘daarna’, ‘zo’ en ‘nu’. Schrijf niet ‘bovendien’, ‘tevens’, ‘echter’ of ‘kortom’.
+- Spreek de lezer aan met ‘je’. Schrijf ‘je kan’, niet ‘je kunt’ of ‘u kunt’.
+- Vermijd de vorm “niet alleen X, maar ook Y” en rijtjes van drie die er alleen staan omdat het mooi klinkt.
+
+### Leestekens
+
+- Gebruik nooit een em-dash (—), ook geen los streepje als pauze. Maak er twee zinnen van of gebruik een komma.
+- Zet een komma tussen twee werkwoorden die bij een ander deel van de zin horen: “De pagina die je zoekt, bestaat niet of niet meer.”
+- Zet een komma na een bijzin vooraan, en voor ‘maar’, ‘want’, ‘dus’ en ‘zodat’ als er een nieuwe zin volgt.
+- Zet geen komma voor ‘en’ als de zin kort is: “Ik ben Kyan en studeer aan Thomas More.” In een langere zin met een nieuw onderwerp mag het wel.
+- Rijg geen zinnen aan elkaar met komma's. Heb je er meer dan twee nodig, dan zijn het waarschijnlijk twee zinnen. Een opsomming mag wel.
+- Gebruik geen puntkomma en geen uitroepteken. Een dubbelepunt staat voor een opsomming, een citaat of een voorbeeld, zelden midden in een gewone zin.
+- Haakjes zijn zeldzaam. Is iets belangrijk, dan krijgt het een eigen zin.
+- Aanhalingstekens zijn gekruld: ‘zo’ voor een woord of knop, “zo” voor een hele zin.
+
+### Opbouw en toon
+
+- Hou heden en verleden uit elkaar. Vertel eerst hoe het bij de Romeinen was en ga daarna naar nu. Spring niet heen en weer binnen één alinea.
+- Elke zin sluit aan op de vorige. Lees een tekst na een aanpassing opnieuw in zijn geheel, niet alleen de nieuwe zin.
+- Een Romeinse verwijzing zegt iets over mij of mijn werk. Vergelijk dus echt: de Romeinen hielden honden als gezelschap en om het huis te bewaken, en bij ons is dat ook zo.
+- Sluit een alinea niet af met een grapje of een losse mooie zin, zoals “Die van ons liggen vooral in de zon”.
+- Schrijf zoals ik het aan iemand zou vertellen, met gewone woorden en concrete voorbeelden. ‘Tof’ mag in mijn verslag.
+- Zeg eerlijk wat niet werkte en wat ik daarna veranderde. Maak het niet mooier dan het was.
+- Gebruik het woord ‘snuiven’ niet.
 
 ## Waar staat wat?
 

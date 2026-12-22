@@ -80,7 +80,7 @@ function Start() {
           <h2>Pas op voor de honden</h2>
           <p className="lead">De Romeinen hielden honden als gezelschap en om het huis te bewaken. In Pompeii lag er zelfs een mozaïek achter een voordeur om bezoekers te waarschuwen.</p>
           <p>In het jaar 79 verdween dat mozaïek onder de as van de Vesuvius. Pas in 1824 werd het huis weer opgegraven.</p>
-          <p>Bij ons thuis is er weinig veranderd: onze drie honden houden ons gezelschap en bewaken het huis. Ik ga graag met hen wandelen. Zo zit ik niet de hele dag achter de computer en snuif ik ook wat frisse lucht op.</p>
+          <p>Bij ons thuis is er weinig veranderd. Onze drie honden houden ons gezelschap en bewaken het huis. Ik ga graag met hen wandelen. Zo zit ik niet de hele dag achter de computer en kom ik ook eens buiten.</p>
           <div className="kleintjes">
             <img src="/beeld/hond-grijs.webp" width="900" height="991" alt="Een grijs-witte chihuahua ligt in het gras" loading="lazy" />
             <img src="/beeld/hond-licht.webp" width="900" height="1279" alt="Een kleine, lichte hond ligt met de ogen dicht op een terras" loading="lazy" />
