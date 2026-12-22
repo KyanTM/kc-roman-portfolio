@@ -10,7 +10,7 @@ Ik ben Kyan Collier en studeer Application Development & AI aan Thomas More in G
 
 Wie de site laadt, ziet eerst een poort waar mijn naam op staat. Met ‘Open de poort’ gaan de deuren open en vlieg je door een Romeinse zuilengang naar de startpagina. Wie meteen verder wil, kiest iets in het menu, dat altijd bereikbaar blijft. Het intro komt één keer per bezoek. Daarachter leer je me kennen en sta je in een straat met vier projecten. Wie tijdens een selectie maar een paar minuten heeft, kan in het menu rechtstreeks naar Projecten, Cv of Contact. Elk project heeft een eigen pagina zodat ik ook één voorbeeld kan doorsturen.
 
-Op de startpagina vertel ik eerst hoe ik van Latijn bij informatica terechtkwam. Daarna zie je de vier poorten. Wie een bepaalde techniek zoekt, vindt daaronder per techniek een voorbeeld en een link naar het project. De honden staan verderop omdat je ze niet hoeft te kennen om mijn werk te beoordelen. Hun mozaïek brengt me bij het atelier, waar je zelf een foto in steentjes kan omzetten.
+Op de startpagina vertel ik eerst hoe ik van Latijn bij informatica terechtkwam. Daarna zie je de vier poorten. Wie een bepaalde techniek zoekt, vindt daaronder per techniek een voorbeeld en een link naar het project. De honden staan verderop omdat je ze niet hoeft te kennen om mijn werk te beoordelen. Hun mozaïek ligt onder een laag as die je zelf kan wegvegen. Daarna kom ik bij het atelier, waar je zelf een foto in steentjes kan omzetten.
 
 | Pagina | Voor wie en waarom hier? | Kernboodschap |
 | --- | --- | --- |
@@ -31,7 +31,8 @@ De vier poorten staan altijd in dezelfde volgorde. Onder het menu staan de namen
 
 ## Welke Romeinse verwijzingen zitten erin?
 
-- **Cave canem** betekent “pas op voor de hond”. Het staat op een bekend mozaïek in Pompeii. Bij mij ligt er een van onze eigen honden.
+- **Cave canem** betekent “pas op voor de hond”. Het staat op een bekend mozaïek in Pompeii. Bij mij ligt er een van onze eigen honden. Het Romeinse mozaïek verdween in 79 onder de as van de Vesuvius en werd in 1824 opgegraven. Daarom ligt er bij mij ook as op, met puimsteen eronder. Zonder JavaScript of met minder beweging ligt het mozaïek meteen bloot.
+- **Nihil** betekent “niets”. Dat staat op het bordje zolang er nog niets vrij is, want de Romeinen hadden geen cijfer voor nul. Het bordje zelf is een tabula ansata, een plaat met een handvat aan elke kant.
 - **X met een streep** is in Romeinse cijfers 10 000, het aantal geocaches dat ik al gevonden heb.
 - **Fecit** betekent “heeft dit gemaakt”. Met dat woord ondertekenden Romeinse ambachtslui hun werk.
 - **De poort van Janus** zie je als de muur van bezoekers een storing heeft. Die poort in Rome ging dicht als er vrede was. Augustus schrijft in zijn Res Gestae (hoofdstuk 13) dat de senaat dat in zijn tijd drie keer besliste.

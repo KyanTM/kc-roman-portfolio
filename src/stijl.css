@@ -163,9 +163,32 @@ a:hover { text-decoration-color: currentColor; }
 .gebruikt a:hover { background: var(--panel); padding-left: var(--space-s); }
 
 /* Honden */
-.honden { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
+.honden { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; overflow: clip; }
 .kleintjes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m); width: min(100%, var(--size-image-m)); padding-top: var(--space-s); }
 .kleintjes img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: var(--size-border-thick) solid var(--color-plaster); }
+
+/* De opgraving: as over het mozaïek, een bezem van twijgen en een bordje met zwaluwstaarten (tabula ansata) */
+.opgraving { display: grid; gap: var(--space-l); justify-items: center; min-width: 0; }
+.put { position: relative; width: 100%; }
+.opgraving[data-staat='as'] .put { cursor: none; touch-action: pan-y; user-select: none; }
+.as { position: absolute; inset: calc(-1 * var(--size-ash-edge-y)) calc(-1 * var(--size-ash-edge)); pointer-events: none; }
+.as canvas { width: 100%; height: 100%; }
+.bezem { position: absolute; top: 0; left: 0; width: 23%; margin: -6.9% 0 0 -11.5%; transform-origin: 50% 15.8%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity var(--time-slow); }
+.opgraving[data-staat='as'] .bezem { opacity: 1; }
+.bezem .schaduw { fill: var(--room-shadow); opacity: 0.35; }
+.bezem .steel { fill: var(--color-brick); stroke: var(--color-umber); }
+.bezem .bundel { fill: var(--color-umber-soft); }
+.bezem .twijg { fill: none; stroke: var(--color-bronze); stroke-width: 3.4; stroke-linecap: round; }
+.bezem .twijg.licht { stroke: var(--color-bronze-light); stroke-width: 2.4; }
+.bezem .band { fill: var(--color-ochre); stroke: var(--color-umber); }
+.tafel { position: relative; width: min(100% - 2 * var(--size-ansa), var(--size-tablet)); padding: var(--space-xs); background: var(--travertine-veins), var(--travertine) var(--color-plaster-deep); color: var(--color-umber); text-align: center; filter: drop-shadow(0 var(--space-2xs) var(--space-xs) var(--color-umber-soft)); }
+.tafel::before, .tafel::after { content: ''; position: absolute; top: 0; bottom: 0; right: 100%; width: var(--size-ansa); background: var(--travertine); clip-path: polygon(0 12%, 100% 38%, 100% 62%, 0 88%); }
+.tafel::after { right: auto; left: 100%; transform: scaleX(-1); }
+.tafel div { display: grid; gap: var(--space-2xs); padding: var(--space-s) var(--space-xs); border: var(--size-line) solid var(--color-bronze); }
+.tafel strong { font: var(--weight-strong) var(--text-sub) / var(--leading-label) var(--font-carved); text-transform: uppercase; color: var(--color-red); text-shadow: var(--shadow-carved); }
+.tafel span { line-height: var(--leading-label); }
+.knop[aria-disabled='true'] { opacity: var(--opacity-disabled); cursor: default; }
+.voorlezen { position: absolute; width: var(--size-line); height: var(--size-line); overflow: hidden; clip-path: inset(50%); }
 
 /* Foto wordt mozaïek */
 .proef { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
