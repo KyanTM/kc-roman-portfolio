@@ -13,7 +13,7 @@ Dit is mijn ontwerpverslag. Je ziet hier met screenshots wat ik geprobeerd heb. 
 | 1. Voor wie is de site, en wat moet die bezoeker kunnen doen? | [Voor wie maak ik dit?](#voor-wie-maak-ik-dit) |
 | 2. Welke richtingen verkende ik, en waarom koos ik deze? | [De drie eerste richtingen](#welke-richtingen-probeer-ik-uit), [de slaapkamer](#waarom-koos-ik-de-slaapkamer), [version2](#wat-probeer-ik-in-version2), [version3](#wat-probeer-ik-in-version3) en [waarom het Romeins werd](#waarom-bouw-ik-in-version4-een-romeinse-straat) |
 | 3. Welke keuzes maakte ik zelf? | [Wat heb ik zelf bepaald?](#wat-heb-ik-zelf-bepaald), met een overzicht van [waar ik afweek van wat AI voorstelde](#waar-week-ik-af-van-wat-ai-voorstelde) |
-| 4. Wat liep er mis, en hoe loste ik het op? | [Wat liep er mis?](#wat-liep-er-mis), [Wat als er iets misgaat?](#wat-als-er-iets-misgaat) en [de test met andere mensen](#wat-wil-ik-nog-testen) |
+| 4. Wat liep er mis, en hoe loste ik het op? | [Wat liep er mis?](#wat-liep-er-mis), [Wat als er iets misgaat?](#wat-als-er-iets-misgaat) en [wat Tom opmerkte](#wat-zag-tom-tijdens-de-test) |
 | Welke tools en modellen gebruikte ik? | [Welke hulpmiddelen gebruikte ik?](#welke-hulpmiddelen-gebruikte-ik) |
 
 ## Voor wie maak ik dit?
@@ -218,7 +218,7 @@ De poort op de startpagina is die uit Artrium, met mijn naam op het fries. In de
 
 Elk project heeft zijn eigen gevel. In het [atelier](verslag/romeins-atelier.png) maak je van een eigen foto een mozaïek. Mijn nieuwe KC-logo is ook een tempel. Daar komen het brons en het donkerbruin vandaan. Eerst zat er nog blauw in het ontwerp, maar dat was met dit logo niet meer nodig.
 
-Tijdens het nakijken was de rode muur eerst veel te fel. Op [gsm](verslag/romeins-gsm.png) stond het menu over mijn naam op de tempel en in het atelier bleef het mozaïek na 14 steentjes steken. Dat is opgelost. In [de opname](verslag/romeins-opname.mp4) zie je de poorten bewegen. Deze versie is nog niet door iemand anders getest.
+Tijdens het nakijken was de rode muur eerst veel te fel. Op [gsm](verslag/romeins-gsm.png) stond het menu over mijn naam op de tempel en in het atelier bleef het mozaïek na 14 steentjes steken. Dat is opgelost. In [de opname](verslag/romeins-opname.mp4) zie je de poorten bewegen. Later heeft [Tom Sterckx](#wat-zag-tom-tijdens-de-test) de site getest.
 
 Deze versie vind ik echt al tof. Hier werk ik dus aan verder.
 
@@ -284,7 +284,7 @@ Een groot deel van de code en de beelden maakte ik samen met AI. Wat er uiteinde
 | Aan het einde van de zuilengang zag je de startpagina al door de boog. | Toen ik het zag, vond ik het vreemd. Nu valt het beeld als mozaïek uiteen. [Hoe kom je uit de zuilengang?](#hoe-kom-je-uit-de-zuilengang) |
 | Het einde van de gang was een vlak wit licht. | Er moest iets zijn om naartoe te vliegen: een atrium met mijn logo als mozaïek. [Hoe kom je uit de zuilengang?](#hoe-kom-je-uit-de-zuilengang) |
 | De titel van de startpagina was ‘Van Latijn naar code’. | Ik koos gewoon ‘Portfolio Kyan Collier’. |
-| Bij de opbouw van een projectpagina zweefden de zuilen. | Ik zag het en liet ze op de vloer zetten. [Staan de zuilen op de grond?](#staan-de-zuilen-op-de-grond) |
+| Bij de opbouw van een projectpagina zweefden de zuilen. | Tom Sterckx merkte het op tijdens het testen. Ik liet ze op de vloer zetten. [Staan de zuilen op de grond?](#staan-de-zuilen-op-de-grond) |
 
 ## Wat liep er mis?
 
@@ -376,7 +376,7 @@ Elke pagina wordt bij het bouwen als volledige HTML weggeschreven. Op de live si
 
 ### Staan de zuilen op de grond?
 
-Bij de opbouw van een projectpagina zweefden de zuilen boven de tegels. Ze stopten lager dan de muur en groeiden vanuit het midden van het scherm. Daardoor gleed hun voet over de vloer. Nu staan ze op de lijn tussen de muur en de vloer, en groeien ze van daaruit.
+Tom Sterckx testte mijn site en merkte op dat de zuilen niet tot aan de vloer kwamen. Dat klopte: bij de opbouw van een projectpagina zweefden ze boven de tegels. Ze stopten lager dan de muur en groeiden vanuit het midden van het scherm. Daardoor gleed hun voet over de vloer. Nu staan ze op de lijn tussen de muur en de vloer, en groeien ze van daaruit.
 
 | Voor | Na |
 | --- | --- |
@@ -399,11 +399,13 @@ De poort van Artrium bestaat uit 72 beelden. Bij de controle is één beeld tege
 
 Bij Feest op Tafel kon ik de tiramisu goedkoper maken door op de plus te klikken. Ik vulde 99,99 euro in en kreeg 99,90 euro. Nu kan je er alleen tien cent bij doen als dat nog binnen de grenzen van het veld past. In het atelier zat er ook zoiets. Je kon de afbeelding al opslaan terwijl de laatste steentjes nog moesten vallen. De knop verschijnt nu zodra het mozaïek af is.
 
-### Wat wil ik nog testen?
+### Wat zag Tom tijdens de test?
 
-Ik wil een of twee mensen deze opdracht geven. “Je zoekt een stagiair en je hebt mijn portfolio gekregen. Zoek uit wat ik zelf aan Artrium gemaakt heb en download mijn cv. Vertel ondertussen hardop wat je denkt.”
+Ik liet Tom Sterckx mijn site testen. Tom merkte op dat de zuilen bij de opbouw van een projectpagina niet tot aan de vloer kwamen. Dat heb ik daarna aangepast. De beelden voor en na staan bij [Staan de zuilen op de grond?](#staan-de-zuilen-op-de-grond). Tom vindt het goed dat deze naam hier staat.
 
-Ik geef geen tips. Ik noteer waar die persoon eerst op klikt, wat die over mijn bijdrage kan vertellen en waar die eventueel twijfelt bij het downloaden. Er is nog geen gebruikerstest met proefpersonen gebeurd.
+Bij een volgende test wil ik deze opdracht geven. “Je zoekt een stagiair en je hebt mijn portfolio gekregen. Zoek uit wat ik zelf aan Artrium gemaakt heb en download mijn cv. Vertel ondertussen hardop wat je denkt.”
+
+Ik geef dan geen tips. Ik noteer waar die persoon eerst op klikt, wat die over mijn bijdrage kan vertellen en waar die eventueel twijfelt bij het downloaden.
 
 ## Waar haalde ik inspiratie?
 

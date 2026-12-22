@@ -46,7 +46,7 @@ De foto blijft in je eigen browser en de steentjes worden op je toestel berekend
 - In [cv/taaltesten](cv/taaltesten/) staan mijn resultaten van twee online taaltesten. Voor Engels haalde ik 20 op 25 en raadt Cambridge aan om voor B2 First te oefenen. Voor Frans haalde ik 36 op 40 bij ESL, ongeveer B2. Ze staan nog niet op de site. Het zijn oefentesten en geen certificaten.
 - Mijn [Git-repo](https://github.com/KyanTM/kc-roman-portfolio) is privé. Voor ik indien, kijk ik na of mijn docent toegang heeft en of de laatste versie erin staat.
 - Ik kijk zelf na of de tekst over de drie honden klopt.
-- Er is nog geen gebruikerstest gebeurd. Ik wil vooral weten of iemand zonder uitleg bij Artrium geraakt en kan navertellen wat ik zelf deed.
+- Tom Sterckx heeft de site getest en merkte op dat de zuilen niet tot aan de vloer kwamen. Dat is aangepast. Bij een volgende test wil ik vooral weten of iemand zonder uitleg bij Artrium geraakt en kan navertellen wat ik zelf deed.
 
 ## Bronnen
 
