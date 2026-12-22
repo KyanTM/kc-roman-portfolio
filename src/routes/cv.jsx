@@ -15,7 +15,7 @@ const KENNIS = [
   ['Web', 'React, JavaScript, HTML, CSS en de TALL‑stack'],
   ['Backend', '.NET, Entity Framework Core en REST API’s'],
   ['Data', 'SQL en relationele databanken'],
-  ['Programmeren', 'Java en Python'],
+  ['Programmeren', 'C#, Java en Python'],
   ['Samenwerken', 'Git, Scrum, Figma en softwaremodellering'],
   ['Spreken', 'Nederlands, Engels en Frans'],
 ]
