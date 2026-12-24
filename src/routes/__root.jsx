@@ -1,14 +1,14 @@
-import { createRootRoute, HeadContent, Link, Outlet, Scripts, useRouterState } from '@tanstack/react-router'
+import { createRootRoute, HeadContent, Link, Outlet, Scripts } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 import css from '../stijl.css?url'
+import { zonderTaal } from '../adres'
+import { TAALNAMEN, tekst, usePad, useTekst } from '../taal'
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Kyan Collier | Achter elke poort een project' },
-      { name: 'description', content: 'Portfolio van Kyan Collier, student Application Development & AI aan Thomas More in Geel. Achter elke Romeinse poort zit een project.' },
       { name: 'theme-color', content: __THEMAKLEUR__ },
     ],
     links: [
@@ -22,8 +22,9 @@ export const Route = createRootRoute({
 })
 
 function Document({ children }) {
+  const t = useTekst()
   return (
-    <html lang="nl-BE" suppressHydrationWarning>
+    <html lang={t.lang} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -36,17 +37,20 @@ function Document({ children }) {
 }
 
 export function Verdwaald() {
+  const t = useTekst()
   return (
     <section className="vertrek verdwaald" data-vertrek="omber">
-      <h1>Deze poort is dichtgemetseld</h1>
-      <p className="lead">De pagina die je zoekt, bestaat niet of niet meer.</p>
-      <Link className="knop" to="/">Ga terug naar de ingang</Link>
+      <h1>{t.verdwaald.kop}</h1>
+      <p className="lead">{t.verdwaald.tekst}</p>
+      <Link className="knop" to={t.naar('/')}>{t.verdwaald.knop}</Link>
     </section>
   )
 }
 
 function Huis() {
-  const pad = useRouterState({ select: (s) => s.resolvedLocation?.pathname ?? s.location.pathname })
+  const t = useTekst()
+  // Wissel je van taal, dan blijf je op dezelfde pagina en op dezelfde plaats.
+  const pad = zonderTaal(usePad())
   const vorig = useRef(pad)
   // Na een stap naar een andere pagina staat de focus op de nieuwe titel
   useEffect(() => {
@@ -58,17 +62,19 @@ function Huis() {
   }, [pad])
   return (
     <>
-      <a className="overslaan" href="#inhoud">Naar de inhoud</a>
+      <a className="overslaan" href="#inhoud">{t.kop.overslaan}</a>
       <header className="kop">
-        <Link className="merk" to="/" aria-label="Kyan Collier, naar de startpagina">
+        <Link className="merk" to={t.naar('/')} aria-label={t.kop.start}>
           <svg viewBox="3 28 506 452" aria-hidden="true"><use href="/logo-donker.svg#laptop" /></svg>
           <span>Kyan Collier</span>
         </Link>
-        <nav aria-label="Hoofdnavigatie">
-          <Link to="/projecten">Projecten</Link>
-          <Link to="/atelier">Atelier</Link>
-          <Link to="/cv">Cv</Link>
-          <Link to="/contact">Contact</Link>
+        <nav aria-label={t.kop.menu}>
+          {['projecten', 'atelier', 'cv', 'contact'].map((p) => <Link key={p} to={t.naar(`/${p}`)}>{t.kop[p]}</Link>)}
+        </nav>
+        <nav className="talen" aria-label={t.kop.taal}>
+          {TAALNAMEN.map(({ code, naam, lang }) => (
+            <Link key={code} to={tekst(code).naar(pad)} resetScroll={false} activeOptions={{ exact: true }} hrefLang={code} lang={lang} aria-label={naam} title={naam}>{code.toUpperCase()}</Link>
+          ))}
         </nav>
       </header>
       <main id="inhoud" key={pad}>
@@ -78,7 +84,7 @@ function Huis() {
         <div className="strook zwart" />
         <div className="voetinhoud">
           <p className="fecit" lang="la">Kyan Collier fecit</p>
-          <p className="vertaling">Zo ondertekende een Romeinse mozaïeklegger zijn werk. Het betekent “Kyan Collier maakte dit”.</p>
+          <p className="vertaling">{t.voet}</p>
           <ul>
             <li><a href="mailto:contact@kyancollier.be">contact@kyancollier.be</a></li>
             <li><a href="https://github.com/KyanTM">GitHub</a></li>

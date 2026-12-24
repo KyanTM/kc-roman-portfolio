@@ -12,6 +12,8 @@ Wie de site laadt, ziet eerst een poort waar mijn naam op staat. Met ‘Open de 
 
 Op de startpagina vertel ik eerst hoe ik van Latijn bij informatica terechtkwam. Daarna zie je de vier poorten. Wie een bepaalde techniek zoekt, vindt daaronder per techniek een voorbeeld en een link naar het project. De honden staan verderop omdat je ze niet hoeft te kennen om mijn werk te beoordelen. Hun mozaïek ligt onder een laag as die je zelf kan wegvegen. Daarna kom ik bij het atelier, waar je zelf een foto in steentjes kan omzetten.
 
+Alles staat er in het Nederlands, het Engels en het Frans. Je kiest je taal bovenaan en blijft op dezelfde pagina. Het Nederlands blijft op de gewone adressen, de andere talen staan onder `/en/` en `/fr/`. De muur van bezoekers is voor alle talen dezelfde.
+
 | Pagina | Voor wie en waarom hier? | Kernboodschap |
 | --- | --- | --- |
 | Start | Iedereen komt hier binnen. Eerst staat de poort uit Artrium ervoor, daarna zie je mijn naam, mijn opleiding en mijn projecten. Het licht op de poort volgt het uur van de bezoeker: ochtend, middag of avond. | Ik ben Kyan. Achter deze poort zit wat ik maak. |
@@ -22,7 +24,7 @@ Op de startpagina vertel ik eerst hoe ik van Latijn bij informatica terechtkwam.
 | KVV Rauw | Toont dat ik ook kan analyseren. | Eén concrete wedstrijd maakt het datamodel duidelijk. |
 | Atelier | Voor wie even wil spelen. Je maakt van een eigen foto een mozaïek. | Een steentje is eigenlijk een pixel. |
 | Muur van bezoekers | Staat onder het atelier, want je hebt eerst een mozaïek nodig. Wie wil, hangt het naast het mijne. | Hier is nog plaats voor jou. |
-| Cv | Voor wie mijn opleiding wil bekijken. | Drie mijlpalen, mijn kennis en de pdf. |
+| Cv | Voor wie mijn opleiding wil bekijken. | Drie mijlpalen, mijn kennis en de pdf. Elke taal heeft haar eigen cv. |
 | Contact | Altijd bereikbaar via het menu. | Mail, GitHub en LinkedIn. |
 
 ## Hoe ga je van het ene project naar het andere?
@@ -44,6 +46,7 @@ De foto blijft in je eigen browser en de steentjes worden op je toestel berekend
 
 ## Nog aan te vullen
 
+- Ik lees de Engelse en Franse teksten zelf nog na.
 - In [cv/taaltesten](cv/taaltesten/) staan mijn resultaten van twee online taaltesten. Voor Engels haalde ik 20 op 25 en raadt Cambridge aan om voor B2 First te oefenen. Voor Frans haalde ik 36 op 40 bij ESL, ongeveer B2. Ze staan nog niet op de site. Het zijn oefentesten en geen certificaten.
 - Mijn [Git-repo](https://github.com/KyanTM/kc-roman-portfolio) is privé. Voor ik indien, kijk ik na of mijn docent toegang heeft en of de laatste versie erin staat.
 - Ik kijk zelf na of de tekst over de drie honden klopt.

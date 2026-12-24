@@ -51,6 +51,8 @@ a:hover { text-decoration-color: currentColor; }
 .merk svg { width: var(--size-logo); }
 .kop nav { display: flex; gap: var(--space-nav); }
 .kop nav a { display: flex; align-items: center; justify-content: center; min-width: var(--size-hit); min-height: var(--size-hit); padding: 0 var(--space-xs); font-weight: var(--weight-medium); background: linear-gradient(currentColor, currentColor) center 82% / 0 var(--size-line) no-repeat; transition: background-size var(--time-fast); }
+.talen { margin-left: auto; }
+.kop .talen a { padding: 0 var(--space-2xs); }
 .kop nav a:hover, .kop nav a.active { background-size: calc(100% - 2 * var(--space-xs)) var(--size-line); }
 
 /* Vertrekken */
@@ -368,6 +370,9 @@ dialog::backdrop { background: var(--veil-dialog); }
   .gevels { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 52rem) {
+  /* De talen staan naast mijn naam, het menu komt eronder */
+  .kop { column-gap: var(--space-xs); }
+  .kop nav:not(.talen) { order: 1; width: 100%; margin-inline: calc(-1 * var(--space-xs)); }
   .atrium, .honden, .proef, .projectkop, .twee, .slot, .contact, .atelier, .volgende, .stappen li, .stappen li:nth-child(even), .voetinhoud { grid-template-columns: minmax(0, 1fr); }
   .stappen li:nth-child(even) img { order: 0; }
   .volgende { padding: 0; }
@@ -391,9 +396,11 @@ dialog::backdrop { background: var(--veil-dialog); }
   .dicht { grid-template-columns: minmax(0, 1fr); }
   .dichtedeur { width: var(--size-door); }
   .portretten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m); }
-  .kop { justify-content: center; padding-block: var(--space-xs) 0; padding-inline: var(--space-xs); }
+  .kop { column-gap: 0; padding-block: var(--space-xs) 0; padding-inline: var(--space-xs); }
+  .kop nav:not(.talen) { justify-content: space-between; margin-inline: 0; }
+  .kop .talen { gap: 0; }
   .welkom p { font-size: var(--text-body); }
-  .merk { align-self: center; }
+  .merk { gap: var(--space-2xs); padding-left: var(--space-xs); }
   .gevels { grid-template-columns: 1fr; }
   .feiten, .model { grid-template-columns: 1fr; }
   .kennis div { grid-template-columns: 1fr; gap: 0; }

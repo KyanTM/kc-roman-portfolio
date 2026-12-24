@@ -21,16 +21,18 @@ export const naarTekst = (buffer) => {
 }
 export const vanTekst = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0)).buffer
 
-const dicht = () => Object.assign(new Error('De muur is niet bereikbaar.'), { dicht: true })
+const dicht = () => Object.assign(new Error('De muur is niet bereikbaar.'), { dicht: true, code: 'dicht' })
+// De pagina zoekt bij de code de melding in de juiste taal. De Nederlandse tekst is alleen een vangnet.
+const fout = (tekst, code) => Object.assign(new Error(tekst), { code })
 
 // Een gewone webhost zonder deze dienst antwoordt met een pagina. Dat telt ook als niet bereikbaar.
 export async function vraagMuur(pad = '', opties) {
   let r
   try { r = await fetch(`/api/muur${pad}`, opties) } catch { throw dicht() }
-  if (r.status === 429) throw new Error('Je hing net al enkele mozaïeken op. Wacht enkele minuten en probeer het opnieuw.')
+  if (r.status === 429) throw fout('Je hing net al enkele mozaïeken op. Wacht enkele minuten en probeer het opnieuw.', 'snel')
   if (!r.headers.get('content-type')?.includes('json')) throw dicht()
   const d = await r.json()
   if (r.status === 500) throw dicht()
-  if (!r.ok) throw new Error(d.fout)
+  if (!r.ok) throw fout(d.fout, d.code)
   return d
 }

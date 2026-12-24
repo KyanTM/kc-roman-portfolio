@@ -1,13 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
-import { hoeken, toeval, VELDEN } from '../mozaiek'
-import Muur from '../Muur'
-import Ophangen from '../Ophangen'
-import { milliseconden } from '../tijd'
-import { kanoniek } from '../adres'
+import { hoeken, toeval, VELDEN } from '../../mozaiek'
+import Muur from '../../Muur'
+import Ophangen from '../../Ophangen'
+import { milliseconden } from '../../tijd'
+import { hoofd } from '../../adres'
+import { tekst, useTekst } from '../../taal'
 
-export const Route = createFileRoute('/atelier')({
-  head: () => ({ meta: [{ title: 'Atelier | Kyan Collier' }, { name: 'description', content: 'Maak van je eigen foto een Romeins mozaïek, gewoon in je browser.' }], links: [kanoniek('/atelier')] }),
+export const Route = createFileRoute('/{-$taal}/atelier')({
+  head: ({ params }) => hoofd(params.taal, '/atelier', tekst(params.taal).atelier),
   component: Atelier,
 })
 
@@ -16,13 +17,14 @@ const GROF = 2 // het doek is dubbel zo scherp
 const MAX = 25 * 1024 * 1024
 
 function Atelier() {
+  const { atelier: t, lang } = useTekst()
   const doek = useRef(null)
   const kiezer = useRef(null)
   const werker = useRef(null)
   const bron = useRef(null)
   const loop = useRef(0)
   const [staat, zetStaat] = useState('leeg') // leeg, bezig, klaar, fout
-  const [fout, zetFout] = useState('')
+  const [fout, zetFout] = useState('') // de sleutel van een melding in t.fout
   const [steen, zetSteen] = useState(9)
   const [aantal, zetAantal] = useState(0)
   const [sleept, zetSleept] = useState(false)
@@ -30,17 +32,17 @@ function Atelier() {
   const [hangt, zetHangt] = useState(false)
   const [nieuw, zetNieuw] = useState(null)
 
-  const mis = (tekst) => { zetFout(tekst); zetStaat('fout') }
+  const mis = (soort) => { zetFout(soort); zetStaat('fout') }
 
   const leg = (grootte) => {
     const { data, width, height } = bron.current
     cancelAnimationFrame(loop.current)
     werker.current?.terminate()
     zetStaat('bezig')
-    const w = (werker.current = new Worker(new URL('../legger.worker.js', import.meta.url), { type: 'module' }))
-    w.onerror = () => mis('Het leggen is mislukt. Probeer een andere foto.')
+    const w = (werker.current = new Worker(new URL('../../legger.worker.js', import.meta.url), { type: 'module' }))
+    w.onerror = () => mis('leggen')
     w.onmessage = ({ data: d }) => {
-      if (d.fout) return mis('Het leggen is mislukt. Probeer een andere foto.')
+      if (d.fout) return mis('leggen')
       if (!d.mozaiek) return
       w.terminate()
       toon(d.mozaiek)
@@ -89,8 +91,8 @@ function Atelier() {
     if (!blob || hangt) return
     cancelAnimationFrame(loop.current)
     werker.current?.terminate()
-    if (blob.type && !blob.type.startsWith('image/')) return mis('Dit is geen foto. Kies een jpg, png of webp.')
-    if (blob.size > MAX) return mis('Deze foto is groter dan 25 MB. Kies een kleinere.')
+    if (blob.type && !blob.type.startsWith('image/')) return mis('soort')
+    if (blob.size > MAX) return mis('groot')
     zetStaat('bezig')
     try {
       const im = await createImageBitmap(blob, { imageOrientation: 'from-image' })
@@ -104,7 +106,7 @@ function Atelier() {
       zetEigen(vanBezoeker)
       leg(steen)
     } catch {
-      mis('Je browser kan deze foto niet openen. Probeer een jpg of png.')
+      mis('openen')
     }
   }
   const voorbeeld = async () => {
@@ -113,10 +115,10 @@ function Atelier() {
       const r = await fetch('/beeld/bos.webp')
       if (!r.ok) throw new Error()
       await open(await r.blob(), false)
-    } catch { mis('Het voorbeeld laadt niet. Kijk je verbinding na of kies een eigen foto.') }
+    } catch { mis('voorbeeld') }
   }
   const bewaar = () => doek.current.toBlob((b) => {
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: 'mijn-mozaiek.png' })
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: t.bestand })
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 2000)
   })
@@ -132,24 +134,24 @@ function Atelier() {
     <>
     <section className="vertrek atelier" data-vertrek="omber">
       <div className="tekst">
-        <h1>Leg je eigen mozaïek</h1>
-        <p className="lead">Kies een foto en kijk hoe ze in steentjes verandert.</p>
+        <h1>{t.kop}</h1>
+        <p className="lead">{t.lead}</p>
         <div className="knoppen">
-          <button className="knop" type="button" onClick={() => kiezer.current.click()} disabled={staat === 'bezig'}>Kies een foto</button>
-          <button className="knop stil" type="button" onClick={voorbeeld} disabled={staat === 'bezig'}>Gebruik mijn bosfoto</button>
+          <button className="knop" type="button" onClick={() => kiezer.current.click()} disabled={staat === 'bezig'}>{t.kies}</button>
+          <button className="knop stil" type="button" onClick={voorbeeld} disabled={staat === 'bezig'}>{t.voorbeeld}</button>
         </div>
         <input ref={kiezer} type="file" accept="image/*" hidden onChange={(e) => { open(e.target.files[0]); e.target.value = '' }} />
         <label className="maat">
-          <span>Grootte van de steentjes</span>
+          <span>{t.grootte}</span>
           <input type="range" min="6" max="20" value={steen} disabled={!bron.current || staat === 'bezig'} style={{ '--deel': `${((steen - 6) / 14) * 100}%` }} onChange={(e) => zetSteen(+e.target.value)} onPointerUp={() => bron.current && leg(steen)} onKeyUp={(e) => /^(Arrow|Home|End|Page)/.test(e.key) && bron.current && leg(steen)} />
         </label>
         {staat === 'klaar' && (
           <div className="knoppen">
-            {eigen && <button className="knop" type="button" onClick={() => zetHangt(true)}>Hang aan de muur</button>}
-            <button className="knop stil" type="button" onClick={bewaar}>Bewaar als afbeelding</button>
+            {eigen && <button className="knop" type="button" onClick={() => zetHangt(true)}>{t.hang}</button>}
+            <button className="knop stil" type="button" onClick={bewaar}>{t.bewaar}</button>
           </div>
         )}
-        <p className="klein">Je foto blijft in je browser. Hang je je mozaïek aan de muur, dan verstuur je alleen de steentjes en je naam.</p>
+        <p className="klein">{t.klein}</p>
       </div>
       <div
         className="werkbank" data-staat={staat} data-sleept={sleept || undefined}
@@ -157,10 +159,10 @@ function Atelier() {
         onDragLeave={() => zetSleept(false)}
         onDrop={(e) => { e.preventDefault(); zetSleept(false); open(e.dataTransfer.files[0]) }}
       >
-        <canvas ref={doek} hidden={staat !== 'klaar' && staat !== 'leggen'} role="img" aria-label="Je foto als mozaïek" />
-        {staat === 'leeg' && <div className="leeg"><img src="/mozaiek/logo.webp" width="900" height="900" alt="" /><p>Je kan een foto ook hierheen slepen.</p></div>}
-        {staat === 'fout' && <div className="leeg" role="alert"><p>{fout}</p><button className="knop" type="button" onClick={() => kiezer.current.click()}>Kies een andere foto</button></div>}
-        <p className="teller" role="status" aria-busy={staat === 'leggen'}>{staat === 'bezig' ? 'De steentjes worden gekapt…' : staat === 'klaar' || staat === 'leggen' ? `${aantal.toLocaleString('nl-BE')} steentjes gelegd` : ''}</p>
+        <canvas ref={doek} hidden={staat !== 'klaar' && staat !== 'leggen'} role="img" aria-label={t.canvas} />
+        {staat === 'leeg' && <div className="leeg"><img src="/mozaiek/logo.webp" width="900" height="900" alt="" /><p>{t.sleep}</p></div>}
+        {staat === 'fout' && <div className="leeg" role="alert"><p>{t.fout[fout]}</p><button className="knop" type="button" onClick={() => kiezer.current.click()}>{t.andere}</button></div>}
+        <p className="teller" role="status" aria-busy={staat === 'leggen'}>{staat === 'bezig' ? t.kappen : staat === 'klaar' || staat === 'leggen' ? t.gelegd(aantal.toLocaleString(lang)) : ''}</p>
       </div>
     </section>
     <Muur nieuw={nieuw} />

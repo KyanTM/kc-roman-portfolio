@@ -19,7 +19,17 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
 
-# Wat niet bestaat, krijgt mijn eigen foutpagina
+# Wat niet bestaat, krijgt mijn eigen foutpagina in de juiste taal
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404/index.html"
+  status = 404
+
+[[redirects]]
+  from = "/fr/*"
+  to = "/fr/404/index.html"
+  status = 404
+
 [[redirects]]
   from = "/*"
   to = "/404/index.html"

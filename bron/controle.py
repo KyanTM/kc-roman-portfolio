@@ -22,7 +22,7 @@ from playwright.sync_api import sync_playwright
 UIT = Path('bron/controle')
 UIT.mkdir(exist_ok=True)
 # Elk stuk heeft een eigen poort, zodat je er een paar naast elkaar kan draaien
-STUKKEN = ['schermen', 'gedrag', 'ochtend', 'middag', 'avond', 'cv', 'muur', 'opgraving', 'opgraving-gsm', 'bloot']
+STUKKEN = ['schermen', 'schermen-en', 'schermen-fr', 'talen', 'gedrag', 'ochtend', 'middag', 'avond', 'cv', 'muur', 'opgraving', 'opgraving-gsm', 'bloot']
 KEUZE = [s for s in STUKKEN if s in sys.argv] or STUKKEN
 POORT = 4199 + (STUKKEN.index(KEUZE[0]) if len(KEUZE) < len(STUKKEN) else 0)
 URL = f'http://127.0.0.1:{POORT}'
@@ -219,10 +219,11 @@ def sprong(br, m):
 
 def cv(br):
     pg = pagina(br, 1280, 900)
-    pg.goto(URL + '/cv')
-    with pg.expect_download() as d:
-        pg.click('a[download]')
-    check(d.value.suggested_filename.endswith('.pdf') and Path(d.value.path()).read_bytes() == Path('public/Kyan-Collier-CV-2026.pdf').read_bytes(), 'de gedownloade cv is niet dezelfde als het origineel')
+    for taal, bestand in (('', 'Kyan-Collier-CV-2026.pdf'), ('/en', 'Kyan-Collier-CV-2026-EN.pdf'), ('/fr', 'Kyan-Collier-CV-2026-FR.pdf')):
+        pg.goto(URL + taal + '/cv')
+        with pg.expect_download() as d:
+            pg.click('a[download]')
+        check(d.value.suggested_filename == bestand and Path(d.value.path()).read_bytes() == Path('public', bestand).read_bytes(), f'{taal}/cv: de gedownloade cv is niet dezelfde als het origineel')
     pg.context.close()
 
 
@@ -311,16 +312,106 @@ def bloot(br):
         pg.context.close()
 
 
-def schermen(br):
+def schermen(br, taal=''):
     for b, h in ((1440, 900), (1920, 1080), (1024, 640), (768, 1024), (390, 844), (320, 640)):
         pg = pagina(br, b, h, has_touch=b < 800)
-        for pad in PADEN:
+        for pad in (taal + p for p in PADEN):
             pg.goto(URL + pad)
             pg.wait_for_timeout(350)
             m = pg.evaluate(MEET)
             check(m['h1'] == 1 and not m['alt'], f'{b} {pad}: h1 of alt')
             check(not (m['breed'] or m['klein'] or m['uit'] or m['zwak']), f'{b} {pad}: {m}')
         pg.context.close()
+
+
+def schermen_en(br):
+    schermen(br, '/en')
+
+
+def schermen_fr(br):
+    schermen(br, '/fr')
+
+
+def talen(br):
+    """Elke pagina bestaat in drie talen, en je kan overal wisselen zonder je plaats te verliezen"""
+    woorden = {'': ('nl-BE', 'Projecten'), '/en': ('en-GB', 'Projects'), '/fr': ('fr-BE', 'Projets')}
+    pg = pagina(br, 1280, 800, java_script_enabled=False)
+    for pad in PADEN[:-1]:
+        titels, teksten = set(), []
+        for taal, (lang, woord) in woorden.items():
+            pg.goto(URL + taal + pad)
+            k = pg.evaluate("""() => ({ lang: document.documentElement.lang, titel: document.title, uitleg: document.querySelector('meta[name=description]')?.content,
+              vast: document.querySelector('link[rel=canonical]')?.href, versies: [...document.querySelectorAll('link[rel=alternate]')].map(l => l.hreflang + ' ' + new URL(l.href).pathname),
+              nu: document.querySelector('.talen [aria-current=page]')?.lang, links: [...document.querySelectorAll('a[href^="/"]:not(.talen a):not([download])')].map(a => a.getAttribute('href')) })""")
+            staart = pad.rstrip('/') + '/'
+            check(k['lang'] == lang == k['nu'], f'{taal}{pad}: verkeerde taal {k["lang"]}, {k["nu"]}')
+            check(k['vast'] == 'https://kyancollier.be' + taal + staart, f'{taal}{pad}: canonieke link {k["vast"]}')
+            check(k['versies'] == ['nl ' + staart, 'en /en' + staart, 'fr /fr' + staart, 'x-default ' + staart], f'{taal}{pad}: talen {k["versies"]}')
+            check(woord in pg.inner_text('.kop'), f'{taal}{pad}: het menu is niet vertaald')
+            vreemd = [h for h in k['links'] if (not h.startswith(taal + '/') if taal else h.startswith(('/en/', '/fr/')))]
+            check(not vreemd, f'{taal}{pad}: links naar een andere taal {vreemd}')
+            titels.add((k['titel'], k['uitleg']))
+            teksten.append({z.strip() for z in pg.inner_text('main').splitlines() if len(z.split()) > 5})
+        check(len(titels) == 3, f'{pad}: titel of beschrijving is niet vertaald')
+        check(not (teksten[0] & (teksten[1] | teksten[2]) or teksten[1] & teksten[2]), f'{pad}: niet vertaald: {teksten[0] & (teksten[1] | teksten[2]) or teksten[1] & teksten[2]}')
+    pg.context.close()
+
+    pg = pagina(br, 1280, 800)
+    pg.goto(URL + '/projecten/artrium')
+    pg.wait_for_timeout(600)
+    pg.evaluate('scrollTo(0, 500)')
+    pg.evaluate("document.querySelector('.talen [lang=en-GB]').click()")
+    pg.wait_for_url('**/en/projecten/artrium/')
+    pg.wait_for_timeout(500)
+    check(pg.evaluate("document.documentElement.lang === 'en-GB' && document.title === 'Artrium | Kyan Collier'") and 'From paper to museum' in pg.inner_text('main'), 'wisselen naar Engels vertaalt de pagina niet')
+    check(pg.evaluate('Math.abs(scrollY - 500) < 60'), 'je verliest je plaats als je van taal wisselt')
+    # Een poort openen blijft in dezelfde taal
+    pg.click('.volgende .knop')
+    pg.wait_for_url('**/en/projecten/tismrover/', timeout=6000)
+    pg.wait_for_selector('.doorgang', state='detached', timeout=8000)
+    pg.focus('.talen [lang=fr-BE]')
+    pg.keyboard.press('Enter')
+    pg.wait_for_url('**/fr/projecten/tismrover/')
+    pg.wait_for_timeout(300)
+    check(pg.evaluate("document.activeElement.matches('.talen [lang=fr-BE]')"), 'de focus verdwijnt als je van taal wisselt')
+    pg.go_back()
+    pg.wait_for_url('**/en/projecten/tismrover/')
+    # De prijs volgt de schrijfwijze van de taal
+    pg.goto(URL + '/en/projecten/feest-op-tafel')
+    pg.wait_for_timeout(400)
+    pg.click('[aria-label="10 cents more"]')
+    check('€5.30' in pg.inner_text('.dessert'), 'Engelse prijs')
+    # Je mozaïek blijft staan als je van taal wisselt, en een foutmelding wordt mee vertaald
+    pg.goto(URL + '/en/atelier')
+    pg.set_input_files('input[type=file]', 'package.json')
+    pg.wait_for_selector('text=This is not a photo')
+    pg.click('.talen [lang=fr-BE]')
+    pg.wait_for_selector('text=Ce n’est pas une photo')
+    pg.set_input_files('input[type=file]', 'public/beeld/hond-licht.webp')
+    pg.wait_for_selector('.werkbank[data-staat=klaar]', timeout=20000)
+    pg.click('.talen [lang=nl-BE]')
+    pg.wait_for_url(URL + '/atelier/')
+    check(pg.locator('.werkbank[data-staat=klaar]').count() == 1 and 'steentjes gelegd' in pg.inner_text('.teller'), 'je mozaïek verdwijnt als je van taal wisselt')
+    # Een onbekende pagina krijgt de foutpagina in de juiste taal
+    for pad, zin in (('/bestaat-niet', 'dichtgemetseld'), ('/en/nope', 'bricked up'), ('/fr/rien/ici', 'murée'), ('/nl', 'dichtgemetseld'), ('/en/projecten/nope', 'bricked up')):
+        a = pg.goto(URL + pad)
+        pg.wait_for_timeout(300)
+        check(a.status == 404 and zin in pg.inner_text('h1'), f'{pad}: {a.status} {pg.inner_text("h1")}')
+    fout[:] = [f for f in fout if '404' not in f or 'console' not in f]
+    pg.context.close()
+
+    # Tijdens het intro kan je ook wisselen, en daarna opent de poort gewoon
+    pg = pagina(br, 1280, 800, intro=True)
+    pg.goto(URL)
+    pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)
+    pg.click('.talen [lang=fr-BE]')
+    pg.wait_for_url(URL + '/fr/')
+    pg.wait_for_timeout(400)
+    check(pg.locator('.ingang').is_visible() and pg.evaluate("document.querySelector('#atrium').inert"), 'het intro verdwijnt als je van taal wisselt')
+    pg.click('text=Ouvrir la porte')
+    pg.wait_for_selector('.ingang', state='detached', timeout=20000)
+    check(pg.evaluate("!document.querySelector('#atrium').inert && document.activeElement.matches('main h1')"), 'na het intro in het Frans klopt de startpagina niet')
+    pg.context.close()
 
 
 def gedrag(br):

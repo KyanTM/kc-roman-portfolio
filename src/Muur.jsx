@@ -2,11 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Dicht from './Dicht'
 import { MUUR, ontpak, tekenMozaiek } from './mozaiek'
 import { beheer, mijne, stopBeheer, vanTekst, vraagMuur, zetMijne } from './muurdata'
+import { useTekst } from './taal'
 
 const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Haalt het mozaïek op zodra het portret in beeld komt en legt dan de steentjes
 function Portret({ id, naam }) {
+  const t = useTekst().muur
   const doek = useRef(null)
   const [mis, zetMis] = useState(false)
   useEffect(() => {
@@ -39,11 +41,12 @@ function Portret({ id, naam }) {
     kijk.observe(c)
     return () => { weg = true; kijk.disconnect(); cancelAnimationFrame(loop) }
   }, [id, mis])
-  if (mis) return <div className="mislukt"><button className="knop stil" type="button" onClick={() => zetMis(false)}>Laad opnieuw</button></div>
-  return <canvas ref={doek} width={MUUR.w * 1.5} height={MUUR.h * 1.5} role="img" aria-label={naam ? `Mozaïek van ${naam}` : 'Mozaïek van een bezoeker'} />
+  if (mis) return <div className="mislukt"><button className="knop stil" type="button" onClick={() => zetMis(false)}>{t.laadOpnieuw}</button></div>
+  return <canvas ref={doek} width={MUUR.w * 1.5} height={MUUR.h * 1.5} role="img" aria-label={naam ? t.van(naam) : t.vanBezoeker} />
 }
 
 export default function Muur({ nieuw }) {
+  const { muur: t, muurfout } = useTekst()
   const [staat, zetStaat] = useState('laden') // laden, klaar, fout
   const [bezoekers, zetBezoekers] = useState([])
   const [melding, zetMelding] = useState('')
@@ -80,43 +83,43 @@ export default function Muur({ nieuw }) {
   }, [nieuw, staat])
 
   const haalWeg = async ({ id, naam, sleutel }) => {
-    if (!sleutel && !confirm(`Haal je het mozaïek van ${naam || 'deze bezoeker'} voorgoed weg?`)) return
+    if (!sleutel && !confirm(t.zeker(naam || t.deze))) return
     try {
       await vraagMuur(`/${id}`, { method: 'DELETE', headers: { 'x-sleutel': sleutel ?? '', 'x-beheer': baas } })
       zetMijne(mijne().filter((e) => e.id !== id))
       zetBezoekers((l) => l.filter((e) => e.id !== id))
-      zetMelding('Het mozaïek is weggehaald.')
+      zetMelding(t.weggehaald)
       kop.current.focus()
-    } catch (e) { zetMelding(e.dicht ? 'Weghalen lukt nu niet, want de muur is niet bereikbaar. Probeer het zo meteen opnieuw.' : e.message) }
+    } catch (e) { zetMelding(e.dicht ? t.wegMislukt : muurfout[e.code] ?? e.message) }
   }
 
   return (
     <section className="vertrek muur" id="muur" data-vertrek="rood" aria-labelledby="muurkop">
       <div className="tekst">
-        <h2 id="muurkop" ref={kop} tabIndex={-1}>De muur van bezoekers</h2>
-        <p className="lead">Rijke Romeinen bewaarden portretten van hun familie in het atrium. Hier hangen mijn bezoekers.</p>
+        <h2 id="muurkop" ref={kop} tabIndex={-1}>{t.kop}</h2>
+        <p className="lead">{t.lead}</p>
       </div>
       <ul className="portretten" ref={lijst}>
         <li className="portret">
-          <img src="/mozaiek/kyan.webp" width="1200" height="1599" loading="lazy" alt="Mozaïek van Kyan met een chihuahua" />
+          <img src="/mozaiek/kyan.webp" width="1200" height="1599" loading="lazy" alt={t.kyan} />
           <p>Kyan</p>
         </li>
         {bezoekers.map((b) => (
           <li className="portret" key={b.id} data-id={b.id} tabIndex={-1}>
             <Portret id={b.id} naam={b.naam} />
-            <p>{b.naam || 'Een bezoeker'}</p>
-            {(b.sleutel || baas) && <button className="knop stil" type="button" onClick={() => haalWeg(b)}>Haal weg</button>}
+            <p>{b.naam || t.bezoeker}</p>
+            {(b.sleutel || baas) && <button className="knop stil" type="button" onClick={() => haalWeg(b)}>{t.haalWeg}</button>}
           </li>
         ))}
-        {staat === 'klaar' && <li className="portret vrij"><div><p>Hier is nog plaats voor jou.</p></div></li>}
+        {staat === 'klaar' && <li className="portret vrij"><div><p>{t.plaats}</p></div></li>}
       </ul>
       <div className="muurstatus" role="status">
-        {staat === 'laden' && <p>De portretten worden opgehangen…</p>}
-        {staat === 'fout' && <Dicht>De andere portretten zie je straks weer. Een mozaïek maken en bewaren lukt wel.</Dicht>}
+        {staat === 'laden' && <p>{t.laden}</p>}
+        {staat === 'fout' && <Dicht>{t.straks}</Dicht>}
         {melding && <p>{melding}</p>}
       </div>
-      {baas && <div className="knoppen"><button className="knop stil" type="button" onClick={() => { stopBeheer(); zetBaas('') }}>Stop met beheren</button></div>}
-      {staat === 'fout' && <div className="knoppen"><button className="knop stil" type="button" onClick={laad}>Probeer opnieuw</button></div>}
+      {baas && <div className="knoppen"><button className="knop stil" type="button" onClick={() => { stopBeheer(); zetBaas('') }}>{t.stop}</button></div>}
+      {staat === 'fout' && <div className="knoppen"><button className="knop stil" type="button" onClick={laad}>{t.opnieuw}</button></div>}
     </section>
   )
 }

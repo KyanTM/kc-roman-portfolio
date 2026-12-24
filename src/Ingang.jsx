@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { beeld, moment } from './uur'
 import { milliseconden } from './tijd'
 import { breek } from './scherven'
+import { useTekst } from './taal'
 
 // Kiest het vaste beeld van het juiste uur nog voor de pagina getoond wordt
 const kies = `(()=>{const m=(${moment})();if(m!=='middag')for(const e of document.currentScript.previousElementSibling.children){const k=e.srcset?'srcset':'src';e.setAttribute(k,e.getAttribute(k).replace('.webp','-'+m+'.webp'))}})()`
@@ -22,6 +23,7 @@ let open = 0
 
 // De ingang: mijn poort als intro over de startpagina, met de 3D-scène zodra die geladen is.
 export default function Ingang() {
+  const t = useTekst().ingang
   const doos = useRef(null)
   const doek = useRef(null)
   const scherven = useRef(null)
@@ -120,16 +122,16 @@ export default function Ingang() {
         <div className="toneel">
           <picture>
             <source media="(max-aspect-ratio: 95/100)" srcSet={beeld('ingang-gsm', uur)} suppressHydrationWarning />
-            <img className="stil" src={beeld('ingang', uur)} suppressHydrationWarning alt="Een witte tempelpoort met rode deuren tegen een rode, beschilderde muur. Op het fries staat Kyan Collier." fetchPriority="high" />
+            <img className="stil" src={beeld('ingang', uur)} suppressHydrationWarning alt={t.beeld} fetchPriority="high" />
           </picture>
           <script dangerouslySetInnerHTML={{ __html: kies }} />
           <canvas ref={doek} aria-hidden="true" />
           <canvas className="scherven" ref={scherven} aria-hidden="true" />
           <div className="welkom">
-            <h2 id="welkom">Ik ben Kyan. Achter deze poort zit wat ik maak.</h2>
-            <p>Deze tempel modelleerde ik voor Artrium, mijn favoriete project.</p>
+            <h2 id="welkom">{t.kop}</h2>
+            <p>{t.tekst}</p>
             <div className="knoppen">
-              <button className="knop" type="button" onClick={binnen} disabled={staat === 'binnen'}>Open de poort</button>
+              <button className="knop" type="button" onClick={binnen} disabled={staat === 'binnen'}>{t.knop}</button>
             </div>
           </div>
         </div>

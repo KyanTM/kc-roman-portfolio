@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Mozaiek from './Tableau'
 import { maakOpgraving, romeins } from './vesuvius'
+import { useTekst } from './taal'
 
 // Het hondenmozaïek ligt onder de as van de Vesuvius. In de HTML ligt het gewoon bloot:
 // zonder JavaScript, zonder WebGL of met minder beweging komt er geen as.
@@ -21,6 +22,7 @@ function Bezem({ ref }) {
 }
 
 export default function Opgraving() {
+  const t = useTekst().opgraving
   const put = useRef(null), doek = useRef(null), bezem = useRef(null), spel = useRef(null)
   // bloot: gewoon het mozaïek. as: je kan vegen. vrij: opgegraven, er kan opnieuw as op.
   const [staat, zetStaat] = useState('bloot')
@@ -72,18 +74,18 @@ export default function Opgraving() {
   return (
     <figure className="opgraving" data-staat={staat}>
       <div className="put" ref={put}>
-        <Mozaiek naam="hond" breed={BREED} hoog={HOOG} gelegd alt="Mozaïek van een zwarte hond met rechtopstaande oren. Eronder staat Cave canem, pas op voor de hond." />
+        <Mozaiek naam="hond" breed={BREED} hoog={HOOG} gelegd alt={t.alt} />
         <div className="as" ref={doek} />
         <Bezem ref={bezem} />
       </div>
       <figcaption className="tafel">
         <div aria-hidden={telt || undefined}>
           <strong>{!telt ? 'Cave canem' : deel ? romeins(deel) : 'Nihil'}</strong>
-          <span>{!telt ? 'Pas op voor de hond' : deel ? `${deel} procent is vrij` : 'Er is nog niets vrij'}</span>
+          <span>{!telt ? t.vertaling : deel ? t.deel(deel) : t.niets}</span>
         </div>
       </figcaption>
-      {staat !== 'bloot' && <button type="button" className="knop stil" aria-disabled={bezig || undefined} onClick={() => !bezig && klik()}>{telt ? 'Veeg alle as weg' : 'Strooi er opnieuw as over'}</button>}
-      <p className="voorlezen" role="status">{staat === 'vrij' ? 'De as is weg. Het mozaïek van de hond ligt vrij.' : ''}</p>
+      {staat !== 'bloot' && <button type="button" className="knop stil" aria-disabled={bezig || undefined} onClick={() => !bezig && klik()}>{telt ? t.veeg : t.strooi}</button>}
+      <p className="voorlezen" role="status">{staat === 'vrij' ? t.vrij : ''}</p>
     </figure>
   )
 }

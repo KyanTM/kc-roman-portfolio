@@ -59,7 +59,7 @@ Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’
 ## Waar staat wat?
 
 - [tokens.css](src/tokens.css) bevat alle kleuren, lettertypes, lettergroottes, afstanden en tijden. `data-vertrek` op een sectie kiest een kleurenset. [stijl.css](src/stijl.css) bevat de vormgeving en gebruikt alleen tokens. Verhoudingen zoals `1fr` of `50%` mogen er wel staan. Een schermbreedte in `@media` ook, want daar werkt een variabele niet.
-- [routes](src/routes/) bevat de pagina's. De feiten van de projecten staan in [projecten.js](src/projecten.js). [adres.js](src/adres.js) geeft elke pagina een canonieke link met een schuine streep op het einde. Na `npm run build` schrijft [sitemap.mjs](scripts/sitemap.mjs) de sitemap, en [robots.txt](public/robots.txt) wijst ernaar. Een nieuwe pagina komt ook in die sitemap.
+- [routes](src/routes/) bevat de pagina's. Ze zitten in de map `{-$taal}`, zodat elke pagina in drie talen bestaat. Alle teksten staan in [src/taal](src/taal/), met een bestand per taal: `nl.js`, `en.js` en `fr.js`. Een component haalt ze op met `useTekst()`. [projecten.js](src/projecten.js) bevat wat voor elke taal gelijk is, zoals de gevel en het mozaïek. [adres.js](src/adres.js) geeft elke pagina een canonieke link met een schuine streep op het einde. Na `npm run build` schrijft [sitemap.mjs](scripts/sitemap.mjs) de sitemap, en [robots.txt](public/robots.txt) wijst ernaar. Een nieuwe pagina komt ook in die sitemap.
 - [tempel.js](src/tempel.js) is de 3D-ingang en leest haar kleuren uit de tokens, [Ingang.jsx](src/Ingang.jsx) zet die op de pagina. Zonder WebGL blijft een vast beeld staan. [uur.js](src/uur.js) kiest met de klok van de bezoeker ochtend, middag of avond. Elk moment heeft eigen lichttokens en een eigen vast beeld. Na ‘Open de poort’ vlieg je door een zuilengang. [scherven.js](src/scherven.js) laat het laatste beeld daarvan als mozaïek uiteenvallen, met de startpagina erachter.
 - [Gevel.jsx](src/Gevel.jsx) is een poort die opengaat. [doorgang.js](src/doorgang.js) berekent de stap tot in de kamer op basis van de deuropening. [bouwers.js](src/bouwers.js) laat twee dragers het mozaïek naar zijn plaats op de pagina brengen. De pijlen bovenaan wisselen meteen van project. [Stukken.jsx](src/Stukken.jsx) bevat wat je op een projectpagina kan bedienen.
 - [mozaiek.js](src/mozaiek.js) legt de steentjes, zowel voor de vaste mozaïeken als in het atelier. De kleuren van de steentjes staan daar ook, omdat die code ook zonder browser draait. [Tableau.jsx](src/Tableau.jsx) toont ze.
@@ -73,12 +73,20 @@ Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’
 - Een mozaïek hangt er meteen, zonder goedkeuring. `npm run muur` toont mijn geheime beheerlinks, voor online en voor mijn computer. Verandert `muur/sleutel.txt`, pas dan ook de afdruk in [netlify/muur.mjs](netlify/muur.mjs) aan. Daarmee krijgt elk mozaïek een knop ‘Haal weg’. Zet die link nooit in Git of in een verslag.
 - Hang er nooit verzonnen bezoekers op, ook niet als voorbeeld.
 
+## Drie talen
+
+- Nederlands staat op `/`, Engels op `/en/` en Frans op `/fr/`. De Nederlandse woorden in het adres blijven in elke taal gelijk, zoals `/en/projecten/`.
+- Zet geen tekst rechtstreeks in een component. Een nieuwe of aangepaste tekst komt in de drie taalbestanden. [talen.mjs](scripts/talen.mjs) stopt de build als er een vertaling ontbreekt.
+- Een link maak je met `t.naar('/cv')`, zodat de bezoeker in zijn taal blijft.
+- Het Nederlands is de bron. Het Frans spreekt de lezer aan met ‘vous’ en krijgt een vaste spatie voor een dubbelepunt, een vraagteken en binnen « ».
+- De site kiest nooit zelf een taal en gebruikt geen vlaggen. Elke taal heeft een eigen cv als pdf in `public`. Verandert er iets aan mijn cv, pas dan de drie versies in Canva aan.
+
 ## Iets nieuws toevoegen
 
-- Een nieuw project komt in [projecten.js](src/projecten.js), met een gevel, deuren, een mozaïek en een `data-vertrek`. Het verhaal staat in [projecten.$id.jsx](src/routes/projecten.$id.jsx).
+- Een nieuw project komt in [projecten.js](src/projecten.js), met een gevel, deuren, een mozaïek en een `data-vertrek`. De feiten en het verhaal komen in de drie taalbestanden. [projecten.$id.jsx](src/routes/%7B-$taal%7D/projecten.$id.jsx) zet ze op de pagina.
 - Een nieuwe foto voor een mozaïek komt in [bron/fotos](bron/fotos/). Voeg ze toe in [uitknippen.py](bron/uitknippen.py) en in [mozaieken.mjs](scripts/mozaieken.mjs).
 - Gebruik voor een kleur, letter, afstand of tijd altijd een token. Bestaat die nog niet, maak ze dan eerst in [tokens.css](src/tokens.css) met een naam die zegt waarvoor ze dient.
-- Gebruik de bestaande knop (`.knop` en `.knop.stil`). Elk onderdeel heeft een zichtbare focus. Laadt er iets of kan er iets mislukken, voorzie dan ook een lege, laad- en foutstatus zoals in [het atelier](src/routes/atelier.jsx).
+- Gebruik de bestaande knop (`.knop` en `.knop.stil`). Elk onderdeel heeft een zichtbare focus. Laadt er iets of kan er iets mislukken, voorzie dan ook een lege, laad- en foutstatus zoals in [het atelier](src/routes/%7B-$taal%7D/atelier.jsx).
 - Verandert er iets aan de structuur, pas dan content.md aan. Zet belangrijke keuzes met een voor en na in voortgang.md, met de screenshots in [verslag](verslag/).
 
 ## Zoekmachines en crawlers
@@ -100,7 +108,7 @@ Commits staan alleen op mijn naam, zonder vermelding van een AI. De gebruikte AI
 
 - `npm run dev` start de site op poort 5284. `npm run build` schrijft elke pagina als HTML in `dist/client`. De site staat op https://kyancollier.be, bij Netlify. `npm run online` bouwt de site en zet ze daar live. Doe dat alleen als ik het vraag. Een push naar GitHub zet niets online.
 - `npm run mozaieken` legt de vaste mozaïeken opnieuw.
-- Draai `npm run build` en daarna `npm test` na elke aanpassing. De controle bekijkt alle pagina's op zes schermmaten, van 320 tot 1920 px. Ze zoekt eerst naar losse waarden in stijl.css. Daarna let ze op contrast, klikzones en tekst die buiten beeld valt. Tot slot opent ze een poort met het toetsenbord, probeert ze het atelier en test ze de site zonder JavaScript en met minder beweging.
-- Met `python bron/controle.py gedrag muur` draai je alleen die stukken. Ze staan in `STUKKEN` in [controle.py](bron/controle.py). Losse stukken kunnen naast elkaar draaien.
+- Draai `npm run build` en daarna `npm test` na elke aanpassing. De controle bekijkt alle pagina's in drie talen op zes schermmaten, van 320 tot 1920 px. Ze zoekt eerst naar losse waarden in stijl.css. Daarna let ze op contrast, klikzones en tekst die buiten beeld valt. Tot slot opent ze een poort met het toetsenbord, probeert ze het atelier en test ze de site zonder JavaScript en met minder beweging.
+- Met `python bron/controle.py gedrag muur` draai je alleen die stukken. Ze staan in `STUKKEN` in [controle.py](bron/controle.py). Losse stukken kunnen naast elkaar draaien, maar niet meer dan een viertal tegelijk.
 - Pas je de ingang aan, draai dan ook `python bron/controle.py ingang`. Dat maakt de vaste beelden opnieuw.
 - Bekijk de pagina's daarna zelf.

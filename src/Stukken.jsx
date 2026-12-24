@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { milliseconden } from './tijd'
+import { useTekst } from './taal'
 
 const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -7,6 +8,7 @@ const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const AANTAL = 72
 const DICHT = 38 // hier staat de poort recht en zijn de deuren nog toe
 export function Ticketpoort() {
+  const t = useTekst().ticketpoort
   const doos = useRef(null)
   const doek = useRef(null)
   const beelden = useRef([])
@@ -62,29 +64,30 @@ export function Ticketpoort() {
   return (
     <figure className="ticketpoort" ref={doos}>
       <div className="podium">
-        <img src={`/beeld/poort/${DICHT}.webp`} width="760" height="570" alt="De tempelpoort staat op het ticket" loading="lazy" hidden={klaar} />
-        <canvas ref={doek} width="1440" height="570" hidden={!klaar} role="img" aria-label="De tempelpoort rijst op uit het ticket" />
+        <img src={`/beeld/poort/${DICHT}.webp`} width="760" height="570" alt={t.alt} loading="lazy" hidden={klaar} />
+        <canvas ref={doek} width="1440" height="570" hidden={!klaar} role="img" aria-label={t.canvas} />
       </div>
       {fout ? <div className="tekst">
-        <p role="alert">De beelden van de poort konden niet laden.</p>
-        <button type="button" className="knop" onClick={() => { zetFout(false); zetPoging(p => p + 1) }}>Probeer opnieuw</button>
+        <p role="alert">{t.fout}</p>
+        <button type="button" className="knop" onClick={() => { zetFout(false); zetPoging(p => p + 1) }}>{t.opnieuw}</button>
       </div> : <label>
-        <span>{!klaar ? 'De poort wordt geladen…' : stand < DICHT - 4 ? 'Schuif om de poort te laten oprijzen' : stand > AANTAL - 4 ? 'Je staat aan de ingang' : 'Schuif verder en de deuren gaan open'}</span>
+        <span>{!klaar ? t.laden : stand < DICHT - 4 ? t.oprijzen : stand > AANTAL - 4 ? t.ingang : t.deuren}</span>
         <input type="range" min="0" max={AANTAL - 1} value={stand} disabled={!klaar} style={{ '--deel': `${(stand / (AANTAL - 1)) * 100}%` }} onChange={(e) => { cancelAnimationFrame(loop.current); zetStand(+e.target.value) }} />
       </label>}
-      <figcaption>Richt je gsm op het ticket en de poort bouwt zichzelf op.</figcaption>
+      <figcaption>{t.uitleg}</figcaption>
     </figure>
   )
 }
 
 // Meerdere beelden in één kader, met een knop per beeld en een vergroting
 export function Kijker({ beelden }) {
+  const t = useTekst().kijker
   const [nu, zetNu] = useState(0)
   const groot = useRef(null)
   const b = beelden[nu]
   return (
     <figure className="kijker">
-      <button className="podium" type="button" onClick={() => groot.current.showModal()} aria-label={`Vergroot: ${b.naam}`}>
+      <button className="podium" type="button" onClick={() => groot.current.showModal()} aria-label={t.vergroot(b.naam)}>
         <img key={b.src} src={`/beeld/${b.src}.webp`} width={b.b} height={b.h} alt={b.alt} loading="lazy" />
       </button>
       <div className="keuze">
@@ -92,7 +95,7 @@ export function Kijker({ beelden }) {
       </div>
       <dialog ref={groot} aria-label={b.naam} onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
         <img src={`/beeld/${b.src}.webp`} alt={b.alt} loading="lazy" />
-        <button className="knop" type="button" onClick={() => groot.current.close()}>Sluiten</button>
+        <button className="knop" type="button" onClick={() => groot.current.close()}>{t.sluit}</button>
       </dialog>
     </figure>
   )
@@ -100,28 +103,28 @@ export function Kijker({ beelden }) {
 
 // Wat je in het beheer invult, verschijnt meteen in de winkel
 export function Prijs() {
-  const [tekst, zetTekst] = useState('5,20')
+  const { prijs: t, bedrag, geld } = useTekst()
+  const [tekst, zetTekst] = useState(() => bedrag(5.2))
   const n = Number(tekst.trim().replace(',', '.'))
   const goed = /^\d+(?:[,.]\d{0,2})?$/.test(tekst.trim()) && n <= 99.99
   const laatste = useRef(5.2)
   if (goed) laatste.current = n
-  const toon = (v) => v.toFixed(2).replace('.', ',')
-  const stap = (d) => zetTekst(toon(laatste.current + d))
+  const stap = (d) => zetTekst(bedrag(laatste.current + d))
   return (
     <div className="prijs">
       <form onSubmit={(e) => e.preventDefault()}>
-        <label htmlFor="tiramisu">Prijs in het beheer</label>
+        <label htmlFor="tiramisu">{t.label}</label>
         <span className="veld">
-          <button type="button" disabled={!goed || n < 0.1} onClick={() => stap(-0.1)} aria-label="10 cent minder">−</button>
+          <button type="button" disabled={!goed || n < 0.1} onClick={() => stap(-0.1)} aria-label={t.minder}>−</button>
           <input id="tiramisu" inputMode="decimal" autoComplete="off" value={tekst} onChange={(e) => zetTekst(e.target.value)} aria-invalid={!goed} aria-describedby="prijsfout" />
-          <button type="button" disabled={!goed || n > 99.89} onClick={() => stap(0.1)} aria-label="10 cent meer">+</button>
+          <button type="button" disabled={!goed || n > 99.89} onClick={() => stap(0.1)} aria-label={t.meer}>+</button>
         </span>
-        <p id="prijsfout" role="alert">{goed ? '' : 'Vul een prijs in tussen 0 en 99,99 euro, met maximaal twee cijfers na de komma.'}</p>
+        <p id="prijsfout" role="alert">{goed ? '' : t.fout}</p>
       </form>
       <div className="dessert">
-        <img src="/beeld/tiramisu.webp" width="376" height="286" alt="Een stuk tiramisu" loading="lazy" />
+        <img src="/beeld/tiramisu.webp" width="376" height="286" alt={t.alt} loading="lazy" />
         <strong>Tiramisu</strong>
-        <output htmlFor="tiramisu" key={laatste.current}>€ {toon(laatste.current)}</output>
+        <output htmlFor="tiramisu" key={laatste.current}>{geld(laatste.current)}</output>
       </div>
     </div>
   )
@@ -129,21 +132,22 @@ export function Prijs() {
 
 // Een afwezigheid hangt altijd aan een speler én een wedstrijd
 export function Datamodel() {
-  const [wie, zetWie] = useState('Speler 7')
-  const [wanneer, zetWanneer] = useState('27 november')
-  const keuze = (titel, opties, nu, zet) => (
+  const t = useTekst().model
+  const [wie, zetWie] = useState(0)
+  const [wanneer, zetWanneer] = useState(0)
+  const keuze = ([titel, ...opties], nu, zet) => (
     <fieldset>
       <legend>{titel}</legend>
-      {opties.map((o) => <button key={o} type="button" aria-pressed={o === nu} onClick={() => zet(o)}>{o}</button>)}
+      {opties.map((o, i) => <button key={i} type="button" aria-pressed={i === nu} onClick={() => zet(i)}>{o}</button>)}
     </fieldset>
   )
   return (
     <div className="model">
-      {keuze('Wie is er afwezig?', ['Speler 7', 'Speler 10'], wie, zetWie)}
-      {keuze('Voor welke wedstrijd?', ['27 november', '4 december'], wanneer, zetWanneer)}
+      {keuze(t.wie, wie, zetWie)}
+      {keuze(t.wanneer, wanneer, zetWanneer)}
       <div className="koppel" role="status">
-        <strong>Afwezigheid</strong>
-        <span>{wie} is er niet op {wanneer}</span>
+        <strong>{t.kop}</strong>
+        <span>{t.zin(t.wie[wie + 1], t.wanneer[wanneer + 1])}</span>
       </div>
     </div>
   )

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/sitemap.mjs",
+    "build": "node scripts/talen.mjs && vite build && node scripts/sitemap.mjs",
     "preview": "node --watch-path=scripts --watch-path=src/mozaiek.js --watch-preserve-output scripts/server.mjs",
     "muur": "node scripts/muur.mjs",
     "online": "npm run build && npx netlify-cli deploy --prod --no-build",

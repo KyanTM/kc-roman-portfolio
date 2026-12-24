@@ -291,6 +291,22 @@ In de kop stond het logo eerst op een licht vlak. Ik wilde dat je alleen de vorm
 
 Het logo stond er, maar het paste nog niet overal bij de rest. Op het schildje boven de poort stonden de letters KC nog naast elkaar, zoals in mijn oude logo. Nu is dat schildje een klein donker scherm met een K in een C. De lauwerkrans errond is gebleven. Ook in het mozaïek klopte er iets niet, want het toetsenbord leek op een paar grote vakken. Daarom kreeg de laptop daar drie rijen met duidelijke toetsen.
 
+### Waarom spreekt mijn site drie talen?
+
+Tot nu toe stond alles alleen in het Nederlands. Wie geen Nederlands leest, kon mijn projecten dus niet volgen. Daarom vroeg ik of je op de site ook Engels en Frans kan kiezen. De keuze staat nu bovenaan elke pagina, naast het menu.
+
+| Voor | Na |
+| --- | --- |
+| ![De pagina van Artrium met alleen een menu in het Nederlands](verslag/talen-voor.png) | ![Dezelfde pagina in het Engels, met rechtsboven NL, EN en FR](verslag/talen-na.png) |
+
+[Bekijk het Franse overzicht op gsm](verslag/talen-gsm.png)
+
+Er staan letters en geen vlaggen, want een vlag hoort bij een land en niet bij een taal. Als je van taal wisselt, blijf je op dezelfde pagina en op dezelfde plaats. Een mozaïek dat je in het atelier maakte, blijft ook staan. De site kiest nooit zelf een andere taal voor jou.
+
+Elke taal heeft eigen adressen. Nederlands staat waar het altijd stond, Engels onder `/en/` en Frans onder `/fr/`. Oude links blijven dus werken. Elke vertaalde pagina wordt ook als volledige HTML gebouwd, zodat zoekmachines ze kunnen lezen.
+
+Op gsm namen de talen eerst een derde rij in, en die viel over de poort. Nu staan ze naast mijn naam, met het menu eronder. De vertalingen zijn met hulp van AI gemaakt. Ook mijn cv bestaat nu in de drie talen, met dezelfde opmaak.
+
 ## Wat heb ik zelf bepaald?
 
 Ik wilde van nul beginnen. Mijn bestaande site tel ik dus ook niet mee als een van de drie ideeën. De vier projecten en mijn cv komen wel van die site. Ik heb gekozen voor de combinatie van mijn hobby’s en de rover in het huis. Bij de andere twee voorstellen heb ik de geocachekaart en de technische tekening gekozen om uit te proberen. De concrete vormgeving en code van deze schetsen zijn met AI gemaakt.
@@ -449,7 +465,7 @@ Ik geef dan geen tips. Ik noteer waar die persoon eerst op klikt, wat die over m
 
 ## Welke hulpmiddelen gebruikte ik?
 
-- Claude (Opus 5.5, en Opus 5.6 voor de opgraving en het logo met de laptop) voor de schetsen, de logovoorstellen, de code en de tekstvoorstellen van version2, version3 en version4, de beeldscripts en het opruimen van de mappen.
+- Claude (Opus 5.5, en Opus 5.6 voor de opgraving, het logo met de laptop en de drie talen) voor de schetsen, de logovoorstellen, de code en de tekstvoorstellen van version2, version3 en version4, de Engelse en Franse vertaling, de beeldscripts en het opruimen van de mappen.
 - OpenAI Codex (GPT-6) voor de voorstellen, de webpagina’s, de SVG-tekening, de tekstvoorstellen, de documentatie en het nakijken van de schermen. Mijn eigen portfolio en mijn Tismrover-verslag waren voorbeelden voor de inhoud en schrijfstijl. Voor de Romeinse versie hielp Codex ook om de site naast de opgave en de lessen te leggen, fouten na te bootsen en de bediening te verbeteren. Ook de twee getekende dragers, de beweging van de camera, de overgang tussen de poorten, de projectnavigatie en de aanpassingen aan de mozaïeken zijn met Codex uitgewerkt.
 - OpenAI Video Understanding voor de beelden uit mijn schermopname. OpenAI ImageGen voor het huis, de fictieve wandelkaart en het openingsbeeld van de Tismrover. De exacte modelversies van die twee hulpmiddelen werden niet getoond.
 - [Three.js](https://threejs.org/) voor de slaapkamer, de camera en de modellen. De [MIT-licentie](public/THREE-LICENSE.txt) zit bij de code. Codex hielp met de modellen en bediening. Voor het uitzicht buiten is ImageGen gebruikt.

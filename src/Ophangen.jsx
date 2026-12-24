@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Dicht from './Dicht'
 import { MUUR, pak, tekenMozaiek } from './mozaiek'
 import { mijne, naarTekst, vraagMuur, zetMijne } from './muurdata'
+import { useTekst } from './taal'
 
 // In het midden, waar meestal het gezicht staat, komen kleinere steentjes
 const fijn = () => Uint8Array.from({ length: MUUR.w * MUUR.h }, (_, i) => {
@@ -25,6 +26,7 @@ function snij(bron, { zoom, x, y }) {
 }
 
 export default function Ophangen({ bron, sluit, klaar }) {
+  const { ophangen: t, muurfout } = useTekst()
   const venster = useRef(null)
   const doek = useRef(null)
   const mozaiek = useRef(null)
@@ -45,7 +47,7 @@ export default function Ophangen({ bron, sluit, klaar }) {
     let werker
     zetStaat('leggen')
     const wacht = setTimeout(() => {
-      const mis = () => zetFout('Het leggen is mislukt. Sluit dit venster en kies een andere foto.')
+      const mis = () => zetFout(t.leggen)
       werker = new Worker(new URL('./legger.worker.js', import.meta.url), { type: 'module' })
       werker.onerror = mis
       werker.onmessage = ({ data: d }) => {
@@ -65,7 +67,7 @@ export default function Ophangen({ bron, sluit, klaar }) {
 
   const hang = async (e) => {
     e.preventDefault()
-    if (!akkoord) return zetFout('Vink eerst aan dat je mozaïek op de site mag.')
+    if (!akkoord) return zetFout(t.vinkEerst)
     zetFout('')
     zetDicht(false)
     zetStaat('versturen')
@@ -76,7 +78,7 @@ export default function Ophangen({ bron, sluit, klaar }) {
       klaar(id)
     } catch (e) {
       if (e.dicht) zetDicht(true)
-      else zetFout(e.message)
+      else zetFout(muurfout[e.code] ?? e.message)
       zetStaat('klaar')
     }
   }
@@ -89,26 +91,26 @@ export default function Ophangen({ bron, sluit, klaar }) {
 
   return (
     <dialog className="ophangen" ref={venster} aria-labelledby="ophangkop" onCancel={(e) => { e.preventDefault(); if (staat !== 'versturen') sluit() }}>
-      <canvas ref={doek} width={MUUR.w * 2} height={MUUR.h * 2} role="img" aria-label="Zo komt je mozaïek aan de muur" />
+      <canvas ref={doek} width={MUUR.w * 2} height={MUUR.h * 2} role="img" aria-label={t.voorbeeld} />
       <form onSubmit={hang} noValidate>
-        <h2 id="ophangkop">Hang je mozaïek op</h2>
-        {schuif('zoom', 'Dichterbij')}
-        {schuif('x', 'Van links naar rechts')}
-        {schuif('y', 'Van boven naar onder')}
+        <h2 id="ophangkop">{t.kop}</h2>
+        {schuif('zoom', t.dichterbij)}
+        {schuif('x', t.opzij)}
+        {schuif('y', t.omlaag)}
         <label>
-          <span>Voornaam of bijnaam (mag leeg blijven)</span>
+          <span>{t.naam}</span>
           <input className="invoer" type="text" maxLength="20" autoComplete="off" value={naam} onChange={(e) => zetNaam(e.target.value)} />
         </label>
         <label className="vink">
           <input type="checkbox" checked={akkoord} aria-describedby="ophangfout" aria-invalid={!!fout && !akkoord} onChange={(e) => { zetAkkoord(e.target.checked); zetFout('') }} />
-          <span>Ik sta zelf op deze foto en iedereen mag mijn mozaïek en naam op deze site zien.</span>
+          <span>{t.akkoord}</span>
         </label>
-        <p className="klein">Je mozaïek hangt meteen voor iedereen. In deze browser kan je het altijd weer weghalen. Ongepaste beelden haal ik zelf weg.</p>
+        <p className="klein">{t.klein}</p>
         <p className="foutregel" id="ophangfout" role="alert">{fout}</p>
-        <div role="alert">{dicht && <Dicht>Je mozaïek hangt nog niet op. Probeer het zo meteen opnieuw, of sluit dit venster en bewaar het als afbeelding.</Dicht>}</div>
+        <div role="alert">{dicht && <Dicht>{t.dicht}</Dicht>}</div>
         <div className="knoppen">
-          <button className="knop" type="submit" disabled={staat !== 'klaar'}>{staat === 'versturen' ? 'Wordt opgehangen…' : dicht ? 'Probeer opnieuw' : 'Hang op'}</button>
-          <button className="knop stil" type="button" onClick={sluit} disabled={staat === 'versturen'}>Sluit</button>
+          <button className="knop" type="submit" disabled={staat !== 'klaar'}>{staat === 'versturen' ? t.bezig : dicht ? t.opnieuw : t.hang}</button>
+          <button className="knop stil" type="button" onClick={sluit} disabled={staat === 'versturen'}>{t.sluit}</button>
         </div>
       </form>
     </dialog>

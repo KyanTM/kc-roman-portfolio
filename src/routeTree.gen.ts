@@ -9,180 +9,216 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as R404RouteImport } from './routes/404'
-import { Route as AtelierRouteImport } from './routes/atelier'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CvRouteImport } from './routes/cv'
-import { Route as ProjectenIndexRouteImport } from './routes/projecten.index'
-import { Route as ProjectenIdRouteImport } from './routes/projecten.$id'
+import { Route as Char123TaalChar125RouteRouteImport } from './routes/{-$taal}/route'
+import { Route as Char123TaalChar125IndexRouteImport } from './routes/{-$taal}/index'
+import { Route as Char123TaalChar125404RouteImport } from './routes/{-$taal}/404'
+import { Route as Char123TaalChar125AtelierRouteImport } from './routes/{-$taal}/atelier'
+import { Route as Char123TaalChar125ContactRouteImport } from './routes/{-$taal}/contact'
+import { Route as Char123TaalChar125CvRouteImport } from './routes/{-$taal}/cv'
+import { Route as Char123TaalChar125ProjectenIndexRouteImport } from './routes/{-$taal}/projecten.index'
+import { Route as Char123TaalChar125ProjectenIdRouteImport } from './routes/{-$taal}/projecten.$id'
 
-const IndexRoute = IndexRouteImport.update({
+const Char123TaalChar125RouteRoute = Char123TaalChar125RouteRouteImport.update({
+  id: '/{-$taal}',
+  path: '/{-$taal}',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char123TaalChar125IndexRoute = Char123TaalChar125IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => Char123TaalChar125RouteRoute,
 } as any)
-const R404Route = R404RouteImport.update({
+const Char123TaalChar125404Route = Char123TaalChar125404RouteImport.update({
   id: '/404',
   path: '/404',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => Char123TaalChar125RouteRoute,
 } as any)
-const AtelierRoute = AtelierRouteImport.update({
-  id: '/atelier',
-  path: '/atelier',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CvRoute = CvRouteImport.update({
+const Char123TaalChar125AtelierRoute =
+  Char123TaalChar125AtelierRouteImport.update({
+    id: '/atelier',
+    path: '/atelier',
+    getParentRoute: () => Char123TaalChar125RouteRoute,
+  } as any)
+const Char123TaalChar125ContactRoute =
+  Char123TaalChar125ContactRouteImport.update({
+    id: '/contact',
+    path: '/contact',
+    getParentRoute: () => Char123TaalChar125RouteRoute,
+  } as any)
+const Char123TaalChar125CvRoute = Char123TaalChar125CvRouteImport.update({
   id: '/cv',
   path: '/cv',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => Char123TaalChar125RouteRoute,
 } as any)
-const ProjectenIndexRoute = ProjectenIndexRouteImport.update({
-  id: '/projecten/',
-  path: '/projecten/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectenIdRoute = ProjectenIdRouteImport.update({
-  id: '/projecten/$id',
-  path: '/projecten/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const Char123TaalChar125ProjectenIndexRoute =
+  Char123TaalChar125ProjectenIndexRouteImport.update({
+    id: '/projecten/',
+    path: '/projecten/',
+    getParentRoute: () => Char123TaalChar125RouteRoute,
+  } as any)
+const Char123TaalChar125ProjectenIdRoute =
+  Char123TaalChar125ProjectenIdRouteImport.update({
+    id: '/projecten/$id',
+    path: '/projecten/$id',
+    getParentRoute: () => Char123TaalChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/404': typeof R404Route
-  '/atelier': typeof AtelierRoute
-  '/contact': typeof ContactRoute
-  '/cv': typeof CvRoute
-  '/projecten/$id': typeof ProjectenIdRoute
-  '/projecten/': typeof ProjectenIndexRoute
+  '/{-$taal}': typeof Char123TaalChar125RouteRouteWithChildren
+  '/{-$taal}/404': typeof Char123TaalChar125404Route
+  '/{-$taal}/atelier': typeof Char123TaalChar125AtelierRoute
+  '/{-$taal}/contact': typeof Char123TaalChar125ContactRoute
+  '/{-$taal}/cv': typeof Char123TaalChar125CvRoute
+  '/{-$taal}/': typeof Char123TaalChar125IndexRoute
+  '/{-$taal}/projecten/$id': typeof Char123TaalChar125ProjectenIdRoute
+  '/{-$taal}/projecten/': typeof Char123TaalChar125ProjectenIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/404': typeof R404Route
-  '/atelier': typeof AtelierRoute
-  '/contact': typeof ContactRoute
-  '/cv': typeof CvRoute
-  '/projecten/$id': typeof ProjectenIdRoute
-  '/projecten': typeof ProjectenIndexRoute
+  '/{-$taal}/404': typeof Char123TaalChar125404Route
+  '/{-$taal}/atelier': typeof Char123TaalChar125AtelierRoute
+  '/{-$taal}/contact': typeof Char123TaalChar125ContactRoute
+  '/{-$taal}/cv': typeof Char123TaalChar125CvRoute
+  '/{-$taal}': typeof Char123TaalChar125IndexRoute
+  '/{-$taal}/projecten/$id': typeof Char123TaalChar125ProjectenIdRoute
+  '/{-$taal}/projecten': typeof Char123TaalChar125ProjectenIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/404': typeof R404Route
-  '/atelier': typeof AtelierRoute
-  '/contact': typeof ContactRoute
-  '/cv': typeof CvRoute
-  '/projecten/$id': typeof ProjectenIdRoute
-  '/projecten/': typeof ProjectenIndexRoute
+  '/{-$taal}': typeof Char123TaalChar125RouteRouteWithChildren
+  '/{-$taal}/404': typeof Char123TaalChar125404Route
+  '/{-$taal}/atelier': typeof Char123TaalChar125AtelierRoute
+  '/{-$taal}/contact': typeof Char123TaalChar125ContactRoute
+  '/{-$taal}/cv': typeof Char123TaalChar125CvRoute
+  '/{-$taal}/': typeof Char123TaalChar125IndexRoute
+  '/{-$taal}/projecten/$id': typeof Char123TaalChar125ProjectenIdRoute
+  '/{-$taal}/projecten/': typeof Char123TaalChar125ProjectenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/404'
-    | '/atelier'
-    | '/contact'
-    | '/cv'
-    | '/projecten/$id'
-    | '/projecten/'
+    | '/{-$taal}'
+    | '/{-$taal}/404'
+    | '/{-$taal}/atelier'
+    | '/{-$taal}/contact'
+    | '/{-$taal}/cv'
+    | '/{-$taal}/'
+    | '/{-$taal}/projecten/$id'
+    | '/{-$taal}/projecten/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/404'
-    | '/atelier'
-    | '/contact'
-    | '/cv'
-    | '/projecten/$id'
-    | '/projecten'
+    | '/{-$taal}/404'
+    | '/{-$taal}/atelier'
+    | '/{-$taal}/contact'
+    | '/{-$taal}/cv'
+    | '/{-$taal}'
+    | '/{-$taal}/projecten/$id'
+    | '/{-$taal}/projecten'
   id:
     | '__root__'
-    | '/'
-    | '/404'
-    | '/atelier'
-    | '/contact'
-    | '/cv'
-    | '/projecten/$id'
-    | '/projecten/'
+    | '/{-$taal}'
+    | '/{-$taal}/404'
+    | '/{-$taal}/atelier'
+    | '/{-$taal}/contact'
+    | '/{-$taal}/cv'
+    | '/{-$taal}/'
+    | '/{-$taal}/projecten/$id'
+    | '/{-$taal}/projecten/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  R404Route: typeof R404Route
-  AtelierRoute: typeof AtelierRoute
-  ContactRoute: typeof ContactRoute
-  CvRoute: typeof CvRoute
-  ProjectenIdRoute: typeof ProjectenIdRoute
-  ProjectenIndexRoute: typeof ProjectenIndexRoute
+  Char123TaalChar125RouteRoute: typeof Char123TaalChar125RouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/{-$taal}': {
+      id: '/{-$taal}'
+      path: '/{-$taal}'
+      fullPath: '/{-$taal}'
+      preLoaderRoute: typeof Char123TaalChar125RouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$taal}/': {
+      id: '/{-$taal}/'
       path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$taal}/'
+      preLoaderRoute: typeof Char123TaalChar125IndexRouteImport
+      parentRoute: typeof Char123TaalChar125RouteRoute
     }
-    '/404': {
-      id: '/404'
+    '/{-$taal}/404': {
+      id: '/{-$taal}/404'
       path: '/404'
-      fullPath: '/404'
-      preLoaderRoute: typeof R404RouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$taal}/404'
+      preLoaderRoute: typeof Char123TaalChar125404RouteImport
+      parentRoute: typeof Char123TaalChar125RouteRoute
     }
-    '/atelier': {
-      id: '/atelier'
+    '/{-$taal}/atelier': {
+      id: '/{-$taal}/atelier'
       path: '/atelier'
-      fullPath: '/atelier'
-      preLoaderRoute: typeof AtelierRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$taal}/atelier'
+      preLoaderRoute: typeof Char123TaalChar125AtelierRouteImport
+      parentRoute: typeof Char123TaalChar125RouteRoute
     }
-    '/contact': {
-      id: '/contact'
+    '/{-$taal}/contact': {
+      id: '/{-$taal}/contact'
       path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$taal}/contact'
+      preLoaderRoute: typeof Char123TaalChar125ContactRouteImport
+      parentRoute: typeof Char123TaalChar125RouteRoute
     }
-    '/cv': {
-      id: '/cv'
+    '/{-$taal}/cv': {
+      id: '/{-$taal}/cv'
       path: '/cv'
-      fullPath: '/cv'
-      preLoaderRoute: typeof CvRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$taal}/cv'
+      preLoaderRoute: typeof Char123TaalChar125CvRouteImport
+      parentRoute: typeof Char123TaalChar125RouteRoute
     }
-    '/projecten/': {
-      id: '/projecten/'
+    '/{-$taal}/projecten/': {
+      id: '/{-$taal}/projecten/'
       path: '/projecten'
-      fullPath: '/projecten/'
-      preLoaderRoute: typeof ProjectenIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$taal}/projecten/'
+      preLoaderRoute: typeof Char123TaalChar125ProjectenIndexRouteImport
+      parentRoute: typeof Char123TaalChar125RouteRoute
     }
-    '/projecten/$id': {
-      id: '/projecten/$id'
+    '/{-$taal}/projecten/$id': {
+      id: '/{-$taal}/projecten/$id'
       path: '/projecten/$id'
-      fullPath: '/projecten/$id'
-      preLoaderRoute: typeof ProjectenIdRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$taal}/projecten/$id'
+      preLoaderRoute: typeof Char123TaalChar125ProjectenIdRouteImport
+      parentRoute: typeof Char123TaalChar125RouteRoute
     }
   }
 }
 
+interface Char123TaalChar125RouteRouteChildren {
+  Char123TaalChar125404Route: typeof Char123TaalChar125404Route
+  Char123TaalChar125AtelierRoute: typeof Char123TaalChar125AtelierRoute
+  Char123TaalChar125ContactRoute: typeof Char123TaalChar125ContactRoute
+  Char123TaalChar125CvRoute: typeof Char123TaalChar125CvRoute
+  Char123TaalChar125IndexRoute: typeof Char123TaalChar125IndexRoute
+  Char123TaalChar125ProjectenIdRoute: typeof Char123TaalChar125ProjectenIdRoute
+  Char123TaalChar125ProjectenIndexRoute: typeof Char123TaalChar125ProjectenIndexRoute
+}
+
+const Char123TaalChar125RouteRouteChildren: Char123TaalChar125RouteRouteChildren =
+  {
+    Char123TaalChar125404Route: Char123TaalChar125404Route,
+    Char123TaalChar125AtelierRoute: Char123TaalChar125AtelierRoute,
+    Char123TaalChar125ContactRoute: Char123TaalChar125ContactRoute,
+    Char123TaalChar125CvRoute: Char123TaalChar125CvRoute,
+    Char123TaalChar125IndexRoute: Char123TaalChar125IndexRoute,
+    Char123TaalChar125ProjectenIdRoute: Char123TaalChar125ProjectenIdRoute,
+    Char123TaalChar125ProjectenIndexRoute:
+      Char123TaalChar125ProjectenIndexRoute,
+  }
+
+const Char123TaalChar125RouteRouteWithChildren =
+  Char123TaalChar125RouteRoute._addFileChildren(
+    Char123TaalChar125RouteRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  R404Route: R404Route,
-  AtelierRoute: AtelierRoute,
-  ContactRoute: ContactRoute,
-  CvRoute: CvRoute,
-  ProjectenIdRoute: ProjectenIdRoute,
-  ProjectenIndexRoute: ProjectenIndexRoute,
+  Char123TaalChar125RouteRoute: Char123TaalChar125RouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

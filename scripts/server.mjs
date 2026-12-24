@@ -4,6 +4,7 @@ import { createReadStream, existsSync, statSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { muurApi } from './muur.mjs'
+import { inTaal, taalVan } from '../src/adres.js'
 
 const MAP = resolve(fileURLToPath(new URL('../dist/client', import.meta.url)))
 const POORT = Number(process.argv[2] || 4174)
@@ -16,7 +17,7 @@ createServer(async (vraag, antwoord) => {
   let doel = resolve(join(MAP, pad)), status = 200
   if (doel !== MAP && !doel.startsWith(MAP + sep)) doel = MAP
   if (existsSync(doel) && statSync(doel).isDirectory()) doel = join(doel, 'index.html')
-  if (!existsSync(doel)) { doel = join(MAP, '404', 'index.html'); status = 404 }
+  if (!existsSync(doel)) { doel = join(MAP, inTaal(taalVan(pad), '/404'), 'index.html'); status = 404 }
   antwoord.writeHead(status, { 'content-type': SOORT[extname(doel)] ?? 'application/octet-stream', 'cache-control': pad.startsWith('/assets/') ? 'max-age=31536000, immutable' : 'no-cache' })
   createReadStream(doel).pipe(antwoord)
 }).listen(POORT, '127.0.0.1', () => console.log(`De poort staat open op http://127.0.0.1:${POORT}`))
