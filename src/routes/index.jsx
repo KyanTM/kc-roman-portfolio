@@ -90,7 +90,7 @@ function Start() {
       </section>
 
       <section className="vertrek proef" data-vertrek="rood">
-        <Mozaiek naam="logo" alt="Mozaïek van mijn logo, een tempel met de letters KC" />
+        <Mozaiek naam="logo" alt="Mozaïek van mijn logo, een laptop met de letters KC op het scherm" />
         <div className="tekst">
           <h2>Een steentje is eigenlijk een pixel</h2>
           <p className="lead">De Romeinen maakten beelden uit kleine blokjes kleur. Een scherm doet precies hetzelfde.</p>

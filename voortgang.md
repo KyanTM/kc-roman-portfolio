@@ -216,7 +216,7 @@ De poort op de startpagina is die uit Artrium, met mijn naam op het fries. In de
 | --- | --- | --- |
 | ![Vier gevels naast elkaar, één deur staat op een kier](verslag/romeins-straat.png) | ![Een mozaïek van een tiramisu op een groene achtergrond](verslag/romeins-feest.png) | ![Een mozaïek van een zwarte hond met de tekst Cave canem](verslag/romeins-hond.png) |
 
-Elk project heeft zijn eigen gevel. In het [atelier](verslag/romeins-atelier.png) maak je van een eigen foto een mozaïek. Mijn nieuwe KC-logo is ook een tempel. Daar komen het brons en het donkerbruin vandaan. Eerst zat er nog blauw in het ontwerp, maar dat was met dit logo niet meer nodig.
+Elk project heeft zijn eigen gevel. In het [atelier](verslag/romeins-atelier.png) maak je van een eigen foto een mozaïek. Mijn KC-logo was toen ook een tempel. Daar komen het brons en het donkerbruin vandaan. Later werd het [een laptop](#van-een-tempel-naar-een-laptop). Eerst zat er nog blauw in het ontwerp, maar dat was met dit logo niet meer nodig.
 
 Tijdens het nakijken was de rode muur eerst veel te fel. Op [gsm](verslag/romeins-gsm.png) stond het menu over mijn naam op de tempel en in het atelier bleef het mozaïek na 14 steentjes steken. Dat is opgelost. In [de opname](verslag/romeins-opname.mp4) zie je de poorten bewegen. Later heeft [Tom Sterckx](#wat-zag-tom-tijdens-de-test) de site getest.
 
@@ -277,6 +277,17 @@ Een bezem van twijgen veegt eerst één baan vrij, precies over de ogen. Daarna 
 
 Bij de eerste versie leek de as op gebreide stof, was het stof te dicht en bleef de bezem op de ogen liggen. Op smalle schermen maakte de as de pagina te breed. Dat is opgelost. Ik merkte daarna dat de knop ‘Veeg alle as weg’ niet werkte. Klikte je terwijl de as nog viel, dan bleef de knop hangen. Op een laag scherm stond het mozaïek ook grotendeels boven beeld, dus zag je de bezem niet bezig. Nu wacht de bezem tot de as ligt en schuift het mozaïek eerst in beeld. Op gsm veeg je opzij en scrol je nog altijd gewoon naar beneden. Wie niet wil vegen, gebruikt de knop ‘Veeg alle as weg’. Zonder JavaScript, zonder WebGL of met minder beweging ligt het mozaïek meteen bloot.
 
+### Van een tempel naar een laptop
+
+Mijn papa vond mijn logo niet goed voor een software developer. Je zag een Romeinse tempel, maar niets dat met IT te maken had. Daarom liet ik nieuwe voorstellen maken. In de eerste voorstellen zat de verwijzing naar IT te goed verstopt. Daarna vroeg ik om een duidelijke laptop met mijn logo op het scherm. Ik bekeek ook versies met een Romeins detail, maar ik koos de gewone laptop. Het brons en het donkerbruin zijn gebleven.
+
+| Voor | Na |
+| --- | --- |
+| ![In de kop staat een tempel op een licht vlak](verslag/logo-kop-voor.png) | ![In de kop staat een laptop zonder vlak erachter](verslag/logo-kop-na.png) |
+| ![Het mozaïek toont een tempel met de letters KC](verslag/logo-mozaiek-voor.png) | ![Het mozaïek toont een laptop met de letters KC op het scherm](verslag/logo-mozaiek-na.png) |
+
+In de kop stond het logo eerst op een licht vlak. Ik wilde dat je alleen de vorm van de laptop ziet, dus dat vlak is weg. Op de donkere kop heeft het logo lichtere kleuren, zodat de rand zichtbaar blijft. In het klein heeft het toetsenbord ook minder toetsen, want anders liepen ze in elkaar over.
+
 ## Wat heb ik zelf bepaald?
 
 Ik wilde van nul beginnen. Mijn bestaande site tel ik dus ook niet mee als een van de drie ideeën. De vier projecten en mijn cv komen wel van die site. Ik heb gekozen voor de combinatie van mijn hobby’s en de rover in het huis. Bij de andere twee voorstellen heb ik de geocachekaart en de technische tekening gekozen om uit te proberen. De concrete vormgeving en code van deze schetsen zijn met AI gemaakt.
@@ -295,6 +306,7 @@ Een groot deel van de code en de beelden maakte ik samen met AI. Wat er uiteinde
 | --- | --- |
 | Elk mozaïek op de muur van bezoekers moest ik eerst goedkeuren. | Een mozaïek hangt er meteen, en ik kan een ongepast beeld achteraf weghalen. [Een muur voor bezoekers](#een-muur-voor-bezoekers) |
 | Het script knipte een stuk van mijn haar en oor weg uit mijn portret. | Ik zag het en vroeg om de omtrek opnieuw te tekenen. [Een stuk van mijn hoofd was weg](#een-stuk-van-mijn-hoofd-was-weg) |
+| In de eerste logovoorstellen zat IT alleen in kleine details. | Je moet meteen zien dat ik met IT bezig ben, dus het werd een laptop. [Van een tempel naar een laptop](#van-een-tempel-naar-een-laptop) |
 | Scrollen opende de deuren, en er stond een knop ‘Toon het 3D-model’. | Scrollen is gewoon scrollen, en er blijft één knop over: ‘Open de poort’. [Scrollen of de poort openen?](#scrollen-of-de-poort-openen) |
 | Bij het intro hoorde een knop ‘Sla de intro over’. | Weggehaald, want het intro is net de manier om binnen te komen. Het menu blijft altijd bereikbaar. [Een intro in plaats van een bovenste scherm](#een-intro-in-plaats-van-een-bovenste-scherm) |
 | Aan het einde van de zuilengang zag je de startpagina al door de boog. | Toen ik het zag, vond ik het vreemd. Nu valt het beeld als mozaïek uiteen. [Hoe kom je uit de zuilengang?](#hoe-kom-je-uit-de-zuilengang) |
@@ -379,7 +391,7 @@ Na de vlucht begint [de startpagina](verslag/intro-binnen.jpg) met de titel ‘P
 
 ### Hoe kom je uit de zuilengang?
 
-Op het einde vloog je door een boog vol wit licht, en daarna verscheen de startpagina. Je had dus niets om naartoe te vliegen, en die laatste stap voelde nog als een gewone overgang. Nu ligt er achter de boog een atrium zonder dak, met mijn tempellogo als groot mozaïek in een gouden lijst en een warme gloed. Het logo verdwijnt niet in de nevel, dus je ziet het al van ver door de gang. Ik probeerde eerst om de startpagina al door de boog te tonen, maar dat zag er vreemd uit. Nu stopt de vlucht voor de laatste boog. Het beeld wordt een mozaïek: de voegen en de steentjes komen op, met de kleuren die je net zag. Daarna vallen de steentjes vanuit de boog naar buiten weg, en door de gaten zie je de startpagina. Zo komt het idee van mijn site ook in de overgang terug: een steentje is een pixel.
+Op het einde vloog je door een boog vol wit licht, en daarna verscheen de startpagina. Je had dus niets om naartoe te vliegen, en die laatste stap voelde nog als een gewone overgang. Nu ligt er achter de boog een atrium zonder dak, met mijn logo als groot mozaïek in een gouden lijst en een warme gloed. Het logo verdwijnt niet in de nevel, dus je ziet het al van ver door de gang. Ik probeerde eerst om de startpagina al door de boog te tonen, maar dat zag er vreemd uit. Nu stopt de vlucht voor de laatste boog. Het beeld wordt een mozaïek: de voegen en de steentjes komen op, met de kleuren die je net zag. Daarna vallen de steentjes vanuit de boog naar buiten weg, en door de gaten zie je de startpagina. Zo komt het idee van mijn site ook in de overgang terug: een steentje is een pixel.
 
 In het begin flikkerde het logo op het einde. Het logo, de lijst en de gloed hingen maar een paar centimeter voor de muur, en op 25 meter afstand kon de computer niet meer uitmaken wat vooraan stond. Ze hangen nu verder uit elkaar, en de diepte wordt nauwkeuriger bijgehouden. Er zat ook één leeg beeld tussen de gang en het mozaïek. Nu staat het mozaïek er al voor de gang verdwijnt.
 
@@ -434,7 +446,7 @@ Ik geef dan geen tips. Ik noteer waar die persoon eerst op klikt, wat die over m
 
 ## Welke hulpmiddelen gebruikte ik?
 
-- Claude (Opus 5.5, en Opus 5.6 voor de opgraving) voor de schetsen, de logovoorstellen, de code en de tekstvoorstellen van version2, version3 en version4, de beeldscripts en het opruimen van de mappen.
+- Claude (Opus 5.5, en Opus 5.6 voor de opgraving en het logo met de laptop) voor de schetsen, de logovoorstellen, de code en de tekstvoorstellen van version2, version3 en version4, de beeldscripts en het opruimen van de mappen.
 - OpenAI Codex (GPT-6) voor de voorstellen, de webpagina’s, de SVG-tekening, de tekstvoorstellen, de documentatie en het nakijken van de schermen. Mijn eigen portfolio en mijn Tismrover-verslag waren voorbeelden voor de inhoud en schrijfstijl. Voor de Romeinse versie hielp Codex ook om de site naast de opgave en de lessen te leggen, fouten na te bootsen en de bediening te verbeteren. Ook de twee getekende dragers, de beweging van de camera, de overgang tussen de poorten, de projectnavigatie en de aanpassingen aan de mozaïeken zijn met Codex uitgewerkt.
 - OpenAI Video Understanding voor de beelden uit mijn schermopname. OpenAI ImageGen voor het huis, de fictieve wandelkaart en het openingsbeeld van de Tismrover. De exacte modelversies van die twee hulpmiddelen werden niet getoond.
 - [Three.js](https://threejs.org/) voor de slaapkamer, de camera en de modellen. De [MIT-licentie](public/THREE-LICENSE.txt) zit bij de code. Codex hielp met de modellen en bediening. Voor het uitzicht buiten is ImageGen gebruikt.

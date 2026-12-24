@@ -51,7 +51,7 @@ De foto blijft in je eigen browser en de steentjes worden op je toestel berekend
 
 ## Bronnen
 
-Mijn logo met de tempel gaf ik zelf aan. Het staat in [cv/logo](cv/logo/). De witte tempelpoort komt uit ons project Artrium. Voor de startpagina staat mijn eigen naam op het fries en ging de achterwand eruit. De drie andere gevels, de deuren en de mijlpaal zijn met een script in Blender gebouwd. De muurschildering op de startpagina is ook met een script getekend. Er zitten geen gekochte modellen of stockfoto's in.
+Mijn logo is een open laptop met de letters KC op het scherm. Ik koos het uit voorstellen die ik met AI liet maken. Het staat in [cv/logo](cv/logo/), samen met mijn vorige logo, een tempel. De witte tempelpoort komt uit ons project Artrium. Voor de startpagina staat mijn eigen naam op het fries en ging de achterwand eruit. De drie andere gevels, de deuren en de mijlpaal zijn met een script in Blender gebouwd. De muurschildering op de startpagina is ook met een script getekend. Er zitten geen gekochte modellen of stockfoto's in.
 
 De mozaïeken vertrekken van mijn portretfoto, een foto van onze hond, de foto van de Tismrover en een schermafbeelding van Feest op Tafel. De tempel en de voetbal vertrekken van een 3D-beeld. De foto's, de projectteksten en de beelden uit Artrium komen uit mijn vorige versie. De prijs van de tiramisu en het datamodel zijn kleine voorbeelden die voor dit portfolio zijn nagebouwd.
 

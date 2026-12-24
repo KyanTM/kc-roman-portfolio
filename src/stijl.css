@@ -48,7 +48,7 @@ a:hover { text-decoration-color: currentColor; }
 [data-intro] .kop { background: transparent; }
 .kop a { text-decoration: none; }
 .merk { display: flex; align-items: center; gap: var(--space-s); min-height: var(--size-hit); font-weight: var(--weight-strong); }
-.merk svg { width: var(--size-logo); padding: var(--space-2xs); background: var(--color-plaster); }
+.merk svg { width: var(--size-logo); }
 .kop nav { display: flex; gap: var(--space-nav); }
 .kop nav a { display: flex; align-items: center; justify-content: center; min-width: var(--size-hit); min-height: var(--size-hit); padding: 0 var(--space-xs); font-weight: var(--weight-medium); background: linear-gradient(currentColor, currentColor) center 82% / 0 var(--size-line) no-repeat; transition: background-size var(--time-fast); }
 .kop nav a:hover, .kop nav a.active { background-size: calc(100% - 2 * var(--space-xs)) var(--size-line); }

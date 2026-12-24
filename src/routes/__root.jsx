@@ -61,7 +61,7 @@ function Huis() {
       <a className="overslaan" href="#inhoud">Naar de inhoud</a>
       <header className="kop">
         <Link className="merk" to="/" aria-label="Kyan Collier, naar de startpagina">
-          <svg viewBox="28 40 456 412" aria-hidden="true"><use href="/logo.svg#temple" /><use href="/logo.svg#monogram" /></svg>
+          <svg viewBox="3 28 506 452" aria-hidden="true"><use href="/logo-donker.svg#laptop" /></svg>
           <span>Kyan Collier</span>
         </Link>
         <nav aria-label="Hoofdnavigatie">

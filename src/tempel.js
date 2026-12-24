@@ -150,7 +150,7 @@ function zuilengang(muurTex, logoTex) {
   gloed.position.set(0, 3.5, GANG.einde + 4)
   groep.add(eindmuur, omlijsting, gloed)
 
-  // Achter de boog: een atrium zonder dak, met mijn tempellogo als groot mozaïek in een gouden gloed.
+  // Achter de boog: een atrium zonder dak, met mijn logo als groot mozaïek in een gouden gloed.
   // Het logo en de gloed vallen niet weg in de nevel, zodat je ze al van ver door de gang ziet.
   const diep = 14, achter = GANG.einde - diep, okerMat = mat(oker, { side: THREE.DoubleSide })
   const atrium = new THREE.Group()

@@ -11,7 +11,7 @@ De oudere versies staan in de map `Portfolio-backup`, naast deze map. Pas daar n
 - Het portfolio is Romeins en modern tegelijk. Je opent poorten om de inhoud te zien, zoals in ons project Artrium.
 - De mozaïeken zijn echt berekend, steentje per steentje. Een steentje is een pixel. Dat idee verbindt het Romeinse met de techniek. Plak er geen neon of sciencefiction bij.
 - Elk project heeft een eigen gevel, een eigen mozaïek en een eigen muurkleur.
-- Mijn logo met de tempel staat in de kop, op het fries van de poort en als mozaïek. Brons en omber komen uit dat logo. Daarnaast gebruik ik Pompejaans rood, oker, groen en pleister.
+- Mijn logo is een open laptop met de letters KC op het scherm. Het staat in de kop, als mozaïek en in de ingang. Buiten het mozaïek staat er nooit een vlak achter. Op een donkere achtergrond gebruik ik [logo-donker.svg](public/logo-donker.svg). Op het fries van de poort staat mijn naam. Brons en omber komen uit het logo. Daarnaast gebruik ik Pompejaans rood, oker, groen en pleister.
 - Op de startpagina leer je mij kennen. Er is geen aparte pagina ‘Over mij’.
 - Lopende tekst is minstens 18 px en een regel blijft kort. Gebeitelde hoofdletters (Cinzel) zijn er alleen voor opschriften en Romeinse cijfers.
 - Deze stijl hou ik. Verbeter wat er staat en begin niet opnieuw. Wil je van richting veranderen, toon me dan eerst een voorstel.
