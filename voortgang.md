@@ -285,8 +285,11 @@ Mijn papa vond mijn logo niet goed voor een software developer. Je zag een Romei
 | --- | --- |
 | ![In de kop staat een tempel op een licht vlak](verslag/logo-kop-voor.png) | ![In de kop staat een laptop zonder vlak erachter](verslag/logo-kop-na.png) |
 | ![Het mozaïek toont een tempel met de letters KC](verslag/logo-mozaiek-voor.png) | ![Het mozaïek toont een laptop met de letters KC op het scherm](verslag/logo-mozaiek-na.png) |
+| ![Op het schildje boven de poort staan de letters KC naast elkaar](verslag/logo-poort-voor.png) | ![Op het schildje staat een K in een C, op een donkere achtergrond](verslag/logo-poort-na.png) |
 
 In de kop stond het logo eerst op een licht vlak. Ik wilde dat je alleen de vorm van de laptop ziet, dus dat vlak is weg. Op de donkere kop heeft het logo lichtere kleuren, zodat de rand zichtbaar blijft. In het klein heeft het toetsenbord ook minder toetsen, want anders liepen ze in elkaar over.
+
+Het logo stond er, maar het paste nog niet overal bij de rest. Op het schildje boven de poort stonden de letters KC nog naast elkaar, zoals in mijn oude logo. Nu is dat schildje een klein donker scherm met een K in een C. De lauwerkrans errond is gebleven. Ook in het mozaïek klopte er iets niet, want het toetsenbord leek op een paar grote vakken. Daarom kreeg de laptop daar drie rijen met duidelijke toetsen.
 
 ## Wat heb ik zelf bepaald?
 

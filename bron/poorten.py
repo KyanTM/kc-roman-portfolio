@@ -2,6 +2,7 @@
 
 blender -b --factory-startup -P bron/poorten.py -- bron/artrium [onderdeel] [samples]
 Onderdelen: poort, embleem, bal, gevel-artrium, gevel-tismrover, gevel-feest, gevel-kvv, deuren, mijlpaal
+De poort wordt daarna kleiner gemaakt: npx gltfpack -i bron/renders/poort.glb -o public/model/poort.glb -cc -kn
 """
 import math
 import pathlib
@@ -10,7 +11,7 @@ import bpy
 from mathutils import Vector
 
 ARG = sys.argv[sys.argv.index('--') + 1:]
-BRON = pathlib.Path(ARG[0])
+BRON = pathlib.Path(ARG[0]).resolve()
 WAT = ARG[1] if len(ARG) > 1 else 'alles'
 SAMPLES = int(ARG[2]) if len(ARG) > 2 else 96
 R = pathlib.Path(__file__).resolve().parents[1]
@@ -711,25 +712,26 @@ def poort():
     g.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .35
     blok(0, -.0243, .1995, .088, .002, .0112, plaat, rand=0).name = 'Fries_Naam'
     t = opschrift('KYAN COLLIER', -.0246, .2018, .0072, g)
-    # KC op het medaillon
+    # Mijn monogram op het medaillon, een klein donker scherm in de lauwerkrans
     wit = bpy.data.materials.new('Marmer')
     wit.use_nodes = True
     wit.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = rgb('#efe6d6')
     wit.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .5
-    schijf = draai(0, 0, [(.0053, 0), (.0053, .0012), (.005, .0015)], wit, n=40)
-    schijf.name = 'Medaillon'
-    schijf.matrix_world = __import__('mathutils').Matrix.Translation((0, -.0252, .2276)) @ __import__('mathutils').Matrix.Rotation(math.pi / 2, 4, 'X')
     br = bpy.data.materials.new('Bruin')
     br.use_nodes = True
-    br.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = rgb('#573a2b')
-    kc = opschrift('KC', -.0268, .2255, .0042, br, ruimte=.95)
+    br.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = rgb('#2b1b14')
+    schijf = draai(0, 0, [(.0053, 0), (.0053, .0012), (.005, .0015)], br, n=64)
+    schijf.name = 'Medaillon'
+    schijf.matrix_world = __import__('mathutils').Matrix.Translation((0, -.0252, .2276)) @ __import__('mathutils').Matrix.Rotation(math.pi / 2, 4, 'X')
+    # Dezelfde K in een C als in public/logo.svg
+    f = .0044 / 218
+    boog_c = lambda r, van, tot: [(r * f * math.cos(math.radians(a)), .2276 + r * f * math.sin(math.radians(a))) for a in range(van, tot, 5 if tot > van else -5)]
+    letter = lambda p: [((x - 256) * f, .2276 + (256 - z) * f) for x, z in p]
+    prisma(boog_c(218, 40, 321) + boog_c(172, 320, 39), -.0275, .001, wit, rand=0).name = 'Monogram_C'
+    prisma(letter([(146, 150), (226, 150), (226, 168), (210, 168), (210, 344), (226, 344), (226, 362), (146, 362), (146, 344), (162, 344), (162, 168), (146, 168)]), -.0275, .001, g, rand=0).name = 'Monogram_I'
+    prisma(letter([(308, 150), (364, 150), (276, 256), (364, 362), (308, 362), (220, 256)]), -.0275, .001, g, rand=0).name = 'Monogram_K'
     bpy.context.view_layer.update()
     print('MIDDEN', [round(v, 4) for v in O['GoldenEmblem'].matrix_world @ (sum((Vector(c) for c in O['GoldenEmblem'].bound_box), Vector()) / 8)])
-    bpy.context.view_layer.objects.active = kc
-    bpy.ops.object.select_all(action='DESELECT')
-    kc.select_set(True)
-    bpy.ops.object.convert(target='MESH')
-    bpy.context.object.name = 'KC'
     print('NAAM', [round(v, 4) for v in t.dimensions])
     bpy.ops.object.select_all(action='DESELECT')
     t.select_set(True)
@@ -745,7 +747,7 @@ def poort():
     bpy.ops.object.parent_clear(type='CLEAR_KEEP_TRANSFORM')
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
     # vaste delen samenvoegen, de deuren blijven los
-    vast = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.name.startswith('Door_') and o.name not in ('Fries_Naam', 'Naam', 'Medaillon', 'KC')]
+    vast = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.name.startswith('Door_') and o.name not in ('Fries_Naam', 'Naam', 'Medaillon', 'Monogram_C', 'Monogram_I', 'Monogram_K')]
     bpy.ops.object.select_all(action='DESELECT')
     for o in vast:
         o.select_set(True)
