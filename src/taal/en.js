@@ -243,7 +243,6 @@ export default {
     kop: 'Make your own mosaic',
     lead: 'Choose a photo and watch it turn into tiles.',
     kies: 'Choose a photo',
-    voorbeeld: 'Use my forest photo',
     grootte: 'Size of the tiles',
     hang: 'Hang it on the wall',
     bewaar: 'Save as an image',
@@ -259,7 +258,6 @@ export default {
       soort: 'This is not a photo. Choose a jpg, png or webp.',
       groot: 'This photo is larger than 25 MB. Choose a smaller one.',
       openen: 'Your browser cannot open this photo. Try a jpg or png.',
-      voorbeeld: 'The example does not load. Check your connection or choose your own photo.',
     },
   },
   muur: {

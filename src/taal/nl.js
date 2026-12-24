@@ -243,7 +243,6 @@ export default {
     kop: 'Leg je eigen mozaïek',
     lead: 'Kies een foto en kijk hoe ze in steentjes verandert.',
     kies: 'Kies een foto',
-    voorbeeld: 'Gebruik mijn bosfoto',
     grootte: 'Grootte van de steentjes',
     hang: 'Hang aan de muur',
     bewaar: 'Bewaar als afbeelding',
@@ -259,7 +258,6 @@ export default {
       soort: 'Dit is geen foto. Kies een jpg, png of webp.',
       groot: 'Deze foto is groter dan 25 MB. Kies een kleinere.',
       openen: 'Je browser kan deze foto niet openen. Probeer een jpg of png.',
-      voorbeeld: 'Het voorbeeld laadt niet. Kijk je verbinding na of kies een eigen foto.',
     },
   },
   muur: {

@@ -244,7 +244,6 @@ export default {
     kop: 'Créez votre propre mosaïque',
     lead: 'Choisissez une photo et regardez-la se transformer en tesselles, les petits cubes d’une mosaïque.',
     kies: 'Choisir une photo',
-    voorbeeld: 'Utiliser ma photo de forêt',
     grootte: 'Taille des tesselles',
     hang: 'Accrocher au mur',
     bewaar: 'Enregistrer comme image',
@@ -260,7 +259,6 @@ export default {
       soort: 'Ce n’est pas une photo. Choisissez un fichier jpg, png ou webp.',
       groot: 'Cette photo dépasse 25 Mo. Choisissez-en une plus petite.',
       openen: 'Votre navigateur ne peut pas ouvrir cette photo. Essayez un fichier jpg ou png.',
-      voorbeeld: 'L’exemple ne se charge pas. Vérifiez votre connexion ou choisissez votre propre photo.',
     },
   },
   muur: {

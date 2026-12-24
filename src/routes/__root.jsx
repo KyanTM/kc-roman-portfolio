@@ -66,7 +66,6 @@ function Huis() {
       <header className="kop">
         <Link className="merk" to={t.naar('/')} aria-label={t.kop.start}>
           <svg viewBox="3 28 506 452" aria-hidden="true"><use href="/logo-donker.svg#laptop" /></svg>
-          <span>Kyan Collier</span>
         </Link>
         <nav aria-label={t.kop.menu}>
           {['projecten', 'atelier', 'cv', 'contact'].map((p) => <Link key={p} to={t.naar(`/${p}`)}>{t.kop[p]}</Link>)}

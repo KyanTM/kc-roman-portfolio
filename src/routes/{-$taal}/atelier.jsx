@@ -28,7 +28,6 @@ function Atelier() {
   const [steen, zetSteen] = useState(9)
   const [aantal, zetAantal] = useState(0)
   const [sleept, zetSleept] = useState(false)
-  const [eigen, zetEigen] = useState(false) // mijn bosfoto hoort niet op de muur
   const [hangt, zetHangt] = useState(false)
   const [nieuw, zetNieuw] = useState(null)
 
@@ -87,7 +86,7 @@ function Atelier() {
     loop.current = requestAnimationFrame(stap)
   }
 
-  const open = async (blob, vanBezoeker = true) => {
+  const open = async (blob) => {
     if (!blob || hangt) return
     cancelAnimationFrame(loop.current)
     werker.current?.terminate()
@@ -103,19 +102,10 @@ function Atelier() {
       const ctx = c.getContext('2d', { willReadFrequently: true })
       ctx.drawImage(im, 0, 0, c.width, c.height)
       bron.current = ctx.getImageData(0, 0, c.width, c.height)
-      zetEigen(vanBezoeker)
       leg(steen)
     } catch {
       mis('openen')
     }
-  }
-  const voorbeeld = async () => {
-    zetStaat('bezig')
-    try {
-      const r = await fetch('/beeld/bos.webp')
-      if (!r.ok) throw new Error()
-      await open(await r.blob(), false)
-    } catch { mis('voorbeeld') }
   }
   const bewaar = () => doek.current.toBlob((b) => {
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: t.bestand })
@@ -136,10 +126,7 @@ function Atelier() {
       <div className="tekst">
         <h1>{t.kop}</h1>
         <p className="lead">{t.lead}</p>
-        <div className="knoppen">
-          <button className="knop" type="button" onClick={() => kiezer.current.click()} disabled={staat === 'bezig'}>{t.kies}</button>
-          <button className="knop stil" type="button" onClick={voorbeeld} disabled={staat === 'bezig'}>{t.voorbeeld}</button>
-        </div>
+        <button className="knop" type="button" onClick={() => kiezer.current.click()} disabled={staat === 'bezig'}>{t.kies}</button>
         <input ref={kiezer} type="file" accept="image/*" hidden onChange={(e) => { open(e.target.files[0]); e.target.value = '' }} />
         <label className="maat">
           <span>{t.grootte}</span>
@@ -147,7 +134,7 @@ function Atelier() {
         </label>
         {staat === 'klaar' && (
           <div className="knoppen">
-            {eigen && <button className="knop" type="button" onClick={() => zetHangt(true)}>{t.hang}</button>}
+            <button className="knop" type="button" onClick={() => zetHangt(true)}>{t.hang}</button>
             <button className="knop stil" type="button" onClick={bewaar}>{t.bewaar}</button>
           </div>
         )}

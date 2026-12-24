@@ -305,7 +305,7 @@ Er staan letters en geen vlaggen, want een vlag hoort bij een land en niet bij e
 
 Elke taal heeft eigen adressen. Nederlands staat waar het altijd stond, Engels onder `/en/` en Frans onder `/fr/`. Oude links blijven dus werken. Elke vertaalde pagina wordt ook als volledige HTML gebouwd, zodat zoekmachines ze kunnen lezen.
 
-Op gsm namen de talen eerst een derde rij in, en die viel over de poort. Nu staan ze naast mijn naam, met het menu eronder. De vertalingen zijn met hulp van AI gemaakt. Ook mijn cv bestaat nu in de drie talen, met dezelfde opmaak.
+Op gsm namen de talen eerst een derde rij in, en die viel over de poort. Nu staan ze naast mijn logo, met het menu eronder. Mijn naam stond eerst ook in de kop. Die haalde ik weg, want het logo is daar genoeg. De vertalingen zijn met hulp van AI gemaakt. Ook mijn cv bestaat nu in de drie talen, met dezelfde opmaak.
 
 ## Wat heb ik zelf bepaald?
 

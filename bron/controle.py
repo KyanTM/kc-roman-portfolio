@@ -108,9 +108,6 @@ def beheer(*woorden):
 def muur(br):
     pg, ander = pagina(br, 1280, 900), pagina(br, 390, 844)
     pg.goto(URL + '/atelier')
-    pg.click('text=Gebruik mijn bosfoto')
-    pg.wait_for_selector('.werkbank[data-staat=klaar]', timeout=20000)
-    check(pg.locator('button:text("Hang aan de muur")').count() == 0, 'mijn eigen foto kan op de muur van bezoekers')
     pg.set_input_files('input[type=file]', 'bron/fotos/hond-zwart.webp')
     pg.click('button:text("Hang aan de muur")', timeout=20000)
     knop = pg.locator('.ophangen [type=submit]')
@@ -501,9 +498,9 @@ def gedrag(br):
     pg.wait_for_selector('.doorgang', state='detached')
     check(pg.inner_text('h1') == 'Feest op Tafel', 'de verkeerde kamer ging open')
 
-    # Atelier: voorbeeld, eigen bestand, fout
+    # Atelier: eigen bestand, fout en opnieuw
     pg.goto(URL + '/atelier')
-    pg.click('text=Gebruik mijn bosfoto')
+    pg.set_input_files('input[type=file]', 'bron/fotos/kyan.webp')
     pg.wait_for_selector('.werkbank[data-staat=leggen]', timeout=20000)
     check(not pg.locator('text=Bewaar als afbeelding').count(), 'download tijdens het leggen')
     pg.wait_for_selector('.werkbank[data-staat=klaar]', timeout=20000)
