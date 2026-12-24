@@ -279,7 +279,7 @@ Bij de eerste versie leek de as op gebreide stof, was het stof te dicht en bleef
 
 ### Van een tempel naar een laptop
 
-Mijn papa vond mijn logo niet goed voor een software developer. Je zag een Romeinse tempel, maar niets dat met IT te maken had. Daarom liet ik nieuwe voorstellen maken. In de eerste voorstellen zat de verwijzing naar IT te goed verstopt. Daarna vroeg ik om een duidelijke laptop met mijn logo op het scherm. Ik bekeek ook versies met een Romeins detail, maar ik koos de gewone laptop. Het brons en het donkerbruin zijn gebleven.
+Op aanraden van mijn papa veranderde ik mijn logo. Hij vond dat de tempel eerder bij een advocaat paste dan bij een IT’er. Je zag ook niets dat met IT te maken had. Daarom liet ik nieuwe voorstellen maken. In de eerste voorstellen zat de verwijzing naar IT te goed verstopt. Daarna vroeg ik om een duidelijke laptop met mijn logo op het scherm. Ik bekeek ook versies met een Romeins detail, maar ik koos de gewone laptop. Het brons en het donkerbruin zijn gebleven.
 
 | Voor | Na |
 | --- | --- |
