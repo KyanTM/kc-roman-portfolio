@@ -1,6 +1,8 @@
 # Portfolio van Kyan Collier
 
-Achter elke Romeinse poort zit een project. Dubbelklik op **Start portfolio.cmd** om de site te openen. Je hebt Node.js en npm nodig.
+Achter elke Romeinse poort zit een project. De site staat live op [kyancollier.be](https://kyancollier.be). Ze is ook mijn individuele opdracht voor UI/UX.
+
+Wil je de site op je eigen computer openen, dubbelklik dan op **Start portfolio.cmd**. Je hebt Node.js en npm nodig.
 
 | Waar? | Wat vind je er? |
 | --- | --- |

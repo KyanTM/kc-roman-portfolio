@@ -67,6 +67,33 @@ Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’
 - [Muur.jsx](src/Muur.jsx) toont de muur van bezoekers onder het atelier en [Ophangen.jsx](src/Ophangen.jsx) is het venster om er iets op te hangen. [muurkern.mjs](scripts/muurkern.mjs) bevat de regels van de muur. Op mijn computer bewaart [muur.mjs](scripts/muur.mjs) de steentjes in de map `muur`, die niet in Git staat. Online doet [netlify/muur.mjs](netlify/muur.mjs) dat in Netlify Blobs. Dat zijn twee aparte muren.
 - De map [bron](bron/) bevat de scripts voor de beelden. [uitknippen.py](bron/uitknippen.py) knipt de foto's uit, [poorten.py](bron/poorten.py) maakt de gevels in Blender, [muur.py](bron/muur.py) schildert de muur en [omzetten.py](bron/omzetten.py) zet alles om voor de site.
 
+## Wanneer gebruik je wat?
+
+De waarden staan in [tokens.css](src/tokens.css) en schrijf je nergens over. Hier staat wanneer je welke kiest.
+
+**Kleuren**
+
+- Zet op elke sectie een `data-vertrek`. Elk project heeft een eigen vertrek, dat in [projecten.js](src/projecten.js) staat.
+- `pleister` is voor lange tekst en beelden. `omber` is de rustige achtergrond rond de poorten, mijn foto en het atelier. Een pagina eindigt ook in `omber`.
+- `rood` staat waar je iemand uitnodigt: de ingang, het stuk over het atelier, de muur en contact. `oker` staat bij de honden en bovenaan mijn cv.
+- Gebruik in een sectie de namen die zeggen waarvoor ze dienen: `--ground`, `--panel`, `--text`, `--text-soft`, `--line` en `--accent`. Een `--color-` neem je alleen voor iets dat in elk vertrek dezelfde kleur houdt. Denk aan de kop of een gouden lijst.
+
+**Letters**
+
+- `--font-text` is voor alles wat je leest. `--font-carved` is alleen voor opschriften en Romeinse cijfers.
+- Een h1, h2 of h3 krijgt zijn grootte vanzelf. `.lead` is de eerste zin onder een titel. `--text-small` is voor een korte opmerking en nooit voor een hele uitleg.
+
+**Afstanden**
+
+- Geef een sectie de klasse `.vertrek`, dan kloppen de marges vanzelf. `--space-page` is de ruimte bovenaan een pagina.
+- Binnen een onderdeel gebruik je `--space-2xs` tot `--space-m`. Tussen twee blokken gebruik je `--space-l`.
+- Alles waar je op klikt, is minstens `--size-hit` hoog.
+
+**Onderdelen**
+
+- `.knop` is voor wat iemand daar vooral moet doen. In een groep knoppen staat er hoogstens één. `.knop.stil` is de tweede keuze ernaast, of een actie die je zelden nodig hebt, zoals ‘Haal weg’.
+- `Gevel` is de link naar een project en `Mozaiek` toont een mozaïek dat zichzelf legt. `Kijker` is voor beelden die je kan vergroten. `Dicht` toont dat de muur van bezoekers even niet bereikbaar is.
+
 ## De muur van bezoekers
 
 - Een foto verlaat de browser nooit. Alleen de steentjes en de naam worden verstuurd, en pas na een vinkje.
@@ -86,7 +113,7 @@ Schrijf in vlot Nederlands. Gebruik ‘we’ voor wat we samen deden en ‘ik’
 - Een nieuw project komt in [projecten.js](src/projecten.js), met een gevel, deuren, een mozaïek en een `data-vertrek`. De feiten en het verhaal komen in de drie taalbestanden. [projecten.$id.jsx](src/routes/%7B-$taal%7D/projecten.$id.jsx) zet ze op de pagina.
 - Een nieuwe foto voor een mozaïek komt in [bron/fotos](bron/fotos/). Voeg ze toe in [uitknippen.py](bron/uitknippen.py) en in [mozaieken.mjs](scripts/mozaieken.mjs).
 - Gebruik voor een kleur, letter, afstand of tijd altijd een token. Bestaat die nog niet, maak ze dan eerst in [tokens.css](src/tokens.css) met een naam die zegt waarvoor ze dient.
-- Gebruik de bestaande knop (`.knop` en `.knop.stil`). Elk onderdeel heeft een zichtbare focus. Laadt er iets of kan er iets mislukken, voorzie dan ook een lege, laad- en foutstatus zoals in [het atelier](src/routes/%7B-$taal%7D/atelier.jsx).
+- Gebruik de bestaande knop (`.knop` en `.knop.stil`). Elk onderdeel heeft een stijl voor hover en een zichtbare focus. Kan je het even niet gebruiken, geef het dan ook een uitgeschakelde stijl. Laadt er iets of kan er iets mislukken, voorzie dan ook een lege, laad- en foutstatus zoals in [het atelier](src/routes/%7B-$taal%7D/atelier.jsx).
 - Verandert er iets aan de structuur, pas dan content.md aan. Zet belangrijke keuzes met een voor en na in voortgang.md, met de screenshots in [verslag](verslag/).
 
 ## Zoekmachines en crawlers
