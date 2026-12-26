@@ -237,7 +237,8 @@ a:hover { text-decoration-color: currentColor; }
 .ticketpoort .podium > * { width: 100%; }
 .ticketpoort .podium img { aspect-ratio: 1440 / 570; object-fit: cover; }
 .ticketpoort label { display: grid; gap: var(--space-xs); width: min(100%, var(--measure-wide)); text-align: center; font-weight: var(--weight-strong); }
-.ticketpoort figcaption { color: var(--text-soft); text-align: center; }
+:is(.ticketpoort, .kijker) figcaption { color: var(--text-soft); }
+.ticketpoort figcaption { text-align: center; }
 
 [type='range']:not(.schuif input) { appearance: none; width: 100%; height: var(--size-hit); margin: 0; background: transparent; }
 [type='range']::-webkit-slider-runnable-track { height: var(--size-track); background: linear-gradient(90deg, var(--accent) var(--deel, 50%), var(--panel) 0); border: var(--size-line) solid var(--line); }

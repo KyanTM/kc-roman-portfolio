@@ -175,6 +175,7 @@ export default {
       ['Desserts', 'Liste de desserts avec mousse au chocolat, tiramisu et tarte au citron, chacun avec son prix'],
       ['Page d’accueil', 'Page d’accueil de Feest op Tafel avec une grande photo d’un tiramisu'],
     ],
+    uitleg: 'Les chiffres et les avis sur ces écrans sont des données de test.',
     kop: 'Combien coûte le tiramisu ?',
     tekst: [
       'Si vous modifiez le prix dans la gestion, il doit apparaître à côté du bon dessert dans la boutique. C’est pourquoi j’ai développé ensemble la base de données, les formulaires et la liste.',

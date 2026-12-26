@@ -80,7 +80,7 @@ export function Ticketpoort() {
 }
 
 // Meerdere beelden in één kader, met een knop per beeld en een vergroting
-export function Kijker({ beelden }) {
+export function Kijker({ beelden, uitleg }) {
   const t = useTekst().kijker
   const [nu, zetNu] = useState(0)
   const groot = useRef(null)
@@ -97,6 +97,7 @@ export function Kijker({ beelden }) {
         <img src={`/beeld/${b.src}.webp`} alt={b.alt} loading="lazy" />
         <button className="knop" type="button" onClick={() => groot.current.close()}>{t.sluit}</button>
       </dialog>
+      {uitleg && <figcaption>{uitleg}</figcaption>}
     </figure>
   )
 }

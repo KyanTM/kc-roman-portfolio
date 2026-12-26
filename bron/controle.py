@@ -427,6 +427,29 @@ def gedrag(br):
     check(pg.url.rstrip('/').endswith('tismrover'), 'zonder JS opent de poort niet')
     pg.context.close()
 
+    # Op een trage verbinding scrol je al voor de JavaScript er is. De pagina blijft dan staan, ook als je later teruggaat.
+    pg, tegen, gescrold = pagina(br, 1280, 800), [], []
+    pg.route('**/assets/*.js', lambda r: r.continue_() if gescrold else tegen.append(r))
+    pg.goto(URL + '/projecten/artrium/', wait_until='domcontentloaded')
+    pg.mouse.move(640, 400)
+    pg.mouse.wheel(0, 700)
+    pg.wait_for_function('scrollY > 600')
+    gescrold.append(True)
+    for r in tegen:
+        r.continue_()
+    pg.wait_for_function("Object.keys(document.querySelector('main')).some((k) => k.startsWith('__react'))")
+    pg.wait_for_timeout(500)
+    check(pg.evaluate('scrollY > 600'), 'de pagina springt terug naar boven als je al scrolt tijdens het laden')
+    pg.evaluate("document.querySelector('.kop [href=\"/cv/\"]').click()")
+    pg.wait_for_url('**/cv/')
+    pg.wait_for_timeout(500)
+    check(pg.evaluate('scrollY < 5'), 'een nieuwe pagina begint niet bovenaan')
+    pg.go_back()
+    pg.wait_for_url('**/projecten/artrium/')
+    pg.wait_for_timeout(500)
+    check(pg.evaluate('scrollY > 600'), 'je verliest je plaats als je teruggaat')
+    pg.context.close()
+
     pg = pagina(br, 1280, 800, intro=True)
     pg.goto(URL)
     pg.wait_for_selector('.ingang[data-staat=klaar]', timeout=20000)

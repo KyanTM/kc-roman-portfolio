@@ -73,7 +73,7 @@ const VERHAAL = {
   'feest-op-tafel': ({ t: { feest: t } }) => (
     <>
       <section className="vertrek breed" data-vertrek="pleister">
-        <Kijker beelden={beelden(t.beelden, ['desserts', 1245, 712], ['feest-start', 1245, 712])} />
+        <Kijker beelden={beelden(t.beelden, ['desserts', 1245, 712], ['feest-start', 1245, 712])} uitleg={t.uitleg} />
       </section>
       <section className="vertrek twee" data-vertrek="pleister">
         <div className="tekst">

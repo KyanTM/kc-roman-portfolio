@@ -174,6 +174,7 @@ export default {
       ['Desserts', 'Overview of desserts with chocolate mousse, tiramisu and lemon tart, each with its price'],
       ['Home page', 'Home page of Feest op Tafel with a large photo of a tiramisu'],
     ],
+    uitleg: 'The figures and reviews on these screens are test data.',
     kop: 'How much is the tiramisu?',
     tekst: [
       'If you change the price on the admin page, it has to appear with the right dessert in the shop. That is why I worked out the database, the forms and the overview together.',

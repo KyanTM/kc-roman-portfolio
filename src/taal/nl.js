@@ -174,6 +174,7 @@ export default {
       ['Desserts', 'Dessertoverzicht met chocolademousse, tiramisu en citroentaart, telkens met de prijs'],
       ['Startpagina', 'Startpagina van Feest op Tafel met een grote foto van een tiramisu'],
     ],
+    uitleg: 'De cijfers en reviews op deze schermen zijn testgegevens.',
     kop: 'Hoeveel kost de tiramisu?',
     tekst: [
       'Pas je de prijs aan in het beheer, dan moet die bij het juiste dessert in de winkel verschijnen. Daarom werkte ik de databank, de formulieren en het overzicht samen uit.',

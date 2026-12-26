@@ -56,7 +56,8 @@ export function breek(doek, beeld) {
   return new Promise((klaar) => {
     const begin = performance.now()
     const teken = (nu) => {
-      const tijd = nu - begin
+      // De tijd van een beeldje kan net voor het begin liggen. Zonder ondergrens flitst het hele mozaïek even op.
+      const tijd = Math.max(0, nu - begin)
       ctx.clearRect(0, 0, W, H)
       if (tijd < leggen) {
         // Het beeld wordt mozaïek: de voegen en de steentjes komen op
