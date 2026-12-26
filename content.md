@@ -73,17 +73,17 @@ Op ‘Projecten’ staan dezelfde vier poorten als op Start. Zo kan je meteen ki
 
 | Onderdeel | Doel en bezoeker | Kernboodschap en actie |
 | --- | --- | --- |
-| Atelier | Wie een eigen mozaïek wil maken, kan met een foto beginnen. | Kies, sleep of plak een foto. Verander de grootte van de steentjes. Zodra het mozaïek klaar is, kan je het bewaren of ophangen. |
-| Muur van bezoekers | Wie een portret wil delen, ziet eerst hoe het naast het mijne zal hangen. | Kies de uitsnede, geef eventueel een voornaam of bijnaam op en bevestig met ‘Hang op’. De muur staat onder het atelier en is dezelfde in alle talen. |
+| Atelier | Wie een mozaïek wil maken, kiest zelf wat bij hem of haar past. Dat mag ook een foto van een huisdier zijn. | Kies, sleep of plak een foto. Verander de grootte van de steentjes. Zodra het mozaïek klaar is, kan je het bewaren of ophangen. |
+| Muur van bezoekers | Wie iets wil achterlaten, ziet eerst hoe het mozaïek naast het mijne zal hangen. | Kies de uitsnede. Je kan je voornaam of bijnaam vermelden, je rol zelf omschrijven en vertellen waarom je mijn site bezoekt. Je mag elk veld leeg laten. De muur is dezelfde in alle talen. |
 | Cv, ‘Mijn weg tot nu toe’ | Wie mijn cv wil bewaren, hoeft de pagina niet eerst te lezen. | Download meteen de pdf in de gekozen taal. Drie mijlpalen tonen mijn start in Latijn-Wiskunde, mijn overstap naar Thomas More en mijn geplande afstuderen in 2027. |
 | Cv, ‘Waar ik mee werk’ | Wie mijn kennis wil inschatten, kan die per onderwerp bekijken. | Je ziet mijn ervaring met webontwikkeling, backend, data, programmeren en samenwerken. Daar staan ook de talen die ik spreek. Via ‘Projecten’ vind je de voorbeelden. |
 | Contact | Wie wil kennismaken voor een stage of een vraag heeft, kan mij rechtstreeks bereiken. | Mail naar [contact@kyancollier.be](mailto:contact@kyancollier.be) of kies ‘Kopieer het adres’. Als kopiëren mislukt, staat het adres al geselecteerd. Je kan ook naar [GitHub](https://github.com/KyanTM) of [LinkedIn](https://www.linkedin.com/in/kyan-collier/). |
 
 ### Wat gebeurt er met je foto?
 
-De foto blijft in je browser. Je kan het mozaïek als afbeelding bewaren zonder iets te delen. Wie je kent, kan je ook in een mozaïek herkennen. Daarom vraag ik voor het ophangen toestemming om je portret en je eventuele naam te tonen.
+De foto blijft in je browser. Je kan het mozaïek als afbeelding bewaren zonder iets te delen. Sta je zelf op de foto, dan kan iemand je ook in het mozaïek herkennen.
 
-Pas als je dat bevestigt, verstuurt de site de steentjes, de eventuele naam en je akkoord. Netlify bewaart de steentjes en de naam. Het mozaïek hangt meteen voor iedereen aan de muur. Zolang dezelfde browser de verwijdercode bewaart, kan je het zelf weghalen. Ongepaste beelden haal ik zelf weg.
+Voor je iets ophangt, vink je aan dat iedereen het mozaïek en de tekst erbij mag zien. Pas bij ‘Hang op’ verstuurt de site de steentjes, je tekst en je akkoord. Netlify bewaart de steentjes en wat je invulde. Het mozaïek hangt meteen aan de muur. Zolang dezelfde browser de verwijdercode bewaart, kan je het zelf weghalen. Ongepaste bijdragen haal ik zelf weg.
 
 ## Waar komen de Romeinse verwijzingen vandaan?
 

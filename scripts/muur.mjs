@@ -35,7 +35,7 @@ function beheersleutel() {
 
 const opslag = {
   ids: () => { maakKlaar(); return readdirSync(HANGT).map((f) => f.slice(0, -5)) },
-  naam: (id) => opslag.lees(id).naam,
+  velden: (id) => opslag.lees(id),
   lees: (id) => hangt(id) ? JSON.parse(readFileSync(plek(id), 'utf8')) : null,
   schrijf: (id, m) => writeFileSync(plek(id), JSON.stringify(m)),
   weg: (id) => rmSync(plek(id)),

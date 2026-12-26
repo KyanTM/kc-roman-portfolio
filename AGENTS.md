@@ -15,7 +15,7 @@ De site is ook mijn [opdracht voor UI/UX](UI-UX-individuele-opdracht.pdf). Ik di
 - De ingang heeft één knop, ‘Open de poort’. Het menu blijft bereikbaar. De projectpoorten zijn gewone links. Zonder JavaScript of met minder beweging zie je de inhoud meteen.
 - Deze stijl hou ik. Verbeter wat er staat en begin niet opnieuw. Wil je van richting veranderen, toon me dan eerst een voorstel.
 - Verzin geen gegevens, cijfers, projecten of reviews. Vraag door als iets onzeker is. Benoem testgegevens bij het beeld, zoals bij Feest op Tafel.
-- Gebruik geen foto’s met andere mensen. Alleen op de muur kan een bezoeker zelf een portret ophangen. Anonimiseer gegevens van klanten en testpersonen voor je ze aan AI geeft, tenzij ze toestemming gaven.
+- Gebruik geen foto’s met andere mensen. Op de muur kan een bezoeker zelf een mozaïek ophangen van zichzelf of van iets dat bij die persoon past. Anonimiseer gegevens van klanten en testpersonen voor je ze aan AI geeft, tenzij ze toestemming gaven.
 - Controleer of je andermans tekst of beeld mag gebruiken. Vermeld de bron in [content.md](content.md), ook bij beelden die met AI gemaakt zijn.
 
 ## Hoe ik schrijf
@@ -92,8 +92,9 @@ Alle kleuren, lettertypes, lettergroottes, afstanden en tijden staan in [tokens.
 
 ## De muur van bezoekers
 
-- [Muur.jsx](src/Muur.jsx) toont de portretten. Bij een storing toont [Dicht.jsx](src/Dicht.jsx) de gesloten poort en uitleg. Een eigen mozaïek bewaren blijft mogelijk.
-- De foto blijft in de browser. [Ophangen.jsx](src/Ophangen.jsx) verstuurt de steentjes, de eventuele naam en het akkoord pas na het vinkje en ‘Hang op’. [muurdata.js](src/muurdata.js) bewaart de verwijdercode in die browser.
+- [Muur.jsx](src/Muur.jsx) toont de mozaïeken. Bij een storing toont [Dicht.jsx](src/Dicht.jsx) de gesloten poort en uitleg. Een eigen mozaïek bewaren blijft mogelijk.
+- Laat de bezoeker zelf een naam, rol en reden voor het bezoek invullen. Elk veld mag leeg blijven. Toon de tekst onder het mozaïek. Gebruik de grenzen uit [muurvelden.js](src/muurvelden.js) in het formulier en op de server.
+- De foto blijft in de browser. [Ophangen.jsx](src/Ophangen.jsx) verstuurt de steentjes, de ingevulde tekst en het akkoord pas na het vinkje en ‘Hang op’. [muurdata.js](src/muurdata.js) bewaart de verwijdercode in die browser.
 - [muurkern.mjs](scripts/muurkern.mjs) bevat de regels. [muur.mjs](scripts/muur.mjs) bewaart lokaal in `muur`, buiten Git. [netlify/muur.mjs](netlify/muur.mjs) gebruikt online Netlify Blobs. Hou de twee muren gescheiden.
 - Een mozaïek hangt er meteen, zonder goedkeuring. `npm run muur` toont mijn geheime beheerlinks, voor online en voor mijn computer. Verandert `muur/sleutel.txt`, pas dan ook de afdruk in [netlify/muur.mjs](netlify/muur.mjs) aan. Daarmee krijgt elk mozaïek een knop ‘Haal weg’. Zet die link nooit in Git of in een verslag.
 - Hang er nooit verzonnen bezoekers op, ook niet als voorbeeld.
@@ -114,7 +115,7 @@ Alle kleuren, lettertypes, lettergroottes, afstanden en tijden staan in [tokens.
 
 ## HTML en zoekmachines
 
-- TanStack Start bouwt de pagina’s vooraf als HTML. Zet titels, projectteksten, links en alt-teksten in die HTML. Zonder JavaScript blijft de inhoud leesbaar. Het atelier berekent een eigen mozaïek in de browser en haalt daar de bezoekersportretten op.
+- TanStack Start bouwt de pagina’s vooraf als HTML. Zet titels, projectteksten, links en alt-teksten in die HTML. Zonder JavaScript blijft de inhoud leesbaar. Het atelier berekent een eigen mozaïek in de browser en haalt daar de mozaïeken van bezoekers op.
 - Geef elke inhoudspagina één h1, een eigen titel en een beschrijving. Gebruik `hoofd` uit [adres.js](src/adres.js) voor de canonieke link en de taalversies. Interne paginalinks eindigen op een schuine streep.
 - [sitemap.mjs](scripts/sitemap.mjs) neemt projecten automatisch op. Voeg andere inhoudspagina’s toe aan `paden`. [robots.txt](public/robots.txt) verwijst naar de sitemap. De [foutpagina](src/routes/%7B-$taal%7D/404.jsx) heeft een eigen titel en `noindex` en blijft buiten de sitemap.
 - Netlify stuurt de HTML uit `dist/client` zoals ze is. Behoud dat bij een andere host. Met `curl https://kyancollier.be/cv/` zie je wat een crawler krijgt.

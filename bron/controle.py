@@ -107,33 +107,61 @@ def beheer(*woorden):
 
 def muur(br):
     pg, ander = pagina(br, 1280, 900), pagina(br, 390, 844)
+    api = URL + '/api/muur'
+    grenzen = {'naam': 20, 'rol': 40, 'reden': 140}
+    # Ook lange tekst zonder spaties moet op een smalle gsm passen.
+    tekst = {'naam': '<b>Test</b>', 'rol': '<i>Rol</i>', 'reden': '<em>Reden</em>'}
+    verzonden = []
+    pg.on('request', lambda r: r.url == api and r.method == 'POST' and verzonden.append(r))
     pg.goto(URL + '/atelier')
     pg.set_input_files('input[type=file]', 'bron/fotos/hond-zwart.webp')
     pg.click('button:text("Hang aan de muur")', timeout=20000)
     knop = pg.locator('.ophangen [type=submit]')
     pg.wait_for_selector('.ophangen [type=submit]:enabled', timeout=20000)
+    for veld, lengte in grenzen.items():
+        soort = 'textarea' if veld == 'reden' else 'input'
+        invoer = pg.locator(f'.ophangen {soort}[name={veld}]')
+        check(invoer.evaluate('e => [e.maxLength, e.required]') == [lengte, False], f'{veld} heeft een verkeerde limiet of is verplicht')
+        check(invoer.evaluate('e => e.labels.length && e.offsetHeight >= 44 && e.offsetWidth >= 44'), f'{veld} mist een label of is te klein')
+        tekst[veld] = tekst[veld].ljust(lengte, 'x')
+        invoer.fill(tekst[veld])
+    check(pg.inner_text('#tekens') == '140 / 140', 'de teller van de bezoekreden klopt niet')
+    pg.set_viewport_size({'width': 320, 'height': 640})
+    check(pg.locator('.ophangen').evaluate('e => e.scrollWidth <= e.clientWidth'), 'het formulier is te breed op gsm')
+    pg.set_viewport_size({'width': 1280, 'height': 900})
     knop.click()
-    check('Vink eerst' in pg.inner_text('#ophangfout'), 'ophangen lukt zonder toestemming')
-    pg.fill('.invoer', '<b>Test</b>')
+    check('Vink eerst' in pg.inner_text('#ophangfout') and not verzonden, 'ophangen lukt zonder toestemming')
     pg.check('.vink input')
     pg.wait_for_timeout(400)
     m = pg.evaluate(MEET)
     check(not (m['klein'] or m['zwak']), f'venster om op te hangen: {m}')
     pg.screenshot(path=UIT / 'ophangen.png')
-    with pg.expect_request('**/api/muur') as r:
-        knop.click()
-    check(set(json.loads(r.value.post_data)) == {'naam', 'akkoord', 'steentjes'}, 'er wordt meer verstuurd dan de steentjes en de naam')
+    knop.click()
     pg.wait_for_selector('.portret[data-id]')
+    check(len(verzonden) == 1, 'de muur ontvangt meer dan één verzoek om het mozaïek op te hangen')
+    inhoud = verzonden[0].post_data_json
+    check(set(inhoud) == {*grenzen, 'akkoord', 'steentjes'}, 'de muur ontvangt andere gegevens dan de steentjes, toestemming en tekstvelden')
+    check(inhoud.get('akkoord') is True and all(inhoud.get(k) == v for k, v in tekst.items()), 'de toestemming of tekstvelden ontbreken')
     nr = pg.get_attribute('.portret[data-id]', 'data-id')
-    check(pg.request.delete(f'{URL}/api/muur/{nr}', headers={'x-sleutel': 'fout'}).status == 403, 'iemand anders kan een mozaïek weghalen')
+    check(pg.request.delete(f'{api}/{nr}', headers={'x-sleutel': 'fout'}).status == 403, 'iemand anders kan een mozaïek weghalen')
     for stuk in ({'naam': 'x', 'akkoord': True, 'steentjes': 'AAAA'}, {'naam': 'x', 'steentjes': ''}, [], {'naam': 'x' * 200000}):
-        check(pg.request.post(f'{URL}/api/muur', data=json.dumps(stuk), headers={'content-type': 'application/json'}).status == 400, f'de muur aanvaardt {str(stuk)[:60]}')
+        check(pg.request.post(api, data=json.dumps(stuk), headers={'content-type': 'application/json'}).status == 400, f'de muur aanvaardt {str(stuk)[:60]}')
+    for veld, lengte in grenzen.items():
+        for waarde in ('x' * (lengte + 1), 123):
+            reactie = pg.request.post(api, data={**inhoud, veld: waarde})
+            check(reactie.status == 400 and reactie.json().get('code') == veld, f'de muur controleert {veld} niet juist bij {waarde!r}')
+    reactie = pg.request.post(api, data={**inhoud, 'akkoord': False})
+    check(reactie.status == 400 and reactie.json().get('code') == 'toestemming', 'de muur aanvaardt een mozaïek zonder toestemming')
     beheer()
     ander.goto(URL + '/atelier')
-    ander.wait_for_selector('.portret[data-id]')
-    check('<b>Test</b>' in ander.inner_text('.portretten') and ander.locator('button:text("Haal weg")').count() == 0, 'een nieuw mozaïek klopt niet bij een ander')
+    portret = ander.locator('.portret[data-id]')
+    portret.wait_for()
+    check(portret.locator('p').all_inner_texts() == list(tekst.values()), 'naam, rol of reden verschijnt niet als gewone tekst')
+    check(ander.locator('button:text("Haal weg")').count() == 0, 'iemand anders ziet de knop om een mozaïek weg te halen')
+    ander.set_viewport_size({'width': 320, 'height': 640})
     m = ander.evaluate(MEET)
-    check(not (m['breed'] or m['klein'] or m['uit'] or m['zwak']), f'muur op gsm: {m}')
+    check(portret.evaluate('e => e.scrollWidth <= e.clientWidth') and not (m['breed'] or m['klein'] or m['uit'] or m['zwak']), f'muur op gsm: {m}')
+    ander.set_viewport_size({'width': 390, 'height': 844})
     for wie, naam in ((ander, 'muur-gsm'), (pg, 'muur')):
         wie.reload()
         wie.wait_for_selector('.portret[data-id]')
@@ -154,16 +182,28 @@ def muur(br):
     pg.reload()
     pg.wait_for_selector('.portret.vrij')
     check(pg.locator('.portret[data-id]').count() == 0 and pg.evaluate("localStorage.getItem('mijn-mozaieken')") == '[]', 'een verwijderd mozaïek blijft bij de bezoeker staan')
-    # Een bezoeker haalt zijn eigen mozaïek weg
+    # Zonder tekst verschijnt alleen de standaardnaam. De bezoeker kan zijn mozaïek weghalen.
     pg.set_input_files('input[type=file]', 'bron/fotos/hond-zwart.webp')
     pg.click('button:text("Hang aan de muur")', timeout=20000)
     pg.check('.vink input')
     pg.click('.ophangen [type=submit]', timeout=20000)
+    pg.wait_for_selector('.portret[data-id]')
+    check(pg.locator('.portret[data-id] p').all_inner_texts() == ['Een bezoeker'], 'er blijft lege tekst staan bij een anoniem mozaïek')
     pg.click('.portret[data-id] button')
     pg.wait_for_selector('text=Het mozaïek is weggehaald')
     ander.reload()
     ander.wait_for_selector('.portret.vrij')
     check(ander.locator('.portret[data-id]').count() == 0, 'een weggehaald mozaïek hangt er nog')
+    # Een oudere versie gaf alleen de naam door. Elk veld mag ook apart ontbreken.
+    for velden in ({}, {'naam': 'Test'}, {'rol': 'Test'}, {'reden': 'Test'}):
+        reactie = pg.request.post(api, data={'akkoord': True, 'steentjes': inhoud['steentjes'], **velden})
+        check(reactie.status == 201, f'de muur verplicht een optioneel veld bij {velden}')
+        if reactie.status != 201:
+            continue
+        eigen = reactie.json()
+        verwacht = {veld: velden.get(veld, '') for veld in grenzen}
+        check(pg.request.get(api).json() == [{'id': eigen['id'], **verwacht}], f'de openbare gegevens kloppen niet bij {velden}')
+        check(pg.request.delete(f"{api}/{eigen['id']}", headers={'x-sleutel': eigen['sleutel']}).status == 200, 'weghalen met de eigen sleutel lukt niet')
     pg.context.close()
     ander.context.close()
     # Zonder de dienst, bijvoorbeeld op een gewone webhost, blijft de rest werken

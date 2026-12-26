@@ -1,7 +1,8 @@
 // De regels van de muur van bezoekers. Dezelfde code draait op mijn computer (muur.mjs) en bij Netlify (netlify/functions).
-// Een opslag heeft: ids(), naam(id), lees(id), schrijf(id, mozaiek) en weg(id).
+// Een opslag heeft: ids(), velden(id), lees(id), schrijf(id, mozaiek) en weg(id).
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import { MUUR } from '../src/mozaiek.js'
+import { LIMIET } from '../src/muurvelden.js'
 
 export const ID = /^[0-9a-f]{20}$/
 export const GROOTST = 170_000 // tekens in een verzoek
@@ -17,13 +18,26 @@ const nieuwste = async (opslag) => (await opslag.ids()).filter((id) => ID.test(i
 // Elke fout heeft een code, zodat de site ze in de taal van de bezoeker kan tonen (muurfout in src/taal)
 const mis = (status, code, fout) => [status, { fout, code }]
 
-function keur({ naam, akkoord, steentjes }) {
+// Oudere mozaïeken hadden alleen een naam. Geef alleen de publieke velden door.
+const schoon = (tekst) => tekst.trim().replace(/\s+/gu, ' ')
+export function publiekeVelden(m) {
+  return Object.fromEntries(Object.keys(LIMIET).map((veld) => [veld, schoon(m?.[veld] ?? '')]))
+}
+
+function keur(d) {
+  const { akkoord, steentjes } = d
   if (akkoord !== true) return ['toestemming', 'Er is nog geen toestemming gegeven.']
   if (typeof steentjes !== 'string') return ['leeg', 'Er zit geen mozaïek bij.']
   const b = Buffer.from(steentjes, 'base64')
   const n = b.length > 8 ? b.readUInt32LE(4) : 0
   if (b.length !== 8 + n * 10 || b.readUInt16LE(0) !== MUUR.w || b.readUInt16LE(2) !== MUUR.h || n < 300 || n > MUUR.max) return ['mozaiek', 'Dit mozaïek klopt niet.']
-  if (typeof naam !== 'string') return ['naam', 'De naam klopt niet.']
+  for (const [veld, max] of Object.entries(LIMIET)) {
+    const waarde = d[veld]
+    if (waarde === undefined) continue
+    if (typeof waarde !== 'string' || waarde.length > max || /\p{C}/u.test(schoon(waarde))) {
+      return [veld, 'De ' + veld + ' klopt niet.']
+    }
+  }
 }
 
 async function hangOp({ soort, tekst }, opslag) {
@@ -38,8 +52,7 @@ async function hangOp({ soort, tekst }, opslag) {
   if (fout) return mis(400, ...fout)
   if ((await opslag.ids()).length >= VOL) return mis(503, 'vol', 'De muur hangt vol. Bewaar je mozaïek als afbeelding.')
   const id = maakId(), sleutel = randomBytes(24).toString('hex')
-  const naam = d.naam.replace(/\p{C}/gu, '').trim().slice(0, 20)
-  await opslag.schrijf(id, { id, naam, tijd: Date.now(), slot: hash(sleutel), steentjes: d.steentjes })
+  await opslag.schrijf(id, { id, ...publiekeVelden(d), tijd: Date.now(), slot: hash(sleutel), steentjes: d.steentjes })
   return [201, { id, sleutel }]
 }
 
@@ -57,7 +70,10 @@ export async function behandel(vraag, opslag, beheerslot) {
   const id = pad.slice('/api/muur/'.length)
   try {
     if (id && !ID.test(id)) return mis(404, 'onbekend', 'Dit mozaïek bestaat niet.')
-    if (!id && methode === 'GET') return [200, await Promise.all((await nieuwste(opslag)).slice(0, TOON).map(async (id) => ({ id, naam: await opslag.naam(id) })))]
+    if (!id && methode === 'GET') {
+      const ids = (await nieuwste(opslag)).slice(0, TOON)
+      return [200, await Promise.all(ids.map(async (id) => ({ id, ...publiekeVelden(await opslag.velden(id)) })))]
+    }
     if (!id && methode === 'POST') return await hangOp(vraag, opslag)
     if (id && methode === 'GET') {
       const m = await opslag.lees(id)

@@ -161,7 +161,17 @@ Claude stelde voor om de foto in de browser te houden. Dat heb ik overgenomen. I
 | --- | --- |
 | ![Onder het vinkje staat dat ik elk mozaïek bekijk voor het er hangt](verslag/muur-voor.png) | ![Onder het vinkje staat dat je mozaïek meteen voor iedereen hangt](verslag/muur-na.png) |
 
-Je ziet eerst [hoe je mozaïek aan de muur komt](verslag/muur-ophangen.png). Pas na je toestemming vertrekken de steentjes en de eventuele naam. Je kan je portret in dezelfde browser weer weghalen. Ongepaste beelden kan ik zelf verwijderen. De hond op [dit gsm-beeld](verslag/muur-gsm.png) hing op de lokale testmuur.
+### Moet je zelf op de foto staan?
+
+Op [dit gsm-beeld van de testmuur](verslag/muur-gsm.png) hangt een mozaïek van een hond. Toch moest je aanvinken dat je zelf op de foto stond. Ik wil dat je ook iets kan kiezen dat bij je past of dat je gewoon tof vindt.
+
+| Eerst | Nu |
+| --- | --- |
+| ![Bij mijn portret kon ik alleen een naam zetten en moest ik bevestigen dat ik zelf op de foto stond](verslag/muur-ophangen.png) | ![Bij het mozaïek van een hond kan ik een naam, een rol en de reden van mijn bezoek invullen](verslag/muur-vrije-keuze.jpg) |
+
+Ik wilde dat je bij je mozaïek kon vertellen waarom je mijn site bezoekt. Voor je rol koos ik een vrij tekstveld. Iemand van HR kan daar een functie invullen. Ken je mij persoonlijk, dan kan je gewoon ‘kennis’ schrijven. Alleen je voornaam mag ook. Je kiest zelf wat je invult.
+
+Met het vinkje geef je toestemming om je mozaïek en je tekst te tonen. Pas bij ‘Hang op’ vertrekken de steentjes en wat je invulde. In dezelfde browser kan je je bijdrage weer weghalen. Ongepaste bijdragen kan ik zelf verwijderen.
 
 <details>
 <summary>Bekijk meer keuzes bij de poorten, de mozaïeken en de taalkeuze</summary>
@@ -319,8 +329,8 @@ Bij het bouwen schrijft TanStack Start negen inhoudspagina’s per taal als HTML
 | --- | --- |
 | Claude, vooral Opus 5.5 | Schetsen, logovoorstellen, code, beeldscripts en tekstvoorstellen voor de zwerm, de geocaches en de Romeinse straat. Ook voor het ordenen van de projectmappen. |
 | Claude Opus 5.6 | De opgraving, het laptoplogo, de vertalingen en de vergelijking van de drie bestanden met de opgave. Ik las de Engelse en Franse teksten zelf na. |
-| OpenAI Codex met GPT-6 | De eerste drie richtingen, de slaapkamer, de SVG-tekening, de webpagina’s en de tekstvoorstellen. Mijn eigen portfolio en mijn Tismrover-verslag dienden als voorbeelden. In de Romeinse versie hielp Codex met de camera, de dragers, de mozaïeken en de navigatie. Ook voor het nabootsen van fouten, de schermcontroles en de vergelijking met de lessen. |
-| OpenAI Codex, met ‘GPT-6.3 Astra’ en ‘Ultra’ in de modelkiezer | De laatste controle van de drie documenten en de toetsenbordtest. Ik liet de documenten vergelijken met de opgave, de lessen en de code. |
+| OpenAI Codex met GPT-6 | De eerste drie richtingen, de slaapkamer, de SVG-tekening, de webpagina’s en de tekstvoorstellen. Mijn eigen portfolio en mijn Tismrover-verslag dienden als voorbeelden. In de Romeinse versie hielp Codex met de camera, de dragers, de mozaïeken en de navigatie. Ook voor het nabootsen van fouten, de schermcontroles en de vergelijking met de lessen. Later liet ik de extra velden bij het mozaïek toevoegen en de bezoekersmuur testen. |
+| OpenAI Codex, met ‘GPT-6.3 Astra’ en ‘Ultra’ in de modelkiezer | De controle van de drie documenten en de toetsenbordtest. Ik liet de documenten vergelijken met de opgave, de lessen en de code. |
 | OpenAI Video Understanding en ImageGen | Video Understanding voor mijn schermopname. ImageGen voor het huis, de getekende wandelkaart, het uitzicht uit de kamer en de illustratie van de rover. Bij deze twee tools kreeg ik geen modelversie te zien. |
 | React, TanStack Start en [Three.js](https://threejs.org/) | React en TanStack Start voor de slaapkamer en de Romeinse versie. Three.js voor de 3D-scènes en de camera. De [licentie](public/THREE-LICENSE.txt) zit bij de code. |
 | Blender en Blender MCP | Blender 5.1.2 via Blender MCP voor de stoffen en planten in de slaapkamer. De texturen kwamen van [Poly Haven](https://polyhaven.com/). In Blender 5.1 maakte ik de gevels met [een script van Claude](bron/poorten.py). |

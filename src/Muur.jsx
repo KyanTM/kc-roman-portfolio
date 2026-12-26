@@ -6,8 +6,8 @@ import { useTekst } from './taal'
 
 const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// Haalt het mozaïek op zodra het portret in beeld komt en legt dan de steentjes
-function Portret({ id, naam }) {
+// Haalt de steentjes pas op als het mozaïek in beeld komt.
+function Bezoekersmozaiek({ id, naam }) {
   const t = useTekst().muur
   const doek = useRef(null)
   const [mis, zetMis] = useState(false)
@@ -106,8 +106,10 @@ export default function Muur({ nieuw }) {
         </li>
         {bezoekers.map((b) => (
           <li className="portret" key={b.id} data-id={b.id} tabIndex={-1}>
-            <Portret id={b.id} naam={b.naam} />
-            <p>{b.naam || t.bezoeker}</p>
+            <Bezoekersmozaiek id={b.id} naam={b.naam} />
+            <p dir="auto">{b.naam || t.bezoeker}</p>
+            {b.rol && <p className="klein" dir="auto">{b.rol}</p>}
+            {b.reden && <p className="reden" dir="auto">{b.reden}</p>}
             {(b.sleutel || baas) && <button className="knop stil" type="button" onClick={() => haalWeg(b)}>{t.haalWeg}</button>}
           </li>
         ))}
