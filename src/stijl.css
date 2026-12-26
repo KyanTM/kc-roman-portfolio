@@ -17,7 +17,7 @@ ol, ul { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 button, input, textarea { font: inherit; color: inherit; }
 button, [type='range'] { cursor: pointer; }
-h1, h2, h3 { line-height: var(--leading-tight); font-weight: var(--weight-strong); text-wrap: balance; letter-spacing: var(--tracking-heading); }
+h1, h2, h3 { line-height: var(--leading-tight); font-weight: var(--weight-strong); text-wrap: balance; overflow-wrap: anywhere; letter-spacing: var(--tracking-heading); }
 h1 { font-size: var(--text-title); }
 h2 { font-size: var(--text-heading); }
 h3 { font-size: var(--text-sub); }
@@ -106,7 +106,7 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Straat met gevels */
 .straat { background: var(--color-umber); }
-.straatkop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-s) var(--space-l); padding: var(--space-l) var(--space-edge) var(--space-l); }
+.straatkop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-m) var(--space-l); padding: var(--space-l) var(--space-edge) var(--space-l); }
 .straatkop p { font-size: var(--text-large); line-height: var(--leading-snug); color: var(--text-soft); max-width: var(--measure-short); }
 .pagina .straatkop { padding-top: var(--space-page); }
 .gevels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: hidden; }
@@ -204,7 +204,7 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Projectpagina */
 .wissel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-s); padding: var(--space-xs) var(--space-edge); border-bottom: var(--size-line) solid var(--line); }
-.wissel a, .volgende .terug { display: inline-flex; gap: var(--space-s); align-items: center; min-height: var(--size-hit); color: var(--text); text-decoration: none; font-weight: var(--weight-medium); line-height: var(--leading-label); }
+.wissel a, .volgende .terug { display: inline-flex; gap: var(--space-s); align-items: center; min-height: var(--size-hit); color: var(--text); text-decoration: none; font-weight: var(--weight-medium); line-height: var(--leading-label); overflow-wrap: anywhere; }
 .wissel a:hover span, .volgende .terug:hover span { text-decoration: underline; text-underline-offset: var(--underline-offset); }
 .wissel .overzicht { color: var(--accent); white-space: nowrap; }
 .overzicht svg { width: var(--size-grid-icon); }
@@ -401,11 +401,9 @@ textarea.invoer { resize: vertical; }
   .kop nav:not(.talen) { order: 1; width: 100%; margin-inline: calc(-1 * var(--space-xs)); }
 }
 @media (max-width: 34rem) {
-  .wissel { gap: var(--space-xs); }
-  .wissel a { gap: var(--space-2xs); font-size: var(--text-small); }
-  .wissel :is(.terug, .verder) { flex-direction: column; align-items: start; }
-  .wissel .verder { align-items: end; }
-  .wissel :is(.terug, .verder) svg { width: var(--space-m); }
+  /* ‘Projecten’ staat vlak erboven in het menu, dus ‘Alle projecten’ valt hier weg */
+  .wissel { grid-template-columns: auto auto; justify-content: space-between; }
+  .wissel .overzicht { display: none; }
   .dicht { grid-template-columns: minmax(0, 1fr); }
   .dichtedeur { width: var(--size-door); }
   .portretten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m); }

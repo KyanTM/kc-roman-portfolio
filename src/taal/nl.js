@@ -142,7 +142,7 @@ export default {
       ['Scan je ticket', 'Ook het ticket is een herkenningspunt. Daarom staat het vol details. Hoe meer de camera kan terugvinden, hoe steviger de poort blijft staan.', 'Museumticket van Artrium met een tekening van de tempel'],
       ['Stap binnen', 'Door de open deuren zie je de zaal met je werken. Op dit beeld hangen er nog testbeelden in de lijsten.', 'Museumzaal met rode muren en zuilen, met testbeelden in de lijsten'],
     ],
-    slot: ['Het project loopt nog', 'We werken er dit academiejaar nog aan. De volgende stap is testen op verschillende gsm’s.'],
+    slot: ['Het project is ingediend', 'We maakten de app met twee voor het vak Mobile & AR.'],
   },
   ticketpoort: {
     alt: 'De tempelpoort staat op het ticket',

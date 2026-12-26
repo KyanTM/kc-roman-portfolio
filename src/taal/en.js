@@ -142,7 +142,7 @@ export default {
       ['Scan your ticket', 'The ticket is something the camera recognises too. That is why it is full of details. The more the camera can find again, the steadier the gate stands.', 'Artrium museum ticket with a drawing of the temple'],
       ['Step inside', 'Through the open doors you see the room with your work. In this picture, there are still test images in the frames.', 'Museum room with red walls and columns, with test images in the frames'],
     ],
-    slot: ['The project is still running', 'We are still working on it this academic year. The next step is testing on different phones.'],
+    slot: ['The project has been handed in', 'The two of us built the app for the Mobile & AR course.'],
   },
   ticketpoort: {
     alt: 'The temple gate stands on the ticket',

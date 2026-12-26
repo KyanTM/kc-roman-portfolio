@@ -68,7 +68,7 @@ export default {
   opgraving: {
     alt: 'Mosaïque d’un chien noir aux oreilles dressées. En dessous, on lit Cave canem, attention au chien.',
     vertaling: 'Attention au chien',
-    deel: (n) => `${n} pour cent est dégagé`,
+    deel: (n) => `Dégagée à ${n} pour cent`,
     niets: 'Rien n’est encore dégagé',
     veeg: 'Balayer toutes les cendres',
     strooi: 'Remettre des cendres',
@@ -143,7 +143,7 @@ export default {
       ['Scannez votre ticket', 'Le ticket sert aussi de repère à la caméra. C’est pourquoi il est rempli de détails. Plus la caméra en retrouve, plus la porte reste stable.', 'Ticket de musée d’Artrium avec un dessin du temple'],
       ['Entrez', 'Par les portes ouvertes, vous voyez la salle avec vos œuvres. Sur cette image, il y a encore des images de test dans les cadres.', 'Salle de musée aux murs rouges avec des colonnes et des images de test dans les cadres'],
     ],
-    slot: ['Le projet est encore en cours', 'Nous y travaillons encore pendant cette année académique. La prochaine étape est de le tester sur différents smartphones.'],
+    slot: ['Le projet a été remis', 'Nous avons créé l’application à deux pour le cours Mobile & AR.'],
   },
   ticketpoort: {
     alt: 'La porte du temple se dresse sur le ticket',

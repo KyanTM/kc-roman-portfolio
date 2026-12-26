@@ -6,7 +6,7 @@
 
 ## 1. Voor wie maak ik dit en wat moet die persoon kunnen doen?
 
-Stel dat ik tijdens een stagegesprek over Artrium vertel, het museum dat je met je gsm kan bezoeken. We maken dat museum met twee. Dan wil je waarschijnlijk weten welk deel ik zelf gemaakt heb. Ik wil dat je dat ook kan terugvinden als ik er niet bij ben.
+Stel dat ik tijdens een stagegesprek over Artrium vertel, het museum dat je met je gsm kan bezoeken. We maakten dat museum met twee. Dan wil je waarschijnlijk weten welk deel ik zelf gemaakt heb. Ik wil dat je dat ook kan terugvinden als ik er niet bij ben.
 
 Ik maak mijn portfolio voor iemand die een student zoekt voor een stage of een eerste job. Die persoon heeft soms maar een paar minuten. Je moet kunnen zien wie ik ben, een project openen en mijn bijdrage terugvinden. Daarna kan je mijn cv downloaden of mij mailen.
 
@@ -124,7 +124,7 @@ Eerst gingen de deuren open terwijl je scrolde. Wie gewoon naar beneden wilde, b
 | --- | --- |
 | ![Open de poort en Toon het 3D-model naast elkaar](verslag/ingang-twee-knoppen.jpg) | ![Eén knop onder de uitleg, met Projecten en Cv bovenaan](verslag/nu-poort.jpg) |
 
-De knop ‘Toon het 3D-model’ haalde ik weg. Met de muis kan je de [lijnen van het model](verslag/romeins-lens.png) nog bekijken. De ingang verschijnt één keer per bezoek als je Start laadt. Ga je bovenaan naar ‘Cv’, dan hoef je niet door de gang. Zonder JavaScript of met minder beweging zie je de startpagina meteen.
+De knop ‘Toon het 3D-model’ haalde ik weg. Met de muis zag je de [lijnen van het model](verslag/romeins-lens.png) toen nog wel. Ik vond de ingang gebruiksvriendelijker zonder dat effect, dus ook dat haalde ik weg. De ingang verschijnt één keer per bezoek als je Start laadt. Ga je bovenaan naar ‘Cv’, dan hoef je niet door de gang. Zonder JavaScript of met minder beweging zie je de startpagina meteen.
 
 ### Hoe vergelijk je twee projecten?
 
@@ -135,7 +135,13 @@ Stel dat je bij Feest op Tafel zit en de Tismrover nog eens wil zien. Vroeger mo
 | [![De projectpagina begon meteen met de titel](verslag/wissel-voor-1280.png)](verslag/wissel-voor-1280.png) | [![Van Feest op Tafel kan je naar Tismrover of KVV Rauw](verslag/wissel-na-1280.png)](verslag/wissel-na-1280.png) |
 | [![Een deur verder](verslag/verder-voor-1280.png)](verslag/verder-voor-1280.png) | [![Onderaan staan de naam en de uitleg naast de volgende poort](verslag/verder-na-1280.png)](verslag/verder-na-1280.png) |
 
-Onderaan stond eerst ‘Een deur verder’. Nu zie je meteen welk project je opent. Op gsm kan je [bovenaan](verslag/wissel-na-390.png) en [onderaan](verslag/verder-na-390.png) terug.
+Onderaan stond eerst ‘Een deur verder’. Nu zie je meteen welk project je opent. Op gsm kan je daar [ook terug](verslag/verder-na-390.png).
+
+De balk bovenaan vond ik op gsm nog opgepropt. De pijlen stonden boven de namen en ‘2 / 4’ stond op een andere hoogte. Nu staat elke pijl naast de naam. Links begint de balk op dezelfde lijn als de titel. ‘Alle projecten’ liet ik daar weg, want ‘Projecten’ staat vlak erboven in het menu.
+
+| Eerst op gsm | Nu op gsm |
+| --- | --- |
+| ![De pijlen staan boven de namen en 2 / 4 staat er op een andere hoogte tussen](verslag/wissel-gsm-voor.png) | ![De pijlen staan naast Artrium en Feest op Tafel, allemaal op één lijn](verslag/wissel-gsm-na.png) |
 
 ### Waarom staat er een laptop in mijn logo?
 
@@ -240,7 +246,7 @@ Tom Sterckx zag bij het openen van een project dat de zuilen niet tot aan de vlo
 | --- | --- |
 | ![De voet van de zuilen staat voor de rand van de vloer](verslag/zuilen-voor.webp) | ![De zuilen staan op de rand van de vloer](verslag/zuilen-na.jpg) |
 
-Mijn papa bekeek het portfolio ook. Door zijn opmerking over de tempel veranderde ik [mijn logo](#waarom-staat-er-een-laptop-in-mijn-logo). Allebei vonden ze de site goed. Aan hun opmerkingen over de zuilen en het logo had ik het meest. Ik wist precies waar ik moest kijken en wat ik kon aanpassen.
+Mijn papa doorliep het portfolio ook. Hij vond het thema leuk en kon goed navigeren. Zijn enige opmerking ging over mijn logo, dat toen nog een tempel was. Daarom staat er nu [een laptop](#waarom-staat-er-een-laptop-in-mijn-logo). Allebei vonden ze de site goed. Aan hun opmerkingen over de zuilen en het logo had ik het meest. Ik wist precies waar ik moest kijken en wat ik kon aanpassen.
 
 ### Kan je van de ingang naar mijn cv met alleen het toetsenbord?
 
@@ -252,7 +258,7 @@ Ik liet met Playwright de weg van de ingang naar mijn cv nakijken in Chrome. Via
 
 Na het openen van de poort ging de focus naar de titel ‘Artrium’. Op de cv-pagina was één druk op Tab genoeg om de download te bereiken. Op 390 en 1366 px breed kwam de gedownloade pdf overeen met mijn Nederlandse cv.
 
-De beelden hierboven komen uit een browservenster van 390 px breed. Deze controle toont dat de route met het toetsenbord werkt. In de les *User Testing* ging het ook over waar iemand twijfelt bij een taak. Uit de opmerkingen van Tom en mijn papa kan ik niet afleiden of ze deze route vanzelf vonden.
+De beelden hierboven komen uit een browservenster van 390 px breed. Deze controle toont dat de route met het toetsenbord werkt. In de les *User Testing* ging het ook over waar iemand twijfelt bij een taak. Dat toont zo’n controle niet. Toen mijn papa de site doorliep, kon hij goed navigeren.
 
 ### Kon je de tekst op een smalle gsm lezen?
 
@@ -328,7 +334,7 @@ Bij het bouwen schrijft TanStack Start negen inhoudspagina’s per taal als HTML
 | Hulpmiddel | Waarvoor gebruikte ik het? |
 | --- | --- |
 | Claude, vooral Opus 5.5 | Schetsen, logovoorstellen, code, beeldscripts en tekstvoorstellen voor de zwerm, de geocaches en de Romeinse straat. Ook voor het ordenen van de projectmappen. |
-| Claude Opus 5.6 | De opgraving, het laptoplogo, de vertalingen en de vergelijking van de drie bestanden met de opgave. Ik las de Engelse en Franse teksten zelf na. |
+| Claude Opus 5.6 | De opgraving, het laptoplogo, de vertalingen, de projectnavigatie op gsm en de vergelijking van de drie bestanden met de opgave. Ik las de Engelse teksten zelf na. |
 | OpenAI Codex met GPT-6 | De eerste drie richtingen, de slaapkamer, de SVG-tekening, de webpagina’s en de tekstvoorstellen. Mijn eigen portfolio en mijn Tismrover-verslag dienden als voorbeelden. In de Romeinse versie hielp Codex met de camera, de dragers, de mozaïeken en de navigatie. Ook voor het nabootsen van fouten, de schermcontroles en de vergelijking met de lessen. Later liet ik de extra velden bij het mozaïek toevoegen en de bezoekersmuur testen. |
 | OpenAI Codex, met ‘GPT-6.3 Astra’ en ‘Ultra’ in de modelkiezer | De controle van de drie documenten en de toetsenbordtest. Ik liet de documenten vergelijken met de opgave, de lessen en de code. |
 | OpenAI Video Understanding en ImageGen | Video Understanding voor mijn schermopname. ImageGen voor het huis, de getekende wandelkaart, het uitzicht uit de kamer en de illustratie van de rover. Bij deze twee tools kreeg ik geen modelversie te zien. |

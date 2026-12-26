@@ -213,14 +213,13 @@ function vlamVorm() {
 export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
   const volgduur = milliseconden(canvas, '--time-follow')
   // Een logaritmische dieptebuffer houdt ook ver weg in de gang de lagen uit elkaar, zonder flikkeren
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance' })
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance' })
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.NeutralToneMapping
   renderer.toneMappingExposure = 1.3
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   renderer.shadowMap.autoUpdate = false
-  renderer.autoClear = false
 
   const laad = new THREE.TextureLoader()
   const textuur = async (pad) => { const t = await laad.loadAsync(pad); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
@@ -301,45 +300,8 @@ export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
     vlam.scale.set(f, f * f, f)
   })
 
-  // De lens: hetzelfde model, maar dan als lijntekening. Een ronde stencil bepaalt waar je erdoor kijkt.
-  const plan = new THREE.Scene()
-  const stencil = { stencilWrite: true, stencilRef: 1, stencilFunc: THREE.EqualStencilFunc }
-  const lijnMat = new THREE.LineBasicMaterial({ color: kleur('--scene-line'), transparent: true, opacity: 0.8, ...stencil })
-  const dekMat = new THREE.MeshBasicMaterial({ color: kleur('--color-umber'), polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2, ...stencil })
-  const planDeuren = []
-  let planKlaar = false
-  const maakPlan = () => {
-    if (planKlaar) return
-    planKlaar = true
-    const groep = new THREE.Group()
-    groep.scale.copy(poort.scale)
-    poort.traverse((o) => {
-      if (!o.isMesh) return
-      const houder = new THREE.Group()
-      houder.matrixAutoUpdate = false
-      houder.add(new THREE.Mesh(o.geometry, dekMat), new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 32), lijnMat))
-      houder.userData.bron = o
-      groep.add(houder)
-      planDeuren.push(houder)
-    })
-    groep.scale.setScalar(1)
-    plan.add(groep)
-    const raster = new THREE.GridHelper(40, 80, kleur('--color-bronze'), kleur('--scene-grid'))
-    Object.assign(raster.material, stencil)
-    raster.position.y = -0.02
-    plan.add(raster)
-  }
-  const lensScene = new THREE.Scene()
-  const lensCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
-  const schijf = new THREE.Mesh(new THREE.CircleGeometry(1, 72), new THREE.MeshBasicMaterial({ color: kleur('--color-umber'), depthTest: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp }))
-  const rand = new THREE.Mesh(new THREE.RingGeometry(0.985, 1.015, 96), new THREE.MeshBasicMaterial({ color: kleur('--color-bronze-light'), depthTest: false }))
-  rand.renderOrder = 2
-  lensScene.add(schijf)
-  const randScene = new THREE.Scene()
-  randScene.add(rand)
-
   const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 80)
-  const st = { p: 0, doel: 0, v: 0, gelegd: rustig ? 1 : 0, lens: 0, lensDoel: 0, vol: 0, volDoel: 0, mx: 0.62, my: 0.45, x: 0.62, y: 0.45, kracht: 0, krachtDoel: 0, smal: false }
+  const st = { p: 0, doel: 0, v: 0, gelegd: rustig ? 1 : 0, mx: 0.62, my: 0.45, x: 0.62, y: 0.45, kracht: 0, krachtDoel: 0, smal: false }
   const straal = new THREE.Raycaster()
   const vlak = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
   const muis = new THREE.Vector3()
@@ -393,7 +355,6 @@ export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
     }
     if (pOud !== st.p) toon(st.p)
     st.x = naar(st.x, st.mx, 5); st.y = naar(st.y, st.my, 5)
-    st.lens = naar(st.lens, st.lensDoel, 8); st.vol = naar(st.vol, st.volDoel, 5)
     st.kracht = naar(st.kracht, st.krachtDoel, 4)
     const legt = st.gelegd < 1
     if (legt) st.gelegd = Math.min(1, st.gelegd + dt / 2.4)
@@ -407,18 +368,8 @@ export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
     // De zon en de gevel staan stil. Alleen de draaiende deuren veranderen hun schaduw.
     const deurstand = zacht(0.16, 0.6, st.p)
     if (st.schaduw !== deurstand) { renderer.shadowMap.needsUpdate = true; st.schaduw = deurstand }
-    renderer.clear()
     renderer.render(scene, camera)
-    const r = Math.max(st.lens * (st.smal ? 0.16 : 0.15), st.vol * 1.5) * Math.min(W * (st.smal ? 1.6 : 1), H * 1.6) * (1 - zacht(0.25, 0.5, st.p))
-    if (r > 2 && planKlaar) {
-      for (const h of planDeuren) { h.userData.bron.updateWorldMatrix(true, false); h.matrix.copy(h.userData.bron.matrixWorld); h.matrixWorldNeedsUpdate = true }
-      for (const m of [schijf, rand]) { m.position.set(st.x * 2 - 1, 1 - st.y * 2, 0); m.scale.set((r / W) * 2, (r / H) * 2, 1) }
-      renderer.render(lensScene, lensCam)
-      renderer.clearDepth()
-      renderer.render(plan, camera)
-      renderer.render(randScene, lensCam)
-    }
-    const rest = Math.abs(st.doel - st.p) + Math.abs(st.mx - st.x) + Math.abs(st.my - st.y) + Math.abs(st.lensDoel - st.lens) + Math.abs(st.volDoel - st.vol) + Math.abs(st.krachtDoel - st.kracht)
+    const rest = Math.abs(st.doel - st.p) + Math.abs(st.mx - st.x) + Math.abs(st.my - st.y) + Math.abs(st.krachtDoel - st.kracht)
     if (legt || rest > 0.002 || st.p !== st.doel || snelheid) vraag()
     else if (vuurt) vlamTimer = setTimeout(vraag, 70)
   }
@@ -442,8 +393,6 @@ export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
   maat.observe(canvas)
   pas()
   vraag()
-  const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 600))
-  later(() => { if (!weg) { maakPlan(); vraag() } })
 
   return {
     scroll: (p, meteen = false) => {
@@ -452,14 +401,12 @@ export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
       st.doel = p
       vraag()
     },
-    muis: (x, y, lens) => { st.mx = x; st.my = y; st.lensDoel = lens ? 1 : 0; st.krachtDoel = lens && !rustig ? 1 : 0; vraag() },
-    weg: () => { st.lensDoel = 0; st.krachtDoel = 0; vraag() },
-    lijnen: (aan) => { maakPlan(); st.volDoel = aan ? 1 : 0; if (rustig) st.vol = st.volDoel; vraag() },
+    muis: (x, y, raakt) => { st.mx = x; st.my = y; st.krachtDoel = raakt && !rustig ? 1 : 0; vraag() },
+    weg: () => { st.krachtDoel = 0; vraag() },
     vlieg: (v) => { st.v = v; vraag() },
     // Tekent het huidige beeld meteen en geeft er een kopie van, om er een mozaïek van te leggen
     kiek: () => {
       zetCamera()
-      renderer.clear()
       renderer.render(scene, camera)
       const kopie = document.createElement('canvas')
       kopie.width = canvas.width
@@ -473,7 +420,7 @@ export async function maakTempel(canvas, { rustig, uur = 'middag', toon }) {
       clearTimeout(vlamTimer)
       cancelAnimationFrame(loop)
       maat.disconnect()
-      for (const s of [scene, plan, lensScene, randScene]) s.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose() } })
+      scene.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose() } })
       renderer.dispose()
       renderer.forceContextLoss()
     },

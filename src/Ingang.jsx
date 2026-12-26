@@ -47,8 +47,8 @@ export default function Ingang() {
     const zetP = p => el.style.setProperty('--p', p.toFixed(5))
     const beweeg = (e) => {
       const r = doek.current.getBoundingClientRect()
-      const lens = e.pointerType === 'mouse' && e.target === doek.current
-      spel.current?.muis((e.clientX - r.x) / r.width, (e.clientY - r.y) / r.height, lens)
+      const raakt = e.pointerType === 'mouse' && e.target === doek.current
+      spel.current?.muis((e.clientX - r.x) / r.width, (e.clientY - r.y) / r.height, raakt)
     }
     const eraf = () => spel.current?.weg()
     el.addEventListener('pointermove', beweeg)

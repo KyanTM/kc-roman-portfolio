@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Dicht from './Dicht'
 import { MUUR, pak, tekenMozaiek } from './mozaiek'
 import { mijne, naarTekst, vraagMuur, zetMijne } from './muurdata'
@@ -40,7 +40,8 @@ export default function Ophangen({ bron, sluit, klaar }) {
   const [fout, zetFout] = useState('')
   const [dicht, zetDicht] = useState(false) // de muur is niet bereikbaar
 
-  useEffect(() => {
+  // Sluit het venster voor het van de pagina verdwijnt, dan gaat de focus terug naar de knop
+  useLayoutEffect(() => {
     const v = venster.current
     if (!v.open) v.showModal()
     return () => v.close()

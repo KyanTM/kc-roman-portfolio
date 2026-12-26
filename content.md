@@ -55,7 +55,7 @@ Op ‘Projecten’ staan dezelfde vier poorten als op Start. Zo kan je meteen ki
 
 | Onderdeel | Voor wie en waarom hier? | Kernboodschap en volgende stap |
 | --- | --- | --- |
-| Projectnavigatie | Wie projecten vergelijkt, kan meteen wisselen. | Je ziet waar je zit in de reeks. Kies de vorige of volgende naam, of ga via ‘Alle projecten’ terug naar het overzicht. |
+| Projectnavigatie | Wie projecten vergelijkt, kan meteen wisselen. | Kies de vorige of volgende naam. Op een breed scherm zie je ook waar je zit in de reeks. Via ‘Alle projecten’ ga je terug naar het overzicht. Op gsm doe je dat via ‘Projecten’ in het menu. |
 | Titel, mozaïek en vier feiten | Wie iemand zoekt voor een stage, wil weten wat ik zelf kan. | Eerst lees je wat we maakten. ‘Wat ik deed’ staat als eerste bij de feiten. Daarna kan je mijn werk van dichtbij bekijken. |
 | Beelden en uitleg | Wie mijn bijdrage wil beoordelen, krijgt een voorbeeld uit het project. | Bij de beelden leg ik uit wat ik deed of wat ik eruit leerde. De voorbeelden hieronder volgen de volgorde op de pagina. |
 | Volgend project | Wie verder wil kijken, ziet al wat er achter de volgende poort zit. | Open de poort, ga één project terug of kies het overzicht. Na KVV Rauw kom je bij Artrium uit. |
@@ -64,7 +64,7 @@ Op ‘Projecten’ staan dezelfde vier poorten als op Start. Zo kan je meteen ki
 
 | Project en bezoeker | Wat ik deed | Wat kan je bekijken of bedienen, en waarom? |
 | --- | --- | --- |
-| **Artrium** voor wie interesse heeft in mobiele apps en augmented reality | Ik werkte aan het scannen van het tekenblad, het ticket en de tempelpoort. | Laat met de schuif de poort uit het ticket oprijzen. Bekijk daarna het tekenblad, het ticket en de museumzaal. Zo zie je hoe je tekening in het museum terechtkomt. Onderaan staat dat we er dit academiejaar aan werken. |
+| **Artrium** voor wie interesse heeft in mobiele apps en augmented reality | Ik werkte aan het scannen van het tekenblad, het ticket en de tempelpoort. | Laat met de schuif de poort uit het ticket oprijzen. Bekijk daarna het tekenblad, het ticket en de museumzaal. Zo zie je hoe je tekening in het museum terechtkomt. Onderaan staat dat het project is ingediend. |
 | **Tismrover** voor wie wil zien hoe ik een probleem met hardware aanpak | Ik hielp met de camera en de sensoren en werkte aan het verslag. | Bekijk de foto en vergroot het blokschema of de bekabeling. Ik leg uit waarom we onderdelen apart testten. In de [demo op YouTube](https://youtu.be/G7kWnK42k9c) zie je ze samenwerken. |
 | **Feest op Tafel** voor wie iemand zoekt voor een webapp met een databank | Ik werkte de databank, formulieren en overzichten uit. Als scrummaster volgde ik de planning op. | Bekijk de desserts en de startpagina van onze webapp. Pas daarna de prijs van de tiramisu aan. Je ziet meteen waarom het formulier en het datamodel op elkaar moeten aansluiten. |
 | **KVV Rauw** voor wie wil weten hoe ik een toepassing ontwerp | Ik werkte aan het datamodel, de use cases en de schermen. | Vergroot de wedstrijdfiche en het schema met de use cases. Kies daarna een speler en een wedstrijd. Zonder die twee gegevens weet je niet wie wanneer afwezig is. De opdracht eindigde bij het ontwerp. |
@@ -116,6 +116,6 @@ De resultaten van mijn oefentesten bewaar ik in de repo. Voor [Engels bij Cambri
 | De wedstrijdfiche en de use cases van KVV Rauw | Uit het analyse- en ontwerprapport van mijn projectgroep. De logo's op de fiche zijn van KVV Rauw Sport Mol en KSK Oosthoven. |
 | De prijs van de tiramisu en de afwezigheden | [Voorbeelden voor dit portfolio](src/Stukken.jsx). Ze veranderen niets in de webapp van de klant of bij de voetbalclub. |
 | Mijn cv | Mijn eigen gegevens, opgemaakt in Canva. Je kan de pdf downloaden in [het Nederlands](public/Kyan-Collier-CV-2026.pdf), [het Engels](public/Kyan-Collier-CV-2026-EN.pdf) of [het Frans](public/Kyan-Collier-CV-2026-FR.pdf). |
-| De teksten | Ze gaan over mijn eigen projecten. Claude en Codex deden tekstvoorstellen. De Engelse en Franse vertaling is met hulp van Claude gemaakt. Ik las ze zelf na. |
+| De teksten | Ze gaan over mijn eigen projecten. Claude en Codex deden tekstvoorstellen. De Engelse en Franse vertaling is met hulp van Claude gemaakt. Ik las de Nederlandse en Engelse teksten zelf na. |
 | De lettertypes | [Ysabeau](public/font/ysabeau-LICENSE.txt) en [Cinzel](public/font/cinzel-LICENSE.txt), met hun licentie erbij. |
 | De code | React met TanStack Start, en [Three.js](https://threejs.org/) voor de 3D-scène. Claude en Codex hielpen bij het programmeren. |
